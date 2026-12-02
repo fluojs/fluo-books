@@ -107,6 +107,8 @@ export class AuthModule {}
 
 이 bridge는 full NestJS Passport compatibility가 아닙니다. Passport middleware, sessions, serializers, deserializers, automatic strategy discovery를 설치하지 않으며 implicit guards 또는 host middleware ownership도 제공하지 않습니다. Session과 serializer/deserializer migration은 application-owned 상태로 남습니다. Bridge shim을 추가하지 말고 bootstrap 및 request-host boundary에서 해당 책임을 구성하세요.
 
+<a name="153-implementing-the-jwt-authstrategy"></a>
+
 ## 15.3 The JWT Passport Strategy
 FluoBlog에서 가장 흔히 쓰이는 전략은 Bearer 토큰을 읽어 `JwtPrincipal`로 정규화하는 전략입니다. `@fluojs/passport`는 이 흐름을 내장 `BearerJwtStrategy` preset으로 제공하므로, 새 애플리케이션이 header parsing과 error mapping 코드를 애플리케이션 코드로 복사할 필요가 없습니다. "표준 우선(Standard-First)" 철학에 따라 preset은 RFC 7235와 RFC 7519 같은 산업 표준과 어긋나지 않게 유지됩니다.
 

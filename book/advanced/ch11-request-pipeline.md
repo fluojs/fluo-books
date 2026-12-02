@@ -11,6 +11,8 @@
 <!-- fluo:docs-navigation:end -->
 This chapter looks at the internal steps the Fluo HTTP Dispatcher follows from receiving a request to returning a response. Chapter 10 covered host branching and the adapter seam. This chapter focuses on how the real request handling pipeline works on top of that layer.
 
+<a name="what-you-will-learn-in-this-chapter"></a>
+
 ## Learning Objectives
 - Understand the core lifecycle of the Fluo HTTP Dispatcher and how its internal responsibilities are separated.
 - Explain the main pipeline stages from request intake to response writing.
@@ -23,6 +25,8 @@ This chapter looks at the internal steps the Fluo HTTP Dispatcher follows from r
 - Complete Chapter 10.
 - Understand HTTP Controllers, routing, and Middleware basics.
 - Have a basic grasp of `AsyncLocalStorage` or async context propagation.
+
+<a name="111-the-dispatcher-command-center-of-the-pipeline"></a>
 
 ## 11.1 Dispatcher, The Pipeline Command Center
 
@@ -73,6 +77,8 @@ export function createDispatcher(options: CreateDispatcherOptions): Dispatcher {
 
 The Dispatcher does not only run handlers. It is the coordination point that manages the full lifecycle, catches errors, and safely releases request-scoped resources when a request scope is actually created.
 
+<a name="112-the-ten-stages-of-the-request-pipeline"></a>
+
 ## 11.2 The Ten-Step Request Pipeline Flow
 
 When a single HTTP request arrives, fluo runs the pipeline in the following order. Each stage depends on the result of the previous stage or can stop the flow under a specific condition, such as failed authentication.
@@ -87,6 +93,8 @@ When a single HTTP request arrives, fluo runs the pipeline in the following orde
 8.  **Handler Execution**: Calls the real Controller method after DTO binding and validation. `invokeControllerHandler` performs this role, and `packages/http/src/dispatch/dispatcher.test.ts:L541-L619` focuses on testing parameter mapping for this stage.
 9.  **Interceptors (After)**: Processes the result returned by the handler, or the error it threw. The reverse-order chain in `interceptors.ts` completes here and normalizes the final response object.
 10. **Response Writing and Success Observation**: Serializes the final result into an HTTP response and sends it to the client. `Content-Type` negotiation is finalized at this point, but `onRequestSuccess` is deferred until both module and application middleware have completed their work after `await next()`. If that after-`next()` work throws, the request follows the error observer path without a preceding success notification.
+
+<a name="113-requestcontext-and-asynchronous-isolation"></a>
 
 ## 11.3 RequestContext and Runtime-Dependent Async Isolation
 
@@ -128,6 +136,8 @@ async function notifyObservers(
 ```
 
 This structure lets you record global performance metrics or audit logs without changing business logic. Success observers see only a fully settled middleware pipeline: module and application middleware after-`next()` work completes first, while a failure in that work produces `onRequestError` without an earlier `onRequestSuccess`. `packages/http/src/dispatch/dispatcher.test.ts:L898-L997` proves the fault-tolerant behavior where the whole pipeline can still complete even if an observer throws at a specific stage.
+
+<a name="115-the-precision-of-aborted-request-handling"></a>
 
 ## 11.5 Precise Handling of Aborted Requests
 
@@ -193,6 +203,8 @@ The full flow can be visualized as follows. The arrows between stages represent 
 
 This diagram shows Guaranteed Cleanup, a core principle of fluo architecture. Each layer is independent, but the Dispatcher ties them together as one flow. Whether the request takes a success path, an expected error path, or an unexpected panic path, the request-scope release stage is designed to run every time a request-scoped container was created. Fast-path requests whose graphs do not require request scope keep using the root container and do not dispose it, while per-dispatch controller resolution still preserves transient provider identity.
 
+<a name="117-dispatchphasecontext-sharing-state-across-stages"></a>
+
 ## 11.7 DispatchPhaseContext, Phase-Level State Sharing
 
 Internally, the Dispatcher uses the `DispatchPhaseContext` interface to track request state. It contains the request context, matched handler information, the observer list, and other data, and it is shared across the pipeline.
@@ -225,6 +237,8 @@ If an error occurs anywhere in the pipeline, `handleDispatchError` is called and
 The Dispatcher does not repeat complex work on every route match, but the cache is not controller metadata stored inside `packages/http/src/dispatch/dispatch-routing-policy.ts`. That policy file only asks the `HandlerMapping` for the current request match and writes the resolved route params back onto the dispatch request.
 
 The current hot-path work is prepared in the dispatcher and binding-plan paths. `createDispatcher(...)` compiles handler execution plans for every `HandlerDescriptor`, stores them in the dispatcher-local `handlerExecutionPlans` `WeakMap`, records fast-path eligibility on each handler, and keeps a dispatcher-local `fastPathRuntimeCache` for method handles used by native fast routes. The active container still resolves the controller for every dispatch, so DI owns singleton reuse and transient controllers or dependencies receive fresh-per-resolution identity instead of becoming dispatcher-cached instances. DTO binding has its own plan cache in `packages/http/src/adapters/dto-binding-plan.ts`, where `getCompiledDtoBindingPlan(...)` stores field readers, bound property keys, converter presence, and validation filtering in a `WeakMap` keyed by DTO constructor. Content negotiation is also precomputed once during dispatcher creation through `resolveContentNegotiation(...)`, which deduplicates formatters, chooses the default formatter, and keeps normalized media types for request-time `Accept` matching. These optimizations keep request-scope-free routes on the root-container fast path while still promoting to isolated request scopes when the pipeline needs request-scoped providers.
+
+<a name="1110-resource-cleanup-disposing-the-di-scope"></a>
 
 ## 11.10 Resource Cleanup, DI Scope Disposal
 

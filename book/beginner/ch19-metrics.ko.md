@@ -11,6 +11,8 @@
 <!-- fluo:docs-navigation:end -->
 이 장은 FluoBlog의 실행 상태를 수치로 관찰하기 위한 메트릭 수집과 모니터링 흐름을 설명합니다. Chapter 18이 서비스의 생존 여부를 점검했다면, 이 장은 성능과 트래픽 변화를 지속적으로 읽는 방법으로 확장합니다.
 
+<a name="learning-objectives"></a>
+
 ## Learning Objectives (학습 목표)
 - 관측성(Observability) 스택에서 Prometheus와 Grafana의 역할을 이해합니다.
 - `/metrics` 엔드포인트를 노출하도록 `MetricsModule`을 설정합니다.
@@ -24,6 +26,8 @@
 - Chapter 18 완료.
 - Prometheus 스타일 시계열 메트릭의 기본 개념 이해.
 - HTTP 요청 지연 시간과 에러율 같은 운영 지표에 대한 기초 이해.
+
+<a name="191-beyond-status-measuring-performance"></a>
 
 ## 19.1 Beyond Status: Measuring Performance (상태를 넘어 성능 측정하기)
 헬스 체크(18장)가 애플리케이션이 "살아 있는지"를 알려준다면, 메트릭(Metrics)은 "얼마나 잘" 작동하고 있는지를 알려줍니다. 메트릭을 모니터링하면 문제가 터진 뒤 로그만 뒤지는 흐름에서 벗어나, 성능 저하와 트래픽 변화를 더 일찍 읽을 수 있습니다. 메트릭이 없으면 서버가 실행 중이라는 사실은 알 수 있어도, 부하가 어디에서 커지는지, 지연 시간이 어느 구간에서 늘어나는지, 리소스 사용이 어느 방향으로 움직이는지는 판단하기 어렵습니다.
@@ -56,6 +60,8 @@ Fluo의 메트릭 시스템은 데이터를 Thanos나 Cortex와 같은 장기 �
 
 ### 19.1.6 The Psychology of Monitoring (모니터링의 심리학)
 마지막으로, 모니터링 설정의 **심리학(Psychology)**도 고려해야 합니다. 너무 복잡한 대시보드나 너무 시끄러운 알림 시스템은 결국 "알림 피로(Alert Fatigue)"를 유발하고 개발자 생산성을 떨어뜨립니다. 잘 설계된 메트릭 스택은 정상 상태와 조치가 필요한 상태를 분명히 구분해야 합니다. 메트릭에서 명확성과 조치 가능성을 우선하면 엔지니어링 팀이 더 안정적인 환경에서 운영 결정을 내릴 수 있습니다.
+
+<a name="192-introducing-fluojsmetrics"></a>
 
 ## 19.2 Introducing @fluojs/metrics (@fluojs/metrics 소개)
 `@fluojs/metrics` 패키지는 Prometheus를 `fluo`에 통합합니다. Prometheus는 정기적인 간격으로 애플리케이션에서 메트릭을 "스크랩(Scrape, 가져오기)"하는 업계 표준 모니터링 시스템입니다. 이 데이터를 시계열(Time-series)로 저장하므로, 특정 기간 동안의 값 변화를 쿼리하고 속도, 평균, 퍼센타일을 쉽게 계산할 수 있습니다.

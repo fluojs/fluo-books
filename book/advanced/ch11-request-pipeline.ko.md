@@ -11,6 +11,8 @@
 <!-- fluo:docs-navigation:end -->
 이 장은 Fluo HTTP 디스패처가 요청을 받아 응답을 돌려주기까지 어떤 내부 단계를 거치는지 살펴봅니다. Chapter 10이 호스트 분기와 어댑터 seam을 다뤘다면, 이 장은 그 위에서 실제 요청 처리 파이프라인이 어떻게 작동하는지 집중해서 보여 줍니다.
 
+<a name="이-챕터에서-배우는-것"></a>
+
 ## Learning Objectives
 - Fluo HTTP 디스패처의 핵심 생명주기와 내부 책임 분리를 이해합니다.
 - 요청 수신부터 응답 기록까지의 주요 파이프라인 단계를 설명합니다.
@@ -18,6 +20,8 @@
 - 옵저버 패턴이 로깅, 텔레메트리, 오류 보고에 어떻게 연결되는지 살펴봅니다.
 - 요청 중단과 리소스 정리 로직이 왜 파이프라인 안정성의 일부인지 정리합니다.
 - `DispatchPhaseContext`가 단계별 상태 공유와 디스패처 최적화에 어떻게 쓰이는지 설명합니다.
+
+<a name="사전-요구사항"></a>
 
 ## Prerequisites
 - Chapter 10 완료.
@@ -87,6 +91,8 @@ export function createDispatcher(options: CreateDispatcherOptions): Dispatcher {
 8.  **Handler Execution**: DTO 바인딩 및 유효성 검사 후 실제 컨트롤러 메서드를 호출합니다. `invokeControllerHandler`가 이 역할을 수행하며, `packages/http/src/dispatch/dispatcher.test.ts:L541-L619`에서는 이 단계의 파라미터 매핑을 집중적으로 테스트합니다.
 9.  **Interceptors (After)**: 핸들러가 반환한 결과(또는 에러)를 가공합니다. `interceptors.ts`의 역순 체인이 완성되며, 응답 객체를 최종적으로 정형화(normalization)합니다.
 10. **Response Writing and Success Observation**: 최종 결과를 HTTP 응답으로 직렬화하여 클라이언트에 전송합니다. 이때 `Content-Type` 협상이 마무리되지만, `onRequestSuccess`는 module middleware와 application middleware가 모두 `await next()` 이후 작업을 완료할 때까지 지연됩니다. 해당 after-`next()` 작업에서 예외가 발생하면 앞선 success notification 없이 request가 error observer 경로를 따릅니다.
+
+<a name="113-requestcontext와-비동기-격리"></a>
 
 ## 11.3 RequestContext와 런타임 의존 비동기 격리
 

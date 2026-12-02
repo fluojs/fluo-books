@@ -11,6 +11,8 @@
 <!-- fluo:docs-navigation:end -->
 이 장에서는 fluo의 HTTP 런타임을 새로운 플랫폼으로 확장할 때 필요한 어댑터 계약과 구현 기준을 설명합니다. Chapter 12가 요청 처리 체인의 내부를 다뤘다면, 여기서는 그 체인을 실제 서버와 연결하는 전송 계층으로 이동합니다.
 
+<a name="이-챕터에서-배우는-것"></a>
+
 ## Learning Objectives
 - `HttpApplicationAdapter`가 프레임워크와 런타임 사이에서 맡는 책임을 이해합니다.
 - `listen()`과 `close()`가 서버 생명주기와 어떻게 연결되는지 배웁니다.
@@ -18,6 +20,8 @@
 - Fastify 어댑터 구현에서 fluo가 어떤 경계만 소유하는지 분석합니다.
 - 서버리스와 엣지 환경에서 어댑터를 설계할 때의 차이를 살펴봅니다.
 - 테스트용 No-op 어댑터와 커스텀 런타임 확장 지점을 정리합니다.
+
+<a name="사전-요구사항"></a>
 
 ## Prerequisites
 - Chapter 11과 Chapter 12 완료.

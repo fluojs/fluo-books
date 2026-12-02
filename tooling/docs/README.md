@@ -16,6 +16,19 @@ update both the evidence and the evidence's revision if the source pin changes.
 
 The series checker retains the original chapter manifest, identity, local link,
 TOC ordering, fence, bilingual code/heading parity and package coverage checks.
+Internal Markdown fragments are resolved against the target page's GitHub-style
+heading slugs (including repeated headings) and explicit HTML `id`/`name`
+anchors. This includes self-links, percent-encoded fragments, relative and
+repository-root paths, reference-style links, and this repository's `main` blob
+URLs. Markdown examples inside code blocks and comments are not navigation.
+An unresolved fragment is reported as `broken-fragment`; the checker prints
+the number of checked and broken fragment links.
+
+Legacy TOCs link to current headings, with named compatibility anchors placed
+at the equivalent sections when old headings were renamed or translated.
+Obsolete labels that described removed or replaced learning material are not
+treated as aliases for misleading destinations.
+
 The tests additionally inspect the actual chapter 4 Vitest configuration in
 both languages and exercise failure cases. The chapter 4 test checks discovery
 patterns, not a deployed FluoBlog or the framework plugin/bootstrap.

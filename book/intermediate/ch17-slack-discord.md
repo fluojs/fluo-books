@@ -120,6 +120,8 @@ Discord registration is also global by default: `DiscordModule.forRoot(...)` and
 
 Both Slack and Discord keep factory-owned transports open until in-flight verification settles, then close them exactly once; directly supplied app-owned transports remain caller-owned. If verification and the subsequent owned cleanup both fail, Discord keeps the first `initialization` phase in status diagnostics instead of reclassifying it as `shutdown-cleanup`. Notification rendering is lifecycle-gated and receives the same `AbortSignal` as transport delivery, so stopped services reject before renderer work begins and renderers can cooperate with cancellation.
 
+<a name="173-standalone-usage-slackservice-discordservice"></a>
+
 ## 17.3 Standalone Usage: SlackService & DiscordService
 
 When orchestration would be too much, such as operational log records or custom alerts, you can use the services directly.

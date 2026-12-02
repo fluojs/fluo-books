@@ -11,6 +11,8 @@
 <!-- fluo:docs-navigation:end -->
 This chapter analyzes how Middleware, Guard, Interceptor, and exception handling form an execution chain in the Fluo request pipeline. Chapter 11 covered the full request lifecycle. Here, we look more closely at where each chain component steps in and how those components are combined in order.
 
+<a name="what-you-will-learn-in-this-chapter"></a>
+
 ## Learning Objectives
 - Understand how Middleware, Guard, and Interceptor build the execution chain with distinct responsibilities.
 - Explain how `reduceRight` based Middleware composition wraps request and response flow.
@@ -24,6 +26,8 @@ This chapter analyzes how Middleware, Guard, Interceptor, and exception handling
 - Basic understanding of function composition and higher order functions.
 - Basic knowledge of HTTP exception responses and authorization control flow.
 
+<a name="121-the-three-layer-execution-chain-middleware-vs-guard-vs-interceptor"></a>
+
 ## 12.1 The Three-Part Formation of the Execution Chain: Middleware vs Guard vs Interceptor
 
 Fluo's execution chain is made of three layers with different responsibilities. These layers split filtering and gatekeeping work before a request reaches the handler.
@@ -33,6 +37,8 @@ Fluo's execution chain is made of three layers with different responsibilities. 
 3.  **Interceptor**: Logic binding before and after Controller execution. It is well suited for return value shaping, logging, and caching, and it uses the proxy pattern.
 
 They are called in a defined order from `dispatcher.ts`, and each layer keeps a separate responsibility boundary.
+
+<a name="122-the-middleware-chain-the-secret-of-the-onion-structure"></a>
 
 ## 12.2 Middleware Chain: The Secret of the Onion Structure
 
@@ -57,6 +63,8 @@ export async function runMiddlewareChain(
 
 In this structure, each class-based middleware implements `handle(context, next)`, and logic after the `next()` call runs in reverse order. That lets Middleware participate not only when the request moves inward, but also when the response moves outward. `reduceRight` is used because the last element in the list must wrap `terminal`, the innermost logic.
 
+<a name="123-guards-strict-access-control"></a>
+
 ## 12.3 Guard: Strict Access Control
 
 A Guard returns a `boolean` from its `canActivate` method. If `false` is returned, the Dispatcher immediately throws `ForbiddenException` and stops the pipeline. This simple return rule keeps authorization separate from Controller execution and response shaping, so the Guard only decides whether the request may reach business logic.
@@ -76,6 +84,8 @@ export async function runGuardChain(definitions: GuardLike[], context: GuardCont
 ```
 
 Guards run sequentially. If any Guard fails, later Guards and Interceptors are not executed. A Guard's responsibility is authorization judgment, so it focuses on deciding whether execution may pass rather than mutating data.
+
+<a name="124-interceptors-masters-of-execution-flow"></a>
 
 ## 12.4 Interceptor: The Execution Wizard
 
@@ -136,6 +146,8 @@ export interface ErrorResponse {
 
 Thanks to this standard shape, frontend teams can write consistent error handling logic for any API call. Exception types that extend `HttpException`, such as `NotFoundException` and `UnauthorizedException`, follow the same response format.
 
+<a name="127-binding-errors-and-badrequestexception"></a>
+
 ## 12.7 Binding Exceptions and BadRequestException
 
 Errors that occur during the data binding stage in `binding.ts` are converted into `BadRequestException`. At that point, the `details` field contains specific information about which field is invalid and why, such as `MISSING_FIELD` or `INVALID_BODY`.
@@ -151,9 +163,13 @@ if (details.length > 0) {
 
 This process finishes before the Controller method runs. As a result, business logic receives only data that has passed binding and validation. Because input failures are resolved at the request boundary, Controllers can focus on domain decisions instead of request shape checks.
 
+<a name="128-asynchronous-error-handling-and-stack-traces"></a>
+
 ## 12.8 Async Exception Handling and Stack Trace
 
 In a Node.js environment, stack traces for async errors can easily be cut off in the middle. When Fluo wraps errors, it preserves original error information through the `cause` option on `FluoError`. It also includes the `requestId` from `RequestContext` in error responses, making log tracing easier.
+
+<a name="129-custom-error-mapping-with-interceptors"></a>
 
 ## 12.9 Custom Error Mapping with an Interceptor
 
@@ -175,6 +191,8 @@ export class ErrorMappingInterceptor implements Interceptor {
 }
 ```
 
+<a name="1210-how-the-full-execution-order-comes-together"></a>
+
 ## 12.10 Combining the Execution Order: The Full Chain
 
 The final execution order combining Middleware, Guard, and Interceptor is as follows.
@@ -187,6 +205,8 @@ The final execution order combining Middleware, Guard, and Interceptor is as fol
 6.  Interceptor Chain (Proxy wrap, Innermost to Outermost, Response phase)
 7.  Module Middleware (Onion, Response phase)
 8.  Global Middleware (Onion, Response phase)
+
+<a name="1211-deep-dive-controller-execution-and-instance-scope"></a>
 
 ## 12.11 Advanced Topic: Controller Execution and Instance Scope
 

@@ -107,6 +107,8 @@ The order is significant: configure `GoogleStrategy` as an application provider,
 
 This bridge is not full NestJS Passport compatibility. It does not install Passport middleware, sessions, serializers, deserializers, or automatic strategy discovery, and it supplies no implicit guards or host middleware ownership. Session and serializer/deserializer migration remains application-owned; configure those concerns at your bootstrap and request-host boundaries rather than adding shims to the bridge.
 
+<a name="153-implementing-the-jwt-authstrategy"></a>
+
 ## 15.3 The JWT Passport Strategy
 The most common strategy in FluoBlog reads a Bearer token and normalizes it into a `JwtPrincipal`. `@fluojs/passport` ships this flow as the built-in `BearerJwtStrategy` preset, so new applications no longer copy header parsing and error mapping into application code. Following the "Standard-First" philosophy, the preset stays aligned with industry standards such as RFC 7235 and RFC 7519.
 

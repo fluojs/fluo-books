@@ -189,6 +189,91 @@ describe('book series verification', () => {
     expect(verifyBookSeries(root, { locale: 'ko' }).issues).toEqual([]);
   });
 
+  it('resolves GitHub heading slugs, duplicate headings, explicit anchors and Korean self-links', () => {
+    const root = fixture();
+    const path = 'book/01-volume/README.ko.md';
+    put(root, path, [
+      '# Series',
+      '## **Mixed** `Code` & [Link](https://example.invalid)',
+      '## Repeat',
+      '## Repeat',
+      '## Repeat-1',
+      '## 한글 제목',
+      '',
+      'Setext heading!',
+      '---------------',
+      '',
+      '<a name="old-section"></a>',
+      '<a id="another-alias"></a>',
+      '',
+      '[formatted](#mixed-code--link)',
+      '[duplicate](#repeat-1)',
+      '[collision](#repeat-1-1)',
+      '[Korean](#%ED%95%9C%EA%B8%80-%EC%A0%9C%EB%AA%A9)',
+      '[setext](#setext-heading)',
+      '[legacy][old]',
+      '<a href="#another-alias">HTML link</a>',
+      '',
+      '[old]: #old-section',
+    ].join('\n'));
+    const result = verifyBookSeries(root, { locale: 'ko' });
+    expect(result.issues).toEqual([]);
+    expect(result.fragments).toEqual({ self: 7, crossPage: 0, broken: 0 });
+  });
+
+  it('rejects missing self-fragments, duplicate suffixes, bad escapes and fake code/comment anchors', () => {
+    const root = fixture();
+    const path = 'book/01-volume/README.ko.md';
+    const missing = ['#missing', '#repeat-2', '#%ZZ', '#fake-heading', '#fake-anchor', '#comment-anchor'];
+    put(root, path, [
+      '# Series',
+      '## Repeat',
+      '## Repeat',
+      '',
+      '```md',
+      '## Fake heading',
+      '<a id="fake-anchor"></a>',
+      '[ignored](#not-a-real-link)',
+      '```',
+      '',
+      '<!-- <a id="comment-anchor"></a> -->',
+      '',
+      ...missing.map((target) => `[missing](${target})`),
+    ].join('\n'));
+    const result = verifyBookSeries(root, { locale: 'ko' });
+    expect(result.issues).toEqual(missing.map((target) => ({ code: 'broken-fragment', path, target })));
+    expect(result.fragments).toEqual({ self: 6, crossPage: 0, broken: 6 });
+  });
+
+  it('checks EN and KO legacy TOC fragments against the actual target page anchors', () => {
+    const root = fixture();
+    const en = 'book/advanced/toc.md';
+    const ko = 'book/advanced/toc.ko.md';
+    put(root, 'book/advanced/ch11-request-pipeline.md', '## Learning Objectives\n');
+    put(root, 'book/advanced/ch11-request-pipeline.ko.md', '## 학습 목표\n');
+    put(root, en, '[good](ch11-request-pipeline.md#learning-objectives)\n[stale](ch11-request-pipeline.md#what-you-will-learn-in-this-chapter)\n');
+    put(root, ko, '[good](/book/advanced/ch11-request-pipeline.ko.md#학습-목표)\n[stale](ch11-request-pipeline.ko.md#이-챕터에서-배우는-것)\n');
+    const enIssue = { code: 'broken-fragment', path: en, target: 'ch11-request-pipeline.md#what-you-will-learn-in-this-chapter' };
+    const koIssue = { code: 'broken-fragment', path: ko, target: 'ch11-request-pipeline.ko.md#이-챕터에서-배우는-것' };
+    expect(verifyBookSeries(root, { locale: 'ko' }).issues).toEqual([koIssue]);
+    expect(verifyBookSeries(root).issues).toEqual([koIssue, enIssue]);
+    put(root, 'book/advanced/ch11-request-pipeline.md', '<a name="what-you-will-learn-in-this-chapter"></a>\n\n## Learning Objectives\n');
+    put(root, 'book/advanced/ch11-request-pipeline.ko.md', '<a name="이-챕터에서-배우는-것"></a>\n\n## 학습 목표\n');
+    expect(verifyBookSeries(root).issues).toEqual([]);
+    put(root, 'book/advanced/ch11-request-pipeline.md', '## Learning Objectives\n');
+    expect(verifyBookSeries(root).issues).toEqual([enIssue]);
+  });
+
+  it('checks a fragment in a linked page outside the selected locale and in own main URLs', () => {
+    const root = fixture();
+    const path = 'book/01-volume/README.ko.md';
+    const target = 'https://github.com/fluojs/fluo-books/blob/main/book/01-volume/ch01-subject.md#missing';
+    put(root, path, `[English](ch01-subject.md#chapter)\n[Broken](${target})\n`);
+    const result = verifyBookSeries(root, { locale: 'ko' });
+    expect(result.issues).toEqual([{ code: 'broken-fragment', path, target }]);
+    expect(result.fragments).toEqual({ self: 0, crossPage: 2, broken: 1 });
+  });
+
   it('rejects a reduced manifest rather than hiding unwritten chapters', () => {
     const root = fixture();
     put(root, 'book/series.json', JSON.stringify({ schemaVersion: 1, originalLanguage: 'ko', volumes: [] }));

@@ -120,6 +120,8 @@ Discord registration도 기본적으로 global입니다. `DiscordModule.forRoot(
 
 Slack과 Discord는 모두 진행 중인 verification이 settle될 때까지 factory-owned transport를 열린 상태로 유지한 뒤 정확히 한 번 닫고, 직접 전달한 app-owned transport는 caller ownership으로 유지합니다. Verification과 후속 owned cleanup이 모두 실패하면 Discord는 이를 `shutdown-cleanup`으로 재분류하지 않고 최초 `initialization` phase를 status diagnostics에 유지합니다. Notification rendering은 lifecycle gate 뒤에서 실행되며 transport delivery와 같은 `AbortSignal`을 받으므로, stopped service는 renderer 작업 전에 요청을 거부하고 renderer는 cancellation에 협력할 수 있습니다.
 
+<a name="173-standalone-usage-slackservice-discordservice"></a>
+
 ## 17.3 Standalone Usage: SlackService & DiscordService
 
 운영 로그 기록이나 맞춤 알림처럼 오케스트레이션이 과한 경우에는 서비스를 직접 사용할 수 있습니다.

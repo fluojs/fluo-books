@@ -1,6 +1,58 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import GithubSlugger from 'github-slugger';
+import { fromMarkdown } from 'mdast-util-from-markdown';
+import { gfmFromMarkdown } from 'mdast-util-gfm';
+import { gfm } from 'micromark-extension-gfm';
+import { parseFragment } from 'parse5';
+
+function walk(node, visit) {
+  visit(node);
+  for (const child of node.children ?? []) walk(child, visit);
+}
+
+function headingText(node) {
+  if (node.type === 'html') return '';
+  if (node.type === 'image' || node.type === 'imageReference') return node.alt ?? '';
+  if (node.type === 'break') return '\n';
+  return node.value ?? (node.children ?? []).map(headingText).join('');
+}
+
+function parseNavigation(text) {
+  const tree = fromMarkdown(text, {
+    extensions: [gfm()],
+    mdastExtensions: [gfmFromMarkdown()],
+  });
+  const definitions = new Map();
+  walk(tree, (node) => {
+    if (node.type === 'definition' && !definitions.has(node.identifier)) {
+      definitions.set(node.identifier, node.url);
+    }
+  });
+  const slugger = new GithubSlugger();
+  const anchors = new Set();
+  const links = [];
+  function readHtml(node) {
+    const attrs = new Map((node.attrs ?? []).map(({ name, value }) => [name, value]));
+    if (attrs.has('id')) anchors.add(attrs.get('id'));
+    if (node.tagName === 'a') {
+      if (attrs.has('name')) anchors.add(attrs.get('name'));
+      if (attrs.has('href')) links.push(attrs.get('href'));
+    }
+    for (const child of node.childNodes ?? []) readHtml(child);
+  }
+  walk(tree, (node) => {
+    if (node.type === 'heading') anchors.add(slugger.slug(headingText(node)));
+    if (node.type === 'link' || node.type === 'image') links.push(node.url);
+    if (node.type === 'linkReference' || node.type === 'imageReference') {
+      const url = definitions.get(node.identifier);
+      if (url !== undefined) links.push(url);
+    }
+    if (node.type === 'html') readHtml(parseFragment(node.value));
+  });
+  return { anchors, links };
+}
 
 function parseMarkdown(text) {
   const blocks = [];
@@ -32,9 +84,17 @@ function parseMarkdown(text) {
   return {
     blocks,
     unclosed: fence !== undefined,
-    links: [...prose.matchAll(/\[[^\]\n]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/gu)].map((match) => match[1]),
+    ...parseNavigation(text),
     headings: [...prose.matchAll(/^(#{1,6}) /gmu)].map((match) => match[1].length),
   };
+}
+
+function decodeLinkPart(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return undefined;
+  }
 }
 
 export function verifyBookSeries(repoRoot, { locale = 'both' } = {}) {
@@ -79,6 +139,8 @@ export function verifyBookSeries(repoRoot, { locale = 'both' } = {}) {
   }
 
   const pages = new Map();
+  const linkedPages = new Map();
+  const fragments = { self: 0, crossPage: 0, broken: 0 };
   const readPage = (path) => {
     if (!existsSync(join(root, path))) {
       issues.push({ code: 'missing-file', path });
@@ -91,15 +153,18 @@ export function verifyBookSeries(repoRoot, { locale = 'both' } = {}) {
     return text;
   };
   const localTarget = (page, target) => {
-    if (/^[a-z][a-z0-9+.-]*:/iu.test(target) || target.startsWith('#')) return undefined;
-    const pathname = decodeURIComponent(target.split(/[?#]/u)[0]);
+    const own = /^https:\/\/github\.com\/fluojs\/fluo-books\/blob\/main\/(.*)$/u.exec(target);
+    if (!own && (/^[a-z][a-z0-9+.-]*:/iu.test(target) || target.startsWith('//'))) return undefined;
+    const pathname = decodeLinkPart((own ? `/${own[1]}` : target).split(/[?#]/u)[0]);
+    if (pathname === undefined) return null;
+    if (pathname === '') return join(root, page);
     // Only website URLs redirect. Relative repository links must still exist.
     const website = /^\/(?:(?:en|ko)\/)?docs(?:\/(.*))?$/u.exec(pathname);
     if (website) {
       const stem = `apps/docs/content/docs/${website[1] ?? 'index'}`;
       return `framework:${framework.paths[`${stem}.mdx`] ? `${stem}.mdx` : `${stem}/index.mdx`}`;
     }
-    return resolve(dirname(join(root, page)), pathname);
+    return pathname.startsWith('/') ? resolve(root, `.${pathname}`) : resolve(dirname(join(root, page)), pathname);
   };
 
   for (const language of locales) {
@@ -161,12 +226,33 @@ export function verifyBookSeries(repoRoot, { locale = 'both' } = {}) {
         continue;
       }
       if (destination === undefined) continue;
+      if (destination === null) {
+        issues.push({ code: 'broken-link', path, target });
+        continue;
+      }
       if (destination.startsWith('framework:')) {
         if (!framework.paths[destination.slice('framework:'.length)]) issues.push({ code: 'broken-link', path, target });
         continue;
       }
       if (!(destination === root || destination.startsWith(root + sep)) || !existsSync(destination)) {
         issues.push({ code: 'broken-link', path, target });
+        continue;
+      }
+      const fragmentIndex = target.indexOf('#');
+      if (fragmentIndex !== -1 && fragmentIndex < target.length - 1 && /\.md$/iu.test(destination)) {
+        const sourcePath = join(root, path);
+        if (sourcePath === destination) fragments.self++;
+        else fragments.crossPage++;
+        const fragment = decodeLinkPart(target.slice(fragmentIndex + 1));
+        const relativePath = destination.slice(root.length + 1);
+        if (!pages.has(relativePath) && !linkedPages.has(relativePath)) {
+          linkedPages.set(relativePath, parseNavigation(readFileSync(destination, 'utf8')));
+        }
+        const linked = pages.get(relativePath) ?? linkedPages.get(relativePath);
+        if (fragment === undefined || !linked.anchors.has(fragment)) {
+          fragments.broken++;
+          issues.push({ code: 'broken-fragment', path, target });
+        }
       }
     }
     if (locale === 'both' && path.startsWith('book/') && !/^book\/(beginner|intermediate|advanced)\//u.test(path) && path.endsWith('.ko.md')) {
@@ -192,7 +278,7 @@ export function verifyBookSeries(repoRoot, { locale = 'both' } = {}) {
       issues.push({ code: 'unmapped-package', path: manifestPath, target: pkg.name });
     }
   }
-  return { chapters: counts.reduce((sum, count) => sum + count, 0), locales, issues };
+  return { chapters: counts.reduce((sum, count) => sum + count, 0), locales, issues, fragments };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -204,6 +290,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const result = verifyBookSeries(process.cwd(), { locale: args[1] ?? 'both' });
     for (const issue of result.issues) {
       console.error(JSON.stringify(issue));
+    }
+    if (result.fragments) {
+      const { self, crossPage, broken } = result.fragments;
+      console.log(`Internal Markdown fragments: ${self + crossPage} checked (${self} self, ${crossPage} cross-page), ${broken} broken.`);
     }
     if (result.issues.length > 0) {
       console.error(`Book series verification failed: ${result.issues.length} issue(s).`);

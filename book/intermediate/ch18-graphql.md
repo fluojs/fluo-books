@@ -150,6 +150,8 @@ class GraphqlSettings {
 export class AppModule {}
 ```
 
+<a name="184-solving-n1-with-dataloaders"></a>
+
 ## 18.4 Solving N+1 with Object Field Resolvers and DataLoaders
 
 The N+1 problem is the most common performance bottleneck in GraphQL. Fluo provides GraphQL-operation-scoped **DataLoader** support so repeated lookups in the same GraphQL operation can be grouped into batches.

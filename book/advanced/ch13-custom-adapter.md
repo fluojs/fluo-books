@@ -11,6 +11,8 @@
 <!-- fluo:docs-navigation:end -->
 This chapter explains the adapter contract and implementation standards you need when extending fluo's HTTP Runtime to a new platform. Chapter 12 covered the inside of the request processing chain. Here, we move to the transport layer that connects that chain to a real server.
 
+<a name="what-you-will-learn-in-this-chapter"></a>
+
 ## Learning Objectives
 - Understand the responsibility `HttpApplicationAdapter` owns between the framework and the Runtime.
 - Learn how `listen()` and `close()` connect to the server lifecycle.
@@ -24,11 +26,15 @@ This chapter explains the adapter contract and implementation standards you need
 - Basic understanding of Node.js HTTP servers or server libraries such as Fastify and Express.
 - Basic understanding of fluo's interface-based Runtime abstraction.
 
+<a name="131-the-adapter-a-bridge-between-framework-and-runtime"></a>
+
 ## 13.1 Adapter: The Bridge Between Framework and Runtime
 
 One of Fluo's important strengths is Runtime neutrality. The adapter pattern is the key element that makes this possible. An adapter converts the request object from a specific platform, such as Node.js, Bun, or Cloudflare Workers, into a `FrameworkRequest` that Fluo can understand, then returns the dispatcher's execution result to the platform's response object.
 
 Because the adapter owns this boundary, developers can write `Controller` or `Service` logic once, then move the same application code from Fastify to Bun, or to AWS Lambda, depending on performance requirements.
+
+<a name="132-understanding-the-httpapplicationadapter-interface"></a>
 
 ## 13.2 Analyzing the HttpApplicationAdapter Interface
 
@@ -62,6 +68,8 @@ export interface HttpApplicationAdapter {
 - `listen(dispatcher)`: The key point that starts the server and forwards every incoming HTTP request to `dispatcher.dispatch(req, res)`.
 - `close(signal)`: Called when the Runtime shuts down to clean up open sockets and resources.
 
+<a name="133-mapping-requests-and-responses-frameworkrequest-and-frameworkresponse"></a>
+
 ## 13.3 Request and Response Mapping: FrameworkRequest and FrameworkResponse
 
 The adapter's most important job is mapping. Fluo runs every pipeline from the `FrameworkRequest` provided by the adapter, and the response is abstracted as `FrameworkResponse`.
@@ -83,6 +91,8 @@ const fluoRequest: FrameworkRequest = {
 ```
 
 When the platform exposes cancellation, connect `signal` to its request/response disconnect events; otherwise provide an `isAborted()` probe. The dispatcher checks this state at its documented boundaries. Application code must still pass the signal to cancellable database, network, or other long-running operations rather than assuming the dispatcher can interrupt arbitrary work.
+
+<a name="134-in-practice-core-fastify-adapter-logic"></a>
 
 ## 13.4 In Practice: Analyzing the Core Fastify Adapter Logic
 
@@ -186,6 +196,8 @@ export function createFetchStyleHttpAdapterRealtimeCapability(
 
 The framework uses this information to validate modules that need WebSocket or raw-upgrade features, such as a Socket.IO integration, and fails fast with an error when the capability is unsupported or incompatible. Managed SSE instead requires only that the adapter expose `FrameworkResponse.stream`. When the host exposes request cancellation, the adapter should forward either `FrameworkRequest.signal` or `FrameworkRequest.isAborted()`; it should also expose response-close notifications through `stream.onClose(...)` when possible. If `stream.write(...)` reports backpressure, the dispatcher uses the optional `stream.waitForDrain()` hook when available before continuing.
 
+<a name="138-the-no-op-adapter-testing-and-custom-runtimes"></a>
+
 ## 13.8 No-op Adapter: Tests and Custom Runtimes
 
 `createNoopHttpApplicationAdapter()` is useful when verifying the framework lifecycle and Bootstrap process without starting a real network server. It does not receive requests, but it still lets the application shell and lifecycle contract run, so you can test runtime assembly without network cost.
@@ -212,6 +224,8 @@ Network errors or body parsing errors that occur inside the adapter should be pl
 ## 13.10 Adapter Evolution: HTTP/3 and QUIC Support
 
 Fluo's adapter structure responds flexibly to transport layer changes. Even if the underlying server library is upgraded to support HTTP/3, upper-level business logic does not change as long as the adapter preserves the `FrameworkRequest` and `FrameworkResponse` contracts. The change stays inside the transport layer, while Controllers and Services continue to work with the same input and output abstractions. That is the practical standard for platform independence.
+
+<a name="1311-collaboration-between-adapters-and-binders"></a>
 
 ## 13.11 Collaboration Between Adapters and the Binder
 
