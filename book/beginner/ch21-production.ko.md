@@ -4,7 +4,7 @@
 # Chapter 21. Production Readiness
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -33,7 +33,7 @@
 5.  **Operations**: 캐싱, 헬스 체크, 메트릭, 그리고 관측 가능성.
 6.  **Quality Assurance**: 단위 테스트 및 통합 테스트.
 
-이 구조와 운영 장치는 앱에 맞게 구현하고 실제 트래픽을 받기 전에 확인할 설계 항목입니다. 입문 실습 결과는 [현재 튜토리얼의 테스트](../../apps/docs/content/docs/tutorial/testing.mdx)에서 확인하며, 그것만으로 프로덕션 적합성을 보장하지 않습니다.
+이 구조와 운영 장치는 앱에 맞게 구현하고 실제 트래픽을 받기 전에 확인할 설계 항목입니다. 입문 실습 결과는 [현재 튜토리얼의 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/testing.mdx)에서 확인하며, 그것만으로 프로덕션 적합성을 보장하지 않습니다.
 
 ## 21.2 Production Checklist: Security
 애플리케이션을 인터넷에 노출하기 전에 다음 보안 조치가 되어 있는지 확인하세요. 프로덕션 보안은 코드만의 문제가 아니라, 방어적인 설정과 운영 절차의 문제입니다.

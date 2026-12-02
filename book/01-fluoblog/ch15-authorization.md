@@ -637,12 +637,12 @@ FluoBlog now follows "Is this person logged in?" with "May this person edit this
 
 ## Evidence and Further Source Reading
 
-- [HTTP route, guard, and exception contracts](../../packages/http/README.md)
-- [HTTP public exports](../../packages/http/src/index.portable.ts), [guard-chain rejection behavior](../../packages/http/src/guards.ts)
-- [HTTP exceptions with explicit status codes](../../packages/http/src/exceptions.ts)
-- [Passport authentication and scope contracts](../../packages/passport/README.md)
-- [Guard attachment by authentication decorators](../../packages/passport/src/decorators.ts), [scope-merging implementation](../../packages/passport/src/scope.ts)
-- [Insufficient-scope and authentication-failure tests](../../packages/passport/src/guard.test.ts)
-- [Prisma transaction boundary contract](../../packages/prisma/README.md)
+- [HTTP route, guard, and exception contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.md)
+- [HTTP public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/index.portable.ts), [guard-chain rejection behavior](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/guards.ts)
+- [HTTP exceptions with explicit status codes](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts)
+- [Passport authentication and scope contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/README.md)
+- [Guard attachment by authentication decorators](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/decorators.ts), [scope-merging implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/scope.ts)
+- [Insufficient-scope and authentication-failure tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/guard.test.ts)
+- [Prisma transaction boundary contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md)
 
 [Previous Chapter](./ch14-authentication.md) | [Volume 1 Contents](./toc.md) | [Next Chapter](./ch16-abuse-protection.md)

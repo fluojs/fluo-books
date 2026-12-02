@@ -324,20 +324,20 @@ FluoBlog는 이제 개발용과 운영용 주소를 소스 코드에서 분리�
 
 이 장은 Docs의 설정·시작 순서를 하나의 FluoBlog snapshot으로 설명한다. 허용 URL과 엄격한 포트, env 파일 선택은 앱의 정책이며, 등록 API 자체의 기본값과 구별한다.
 
-- [문서 권위와 Book의 역할](../../docs/contracts/documentation-authority.ko.md)
-- [설정 로드, 우선순위와 검증 계약](../../docs/architecture/config-and-environments.ko.md)
-- [설정 검증·metadata 준비와 bootstrap 경계](../../docs/getting-started/bootstrap-paths.ko.md)
+- [문서 권위와 Book의 역할](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/documentation-authority.ko.md)
+- [설정 로드, 우선순위와 검증 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/config-and-environments.ko.md)
+- [설정 검증·metadata 준비와 bootstrap 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/bootstrap-paths.ko.md)
 
 ## 근거가 되는 구현과 계약
 
-- [설정 패키지의 등록·우선순위·실행 환경 계약](../../packages/config/README.ko.md)
-- [공개 export](../../packages/config/src/index.ts)와 [설정 옵션 타입](../../packages/config/src/types.ts)
-- [파일 입력, 미정의 값 제거, 병합, 검증 구현](../../packages/config/src/load.ts)
-- [모듈 등록과 스냅샷 제공](../../packages/config/src/module.ts)
-- [읽기와 clone 구현](../../packages/config/src/service.ts)
-- [다중 env 파일, 빈 목록, watch 계약 테스트](../../packages/config/src/load-env-file-paths.test.ts)
-- [객체와 배열의 병합 계약 테스트](../../packages/config/src/load-merge-contract.test.ts)
-- [설정 스냅샷과 HTTP 어댑터의 시작 순서 계약](../../docs/getting-started/migrate-from-nestjs.ko.md)
-- [Fastify static factory와 시작 옵션](../../packages/platform-fastify/src/adapter.ts)
+- [설정 패키지의 등록·우선순위·실행 환경 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/README.ko.md)
+- [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/index.ts)와 [설정 옵션 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/types.ts)
+- [파일 입력, 미정의 값 제거, 병합, 검증 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/load.ts)
+- [모듈 등록과 스냅샷 제공](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/module.ts)
+- [읽기와 clone 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/service.ts)
+- [다중 env 파일, 빈 목록, watch 계약 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/load-env-file-paths.test.ts)
+- [객체와 배열의 병합 계약 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/load-merge-contract.test.ts)
+- [설정 스냅샷과 HTTP 어댑터의 시작 순서 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-from-nestjs.ko.md)
+- [Fastify static factory와 시작 옵션](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/src/adapter.ts)
 
 [이전: 사용자가 이해할 수 있는 API 계약 만들기](./ch08-api-contracts.ko.md) · [1권 목차](./toc.ko.md) · [다음: 메모리의 게시글을 데이터베이스로 옮기기](./ch10-prisma-persistence.ko.md)

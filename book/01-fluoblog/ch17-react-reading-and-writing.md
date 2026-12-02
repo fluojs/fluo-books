@@ -19,7 +19,7 @@ The code in this chapter is application code to place in the `fluo-blog` you cre
 Keep this chapter's native editor and server-side version check first. For search
 or row saves without document navigation, opt into background on the existing
 provider's `useForm`, without another fetcher or client matcher. The executable
-companion is `/catalog/background` in the [Vite example](../../examples/react-vite-ssr/README.md).
+companion is `/catalog/background` in the [Vite example](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/react-vite-ssr/README.md).
 Observe real search results, two concurrent row writes and saved/read-failed outcomes.
 
 ```tsx
@@ -34,7 +34,7 @@ Call inside a component and spread `search.formProps` on its native form. The sa
 HTTP handler serves JSON reads and native HTML search. Handwritten fields keep read
 data `unknown`. Cancellation is not rollback or a replacement for this chapter's
 version/idempotency checks. `tests/background-interactions.spec.ts` exercises
-reversed responses and cleanup; the [form contract](../../docs/contracts/react-progressive-forms.md)
+reversed responses and cleanup; the [form contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-progressive-forms.md)
 owns defaults, failures and lifecycle.
 
 The stable path in `@fluojs/react` is React SSR over HTTP. `@Router` and `@Path` sit on top of existing HTTP route metadata. They do not discover routes automatically from React filenames, and components do not create a new authentication pipeline. The same middleware, guards, DTO binding, and request scope apply as for the API.
@@ -725,13 +725,13 @@ This approach is not the final form of a sophisticated editor. It carries the co
 
 ## Implementation References
 
-- [React README: Modules, SSR, and Native Forms](../../packages/react/README.md)
-- [React Public Exports](../../packages/react/src/index.ts), [ReactModule Registration Implementation](../../packages/react/src/module.ts)
-- [Direct ReactElement Return Tests](../../packages/react/src/direct-page-return.test.ts), [SSR Request Lifecycle Tests](../../packages/react/src/lifecycle-pipeline.test.ts)
-- [Vite README](../../packages/vite/README.md), [Decorator Transform Targets and Order](../../packages/vite/src/decorators-plugin.ts)
-- [HTTP Request, Response, and Principal Types](../../packages/http/src/types.ts), [Fastify Multipart Support](../../packages/platform-fastify/README.md)
-- [Passport Strategies and Local Registration](../../packages/passport/README.md), [Setting the Principal and Checking Scopes](../../packages/passport/src/guard.ts)
-- [Writing and Clearing Cookies](../../packages/passport/src/cookie/cookie-manager.ts), [Prisma current and transaction](../../packages/prisma/README.md)
+- [React README: Modules, SSR, and Native Forms](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/README.md)
+- [React Public Exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/index.ts), [ReactModule Registration Implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/module.ts)
+- [Direct ReactElement Return Tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/direct-page-return.test.ts), [SSR Request Lifecycle Tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/lifecycle-pipeline.test.ts)
+- [Vite README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/README.md), [Decorator Transform Targets and Order](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/decorators-plugin.ts)
+- [HTTP Request, Response, and Principal Types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/types.ts), [Fastify Multipart Support](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/README.md)
+- [Passport Strategies and Local Registration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/README.md), [Setting the Principal and Checking Scopes](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/guard.ts)
+- [Writing and Clearing Cookies](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/cookie/cookie-manager.ts), [Prisma current and transaction](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md)
 
 
 ## Hydrated session approval and app-owned cleanup
@@ -752,14 +752,14 @@ Notification settlement does not prove SDK disposal. The runnable fixture operat
 a real channel, observes both port closes, holds an old HTTP body, proves public
 cancellation before release, and recovers another user's fresh page.
 
-Use [session migration](../../docs/getting-started/migrate-react-session-composition.md)
+Use [session migration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-react-session-composition.md)
 and `examples/react-vite-ssr/tests/session-transition.spec.ts` alongside the native
 exercises below. Cross-tab cookie detection and future dirty-navigation confirmation
 are not provided here; auth revocation takes priority over that later composition.
 
 ## Progressive native HTTP forms
 
-The [progressive form contract](../../docs/contracts/react-progressive-forms.md) connects `useForm` in the existing
+The [progressive form contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-progressive-forms.md) connects `useForm` in the existing
 provider with root `ReactModule.formResult` through one native HTTP path. HTTP
 still owns DTO/guard/interceptor, request scope, status and errors; native
 POST/303/GET remains. Distinguish confirmed `saved` from a failed follow-up read,
@@ -769,7 +769,7 @@ Automatic form refresh retains unrelated form input/errors/focus and the shell;
 existing explicit `useRouter().refresh()` still resets page state after approval.
 
 This is the writer-screen progressive-interaction companion. Follow the
-[official catalog example](../../examples/react-vite-ssr/README.md) for the complete
+[official catalog example](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/react-vite-ssr/README.md) for the complete
 production CRUD execution path. Keep this chapter's native writes intact;
 manuscript checks are not evidence of browser execution.
 
@@ -837,8 +837,8 @@ retain input and confirm through an authoritative read rather than automatically
 repeating POST. Native success remains POST/303/GET, with the same session and
 public-prefetch restrictions.
 
-Follow the [type contract](../../docs/contracts/react-end-to-end-types.md) and
-[migration](../../docs/getting-started/migrate-react-typegen.md) to put `--check`
+Follow the [type contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-end-to-end-types.md) and
+[migration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-react-typegen.md) to put `--check`
 before ordinary typecheck/build. This extension also requires DB/browser exercise;
 manuscript checks alone do not make it an executed example.
 
@@ -858,9 +858,9 @@ Logout/401/403 revoke protected content/head/input and decision authority before
 an open dirty decision. Only managed tagged same-document history is recoverable;
 native new tabs, JS-disabled forms and untagged/cross-document exits are separate
 boundaries. beforeunload does not guarantee async save or tab-termination recovery.
-Follow the [owning contract](../../docs/contracts/react-navigation-payload.md#navigation-permission)
-and [migration](../../docs/getting-started/migrate-react-navigation-guards.md), then
-run the [example](../../examples/react-vite-ssr/README.md#navigation-permission).
+Follow the [owning contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-navigation-payload.md#navigation-permission)
+and [migration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-react-navigation-guards.md), then
+run the [example](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/react-vite-ssr/README.md#navigation-permission).
 
 ## Long editing and jukebox verification
 
@@ -870,7 +870,7 @@ session-aware resource to repeat QR/songs/history. Check the actual MessageChann
 next operation/ack, the same document and warmed quiescence baseline together.
 A counter label or one heap decrease does not prove resource preservation.
 
-The [long-session guide](../../docs/guides/react-long-session-reliability.md) explains
+The [long-session guide](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/guides/react-long-session-reliability.md) explains
 seed/index/fault traces, at least 1,000 measured actions, a separate actual two-hour
 soak and exact-head handoff. Source harnesses and Book checks are not run evidence.
 Logout/401/403 must revoke protected content and close actual ports; explicit

@@ -426,12 +426,12 @@ DB 변경은 새 앱 시작과 분리해서 생각한다. 이전 코드와 새 �
 
 원고 통합 검토에서는 코드·공개 API를 대조하고, 코드 블록을 메모리에서 변환해 기존 패키지 산출물과 연결한 좁은 요청·Cron·lifecycle 시험 6개를 통과했다. 전역 async Prisma 등록과 Terminus 접근 경계도 드라이버 대역으로 확인했다. 운영 코드와 좁은 시험의 TypeScript strict 검사에서는 외부 애플리케이션 연결부 4개를 선언용 대역으로 둔 17개 가상 파일에서 진단이 없었다. 이는 생성된 Prisma 모델을 포함한 전체 앱 typecheck가 아니다. 위 `test/release-app.spec.ts`, 실제 PostgreSQL·Redis·SMTP·브라우저·SIGTERM 시험은 실행하지 않았다. 한국어 book 구조 검사 `pnpm book:check:ko`는 72장 통과했으며 전체 governance·package build suite는 재실행하지 않았다. 독자 앱에서는 `pnpm exec vitest run src/operations/release-boundary.spec.ts test/release-app.spec.ts --maxWorkers=1`로 좁은 gate 시험과 실제 조립 앱 fixture를 모두 검증하고, 별도 브라우저·메일·signal 실험으로 보완한다. 본문의 가상 출시와 회고는 실행 결과가 아니다.
 
-- [공식 테스트 도구와 request-level 시험 경계](../../packages/testing/README.ko.md)
-- [Test.createApp의 bootstrap·dispatch·close 구현](../../packages/testing/src/module.ts)
-- [테스트 앱과 provider override의 공개 타입](../../packages/testing/src/types.ts)
-- [테스트 계층과 lifecycle 정리 계약](../../docs/contracts/testing-guide.ko.md)
-- [Metrics의 HTTP·Registry·platform telemetry 계약](../../packages/metrics/README.ko.md)
-- [scrape와 접근 거절의 요청 테스트](../../packages/metrics/src/metrics-module.request.test.ts)
-- [Terminus의 진단·readiness 참여 계약](../../packages/terminus/README.ko.md)
-- [indicator 결과와 진단 집계 테스트](../../packages/terminus/src/health-check.test.ts)
-- [시작·종료 순서와 호스트 소유권](../../docs/architecture/lifecycle-and-shutdown.md)
+- [공식 테스트 도구와 request-level 시험 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/README.ko.md)
+- [Test.createApp의 bootstrap·dispatch·close 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/module.ts)
+- [테스트 앱과 provider override의 공개 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/types.ts)
+- [테스트 계층과 lifecycle 정리 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/testing-guide.ko.md)
+- [Metrics의 HTTP·Registry·platform telemetry 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/metrics/README.ko.md)
+- [scrape와 접근 거절의 요청 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/metrics/src/metrics-module.request.test.ts)
+- [Terminus의 진단·readiness 참여 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/terminus/README.ko.md)
+- [indicator 결과와 진단 집계 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/terminus/src/health-check.test.ts)
+- [시작·종료 순서와 호스트 소유권](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/lifecycle-and-shutdown.md)

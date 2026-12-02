@@ -950,9 +950,9 @@ FluoBlog now attempts publication even while the operator is offline. In return,
 
 ## Implementation References
 
-- [Cron registration, timezones, overlapping execution, and shutdown contracts](../../packages/cron/README.md)
-- [Public Cron types and the scheduler replacement boundary](../../packages/cron/src/types.ts)
-- [Scheduler lifecycle and tick admission control](../../packages/cron/src/service.ts)
-- [Job invocation and error-hook handling](../../packages/cron/src/task-runner.ts)
-- [Tests for pending ticks and lease races during shutdown](../../packages/cron/src/lifecycle-race.test.ts)
-- [Prisma registration, transaction, and shutdown contracts](../../packages/prisma/README.md)
+- [Cron registration, timezones, overlapping execution, and shutdown contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/README.md)
+- [Public Cron types and the scheduler replacement boundary](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/src/types.ts)
+- [Scheduler lifecycle and tick admission control](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/src/service.ts)
+- [Job invocation and error-hook handling](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/src/task-runner.ts)
+- [Tests for pending ticks and lease races during shutdown](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/src/lifecycle-race.test.ts)
+- [Prisma registration, transaction, and shutdown contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md)

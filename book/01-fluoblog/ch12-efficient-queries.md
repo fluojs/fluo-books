@@ -525,12 +525,12 @@ Starting in the next chapter, we remove the assumption that the operator is the 
 
 ## Supporting Implementations and Contracts
 
-- [Prisma registration, transaction-aware queries, and manual boundary contracts](../../packages/prisma/README.md)
-- [Public exports](../../packages/prisma/src/index.ts) and [compatible client range](../../packages/prisma/package.json)
-- [`current()` and raw query method forwarding implementation](../../packages/prisma/src/service.ts)
-- [Injectable service and client types](../../packages/prisma/src/types.ts)
-- [Tests for forwarding top-level client methods to the current context](../../packages/prisma/src/transaction-decorator.red.test.ts)
-- [Tests for using the same registration in sibling feature modules](../../packages/prisma/src/module-global-visibility.test.ts)
-- [Evidence for connecting repository and service calls](../../packages/prisma/src/vertical-slice.test.ts)
+- [Prisma registration, transaction-aware queries, and manual boundary contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md)
+- [Public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts) and [compatible client range](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/package.json)
+- [`current()` and raw query method forwarding implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts)
+- [Injectable service and client types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts)
+- [Tests for forwarding top-level client methods to the current context](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/transaction-decorator.red.test.ts)
+- [Tests for using the same registration in sibling feature modules](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module-global-visibility.test.ts)
+- [Evidence for connecting repository and service calls](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/vertical-slice.test.ts)
 
 [Previous: Making Post Publication a Single Operation](./ch11-publishing-transactions.md) - [Volume 1 Contents](./toc.md) - [Next: Modeling Users and Credentials](./ch13-accounts-and-credentials.md)

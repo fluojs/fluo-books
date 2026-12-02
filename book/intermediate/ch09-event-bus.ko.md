@@ -4,7 +4,7 @@
 # Chapter 9. Event Bus and Domain Events
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -131,7 +131,7 @@ export class CheckoutService {
 
 `publish(...)` completion은 dispatch completion boundary입니다. 일치하는 local listener 실패는 log되고 격리되며, 다른 matching listener는 계속 실행됩니다. Local listener 실패만으로 `publish(...)`를 reject하지 않습니다. Inbound transport listener에는 같은 isolation 규칙이 적용되므로 inbound callback completion은 격리된 listener 실패를 외부로 드러내지 않습니다. Publisher completion은 모든 listener가 성공했음을 증명하지 않습니다. Timeout, cancellation, transport publication, bootstrap 및 그 밖의 publisher 실패는 이 listener-failure 계약의 범위 밖에 있습니다. 해당 실패는 각각 별도로 문서화된 동작을 유지합니다.
 
-필수 reaction의 결과를 판단해야 할 때는 `EventBusService.publish(event, options?)`를 사용합니다. 결과에는 raw error가 노출되지 않지만 안전한 target/status 메시지는 유지됩니다. 정확한 API 소유자는 [패키지 README](../../packages/event-bus/README.ko.md)입니다.
+필수 reaction의 결과를 판단해야 할 때는 `EventBusService.publish(event, options?)`를 사용합니다. 결과에는 raw error가 노출되지 않지만 안전한 target/status 메시지는 유지됩니다. 정확한 API 소유자는 [패키지 README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/README.ko.md)입니다.
 
 `settled` 결과에는 성공과 실패가 함께 있을 수 있습니다. 호출자는 `status`, 결과가 비어 있지 않은지, 모든 outcome이 `succeeded`인지 검사해야 합니다. 실패는 `reason: 'handler' | 'transport' | 'not-callable'`, timeout은 `timed-out`과 `timeoutMs`, cancellation은 `cancelled`와 `started`로 나타납니다. 로컬 핸들러도 구성된 transport도 없으면 `no-recipients`이며, lifecycle의 `stopping`/`stopped`/`failed`는 `rejected` reason으로 반환됩니다. Discovery/preparation 오류는 여전히 reject하고 aggregate-reject API는 없습니다.
 
@@ -139,7 +139,7 @@ Outcome은 일치하는 effective 로컬 핸들러의 discovery 순서로 발행
 
 Awaited timeout/cancellation 뒤에도 시작된 작업은 shutdown 추적 대상입니다. `waitForHandlers: false`는 `background`와 `completion: Promise<EventPublishSettlement>`를 반환하며 timeout과 시작 후 cancellation을 무시하고 실제 작업 결과를 관찰합니다. 이미 abort된 signal은 시작 전 작업을 건너뛰지만 completion은 bounded shutdown 뒤에도 pending일 수 있고 process exit 때 사라질 수 있습니다.
 
-[인증 후 bookkeeping과 필수 결과 검사 예제](../../apps/docs/content/docs/guides/messaging-workflows.mdx)는 token record ID만 발행하고 credential은 제외하며, last-used 실패가 이미 성공한 인증을 뒤집지 않는 best-effort 정책을 비교합니다. [현재 Book의 실패 실험](../02-fluoshop/ch13-domain-events.ko.md)은 일반 raw `Error` 관측을 보존하면서 결과 API를 설명합니다. [실행 예제](../../packages/event-bus/examples/publish-results.ts), [결과 테스트](../../packages/event-bus/src/publish-result.test.ts), [bound 테스트](../../packages/event-bus/src/publish-result-bounds.test.ts), [lifecycle 테스트](../../packages/event-bus/src/publish-result-lifecycle.test.ts)가 구현 근거이며, 소유자 명령은 `pnpm --dir packages/event-bus test`와 `pnpm --filter '@fluojs/event-bus...' build`입니다.
+[인증 후 bookkeeping과 필수 결과 검사 예제](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/guides/messaging-workflows.mdx)는 token record ID만 발행하고 credential은 제외하며, last-used 실패가 이미 성공한 인증을 뒤집지 않는 best-effort 정책을 비교합니다. [현재 Book의 실패 실험](../02-fluoshop/ch13-domain-events.ko.md)은 일반 raw `Error` 관측을 보존하면서 결과 API를 설명합니다. [실행 예제](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/examples/publish-results.ts), [결과 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/publish-result.test.ts), [bound 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/publish-result-bounds.test.ts), [lifecycle 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/publish-result-lifecycle.test.ts)가 구현 근거이며, 소유자 명령은 `pnpm --dir packages/event-bus test`와 `pnpm --filter '@fluojs/event-bus...' build`입니다.
 
 ### 9.3.2 Why this is better than chained service calls
 

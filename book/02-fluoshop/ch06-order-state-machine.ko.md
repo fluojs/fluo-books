@@ -280,7 +280,7 @@ export class OrderTransitionsService {
 
 첫 요청이 버전 0에서 1로 바꾼 후 두 번째 요청의 조건부 갱신이 실행되면, 두 번째는 변경 건수 0을 받는다. 그 요청은 감사 기록을 만들지 않고 예외로 끝난다. 반대로 갱신은 성공했는데 감사 행 삽입이 실패하면 트랜잭션 전체가 롤백된다. 이 구현은 `shouldRollback`을 설정하지 않았으므로 오류를 잡아서 `{ ok: false }`를 반환하면 앞의 갱신이 커밋될 수 있다. 이 장의 DB 원자성 경계에서는 실패를 예외로 전달한다.
 
-소비자 Result로 예상된 거절을 표현하려면 [반환값 기반 롤백 계약](../../docs/architecture/transactions.ko.md#반환값-기반-롤백)에 따라 마지막 Fluo boundary에 predicate를 명시하는 별도 선택이 필요하다. 성공한 rollback 뒤 같은 루트 실패값을 받는 것과 commit 성공은 다르다. 중첩 opt-in 실패가 표시한 sticky rollback-only도 루트에서 무시할 수 없으며 native 오류는 계속 전파된다. 이 기능이 주문 전이 규칙이나 아래 예외 기반 HTTP 계약을 자동으로 바꾸지는 않는다.
+소비자 Result로 예상된 거절을 표현하려면 [반환값 기반 롤백 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md#반환값-기반-롤백)에 따라 마지막 Fluo boundary에 predicate를 명시하는 별도 선택이 필요하다. 성공한 rollback 뒤 같은 루트 실패값을 받는 것과 commit 성공은 다르다. 중첩 opt-in 실패가 표시한 sticky rollback-only도 루트에서 무시할 수 없으며 native 오류는 계속 전파된다. 이 기능이 주문 전이 규칙이나 아래 예외 기반 HTTP 계약을 자동으로 바꾸지는 않는다.
 
 Result rollback에는 native 증거에 기반한 `rollbackObserver` 등록도 필요합니다. Sentinel이나 local session 상태는 rollback 성공 증거가 아닙니다. Capability가 없으면 callback 전에 거부하고, 확인이 누락되거나 실패하면 native 오류 또는 `TransactionRollbackUnconfirmedError`를 던지며 정상 Result로 바꾸지 않습니다. 구체적인 등록 helper와 지원 범위는 위 공유 계약을 따릅니다.
 
@@ -394,9 +394,9 @@ test('ownership does not grant permission to confirm payment', () => {
 
 - [이전 장의 금액 계산과 스냅샷 계약](./ch05-cart-and-pricing.ko.md)
 - [공통 주문 필드와 상태 이름](../EDITORIAL.ko.md)
-- [Prisma 서비스 트랜잭션과 중첩 경계 계약](../../packages/prisma/README.ko.md)
-- [트랜잭션 실행 구현](../../packages/prisma/src/service.ts), [모듈과 트랜잭션 테스트](../../packages/prisma/src/module.test.ts)
-- [HTTP 예외 생성자와 실제 상태 코드](../../packages/http/src/exceptions.ts)
-- [명시적인 클래스 주입과 모듈 등록](../../packages/core/README.ko.md)
+- [Prisma 서비스 트랜잭션과 중첩 경계 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)
+- [트랜잭션 실행 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts), [모듈과 트랜잭션 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.test.ts)
+- [HTTP 예외 생성자와 실제 상태 코드](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts)
+- [명시적인 클래스 주입과 모듈 등록](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md)
 
 [이전: 장바구니 가격을 믿으면 안 되는 이유](./ch05-cart-and-pricing.ko.md) · [2권 목차](./toc.ko.md) · [다음: 마지막 티셔츠를 두 사람이 구매한다면](./ch07-inventory-concurrency.ko.md)

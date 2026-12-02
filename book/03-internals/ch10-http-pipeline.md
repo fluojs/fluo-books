@@ -285,11 +285,11 @@ We can now see `/orders/:id` as a path built jointly by metadata, mapping, reque
 
 ## Sources and Verification Evidence
 
-- [HTTP README](../../packages/http/README.md), [HTTP public exports](../../packages/http/src/index.portable.ts)
-- [DI, scope, and module contracts in the core README](../../packages/core/README.md), [public exports](../../packages/core/src/index.ts)
-- [Handler mapping](../../packages/http/src/mapping.ts), [dispatcher](../../packages/http/src/dispatch/dispatcher.ts)
-- [Guard execution](../../packages/http/src/guards.ts), [interceptor chain](../../packages/http/src/interceptors.ts), [controller invocation and DTO boundary](../../packages/http/src/dispatch/dispatch-handler-policy.ts)
-- [Lifecycle ordering tests](../../packages/http/src/dispatch/dispatcher-lifecycle-ordering.test.ts), [cancellation path tests](../../packages/http/src/dispatch/dispatcher-cancellation.test.ts)
-- [HTTP runtime contract](../../docs/architecture/http-runtime.md)
+- [HTTP README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.md), [HTTP public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/index.portable.ts)
+- [DI, scope, and module contracts in the core README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.md), [public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts)
+- [Handler mapping](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/mapping.ts), [dispatcher](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher.ts)
+- [Guard execution](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/guards.ts), [interceptor chain](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/interceptors.ts), [controller invocation and DTO boundary](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatch-handler-policy.ts)
+- [Lifecycle ordering tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher-lifecycle-ordering.test.ts), [cancellation path tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher-cancellation.test.ts)
+- [HTTP runtime contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/http-runtime.md)
 
 This chapter's experiment targets the dispatcher's internal surface. It does not, by itself, verify transmission outcomes or latency through a real Fastify listener, proxy, or TLS connection.

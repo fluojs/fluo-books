@@ -4,7 +4,7 @@
 # Chapter 13. Transactions and Data Access Patterns
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -127,9 +127,9 @@ Prisma의 boundary 옵션은 기존 인수 뒤에 추가합니다. 수동 호출
 
 ### Nested Transactions and Reusability
 
-반환값으로 rollback을 선택하려면 기존 마지막 Fluo boundary에 `shouldRollback`을 명시합니다. 소비자가 정한 `Result`에 맞춘 `TransactionBoundaryOptions<Result<T>>` 예제는 [Prisma README](../../packages/prisma/README.ko.md#반환값으로-롤백-선택)를 참고하세요. 옵션 생략 시 실패처럼 보이는 값도 정상 반환이므로 commit할 수 있습니다. 루트 predicate가 실패를 선택하면 native rollback·cleanup 성공 뒤 같은 값을 반환합니다.
+반환값으로 rollback을 선택하려면 기존 마지막 Fluo boundary에 `shouldRollback`을 명시합니다. 소비자가 정한 `Result`에 맞춘 `TransactionBoundaryOptions<Result<T>>` 예제는 [Prisma README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md#반환값으로-롤백-선택)를 참고하세요. 옵션 생략 시 실패처럼 보이는 값도 정상 반환이므로 commit할 수 있습니다. 루트 predicate가 실패를 선택하면 native rollback·cleanup 성공 뒤 같은 값을 반환합니다.
 
-중첩 predicate의 실패는 원래 값을 반환하면서 공유 owner를 sticky rollback-only로 만듭니다. 루트도 자기 결과를 거부하면 루트 값을, 그렇지 않으면 rollback 뒤 첫 중첩 실패값을 `readonly result: unknown`으로 담은 `TransactionRollbackOnlyError`를 받습니다. 미지원 fallback/legacy target은 callback 전에 `TransactionRollbackCapabilityError`로 거부합니다. native 오류는 domain 결과로 가리지 않으며 이미 commit한 `AfterCommitError`와 다릅니다. 잡힌 평범한 중첩 예외는 rollback-only를 만들지 않고 기존 commit/hook을 유지합니다. rollback은 모든 hook을 버리고 native callback retry는 새 owner를 사용합니다. 외부 raw transaction·Redis `MULTI/EXEC`는 지원하지 않고 savepoint·durability 보장을 추가하지 않습니다. [공유 owner 계약](../../docs/architecture/transactions.ko.md#반환값-기반-롤백)이 상세 의미를 소유합니다.
+중첩 predicate의 실패는 원래 값을 반환하면서 공유 owner를 sticky rollback-only로 만듭니다. 루트도 자기 결과를 거부하면 루트 값을, 그렇지 않으면 rollback 뒤 첫 중첩 실패값을 `readonly result: unknown`으로 담은 `TransactionRollbackOnlyError`를 받습니다. 미지원 fallback/legacy target은 callback 전에 `TransactionRollbackCapabilityError`로 거부합니다. native 오류는 domain 결과로 가리지 않으며 이미 commit한 `AfterCommitError`와 다릅니다. 잡힌 평범한 중첩 예외는 rollback-only를 만들지 않고 기존 commit/hook을 유지합니다. rollback은 모든 hook을 버리고 native callback retry는 새 owner를 사용합니다. 외부 raw transaction·Redis `MULTI/EXEC`는 지원하지 않고 savepoint·durability 보장을 추가하지 않습니다. [공유 owner 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md#반환값-기반-롤백)이 상세 의미를 소유합니다.
 
 Result rollback에는 native 증거에 기반한 `rollbackObserver` 등록도 필요합니다. Sentinel이나 local session 상태는 rollback 성공 증거가 아닙니다. Capability가 없으면 callback 전에 거부하고, 확인이 누락되거나 실패하면 native 오류 또는 `TransactionRollbackUnconfirmedError`를 던지며 정상 Result로 바꾸지 않습니다. 구체적인 등록 helper와 지원 범위는 위 공유 계약을 따릅니다.
 
@@ -139,7 +139,7 @@ after-commit 큐도 공유합니다. 성공한 바깥 네이티브 커밋 뒤에
 
 모든 훅을 시도한 뒤 실패가 있으면 `AggregateError`를 확장한 `AfterCommitError`로 보고합니다. `readonly committed = true`는 DB가 이미 커밋됐다는 뜻이며, `results: readonly PromiseSettledResult<void>[]`에는 모든 성공·실패 결과가 FIFO로, `errors`에는 모든 실패가 담깁니다. DB 롤백이나 전체 트랜잭션 재시도 대상이 아닙니다. `AfterCommitCallback`, `TransactionBoundaryOptions`, `AfterCommitCapabilityError`, `AfterCommitError`는 `@fluojs/prisma` 루트 export입니다.
 
-원시 client의 외부 트랜잭션이나 다른 wrapper·connection은 관찰하지 않습니다. Redis에도 Fluo 소유 커밋 추적이 없으며 DB 훅에서 Redis를 호출해도 DB+Redis 원자성은 생기지 않습니다. 이 API는 성공한 프로세스 내부 소유 경계의 실행 순서만 다루고 outbox, 크래시 복구, 네트워크 exactly-once를 약속하지 않습니다. 공통 계약은 [Transaction Context](../../docs/architecture/transactions.ko.md), API는 [Prisma README](../../packages/prisma/README.ko.md), 검증 대상은 [after-commit 테스트](../../packages/prisma/src/after-commit.test.ts)입니다.
+원시 client의 외부 트랜잭션이나 다른 wrapper·connection은 관찰하지 않습니다. Redis에도 Fluo 소유 커밋 추적이 없으며 DB 훅에서 Redis를 호출해도 DB+Redis 원자성은 생기지 않습니다. 이 API는 성공한 프로세스 내부 소유 경계의 실행 순서만 다루고 outbox, 크래시 복구, 네트워크 exactly-once를 약속하지 않습니다. 공통 계약은 [Transaction Context](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md), API는 [Prisma README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md), 검증 대상은 [after-commit 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/after-commit.test.ts)입니다.
 
 ## 13.4 Advanced Patterns and Internals
 

@@ -41,7 +41,7 @@ Client component의 SSR 처리는 browser 조건만으로 제외되지 않는다
 `@`도 기존 content 조건에 일치할 수 있으므로 명시적인 경계가 필요하다.
 `preserveModulePaths: true`는 Babel 결과의 경로를 `.js`로 바꾸지 않는다.
 Next 16.3.4에서 재현한 `store.ts.js` SSR import 실패는
-[실제 fixture](../../packages/platform-nextjs/e2e/README.ko.md)로 비교할 수 있다.
+[실제 fixture](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/e2e/README.ko.md)로 비교할 수 있다.
 두 번째 인자를 생략하면 기존의 넓은 선택 범위와 `.js` 출력 규칙을 유지하며,
 이 opt-in은 webpack이나 `.tsx` decorator 지원을 추가하지 않는다.
 
@@ -138,7 +138,7 @@ adapter 생성과 accessor의 공개 import는 root, App/Pages host bridge는 �
 constructor와 상속은 유지하지만 정상 route 연결은 아래 lazy facade를 사용한다.
 `nextAdapter.GET` 등의 instance 별칭을 export하지 않는다. Next가 요구하는
 일곱 route export는 facade에서 계속 제공한다. 이전 표면별 교체 방법은
-[API migration](../../packages/platform-nextjs/README.ko.md#api-migration)에 있다.
+[API migration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/README.ko.md#api-migration)에 있다.
 
 다음은 완전한 `src/backend.ts`다. adapter는 application을 생성하지 않는다. runtime이 module graph와 DI를 구성하고 `app.listen()`을 통해 dispatcher를 adapter에 연결한다.
 
@@ -244,7 +244,7 @@ type-only import로 사용하고, 실제 provider를 소유한 `PostsModule`에�
 RSC/auth용 작은 application 함수가
 `(await getApplication()).app.container.resolve(POSTS)`를 반환하면
 `Promise<PostsReader>` 추론을 유지하면서 반복 accessor 코드가 줄어든다.
-정확한 파일별 예제는 [Next README](../../packages/platform-nextjs/README.ko.md#process-local-application-accessor)에 있다.
+정확한 파일별 예제는 [Next README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/README.ko.md#process-local-application-accessor)에 있다.
 
 같은 key의 첫 호출이 loader를 소유하며 실패도 보존한다. HMR에서 코드를 바꾸어도
 사용 중 graph를 교체하지 않는다. 소비자를 drain하고 `app.close()`를 호출할 책임은
@@ -292,8 +292,8 @@ curl -I http://127.0.0.1:3000/api/posts/1
 curl -I http://127.0.0.1:3000/api/posts/999
 ```
 
-[HEAD 계약](../../packages/platform-nextjs/README.ko.md#head-routing)과
-[Next production E2E](../../packages/platform-nextjs/e2e/next.test.mjs)가
+[HEAD 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/README.ko.md#head-routing)과
+[Next production E2E](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/e2e/next.test.mjs)가
 자동 HEAD, 직접 HEAD, handler 404, stream 정리의 근거다.
 
 ## 초안 저장의 Content-Type을 위장하지 않는다
@@ -326,9 +326,9 @@ Content-Type을 `text/plain`으로 바꾸고 Request를 재구성하던 wrapper�
 clone하지 않는다. `rawBody: true`는 byte 보존일 뿐 JSON 해석 우회가 아니다.
 Pages Router의 Next `bodyParser: false`는 원본 stream 소유권을 위해 계속 필요하다.
 
-[Parser 계약과 matrix](../../packages/http/README.ko.md#bounded-body-parser-policy),
-[Next 사용법](../../packages/platform-nextjs/README.ko.md#bounded-body-parsing),
-[실행 가능한 production fixture](../../packages/platform-nextjs/e2e/fixture/backend.ts)를
+[Parser 계약과 matrix](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.ko.md#bounded-body-parser-policy),
+[Next 사용법](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/README.ko.md#bounded-body-parsing),
+[실행 가능한 production fixture](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/e2e/fixture/backend.ts)를
 함께 보자. Fixture의 `/api/app/bounded-auth`와 `/api/pages/bounded-auth`는 작은
 malformed JSON에서 미인증 401, 인증 후 400을, 큰 입력에서는 413을 비교한다.
 현재 checkout에서 재현하는 실험이며 모든 Next 버전이나 배포 환경을 검증했다는 뜻은 아니다.
@@ -452,10 +452,10 @@ App Router와 Pages Router bundle 사이의 singleton 공유도 기본으로 보
 
 ## 근거와 재현 범위
 
-- [Next.js README](../../packages/platform-nextjs/README.ko.md), [공개 export](../../packages/platform-nextjs/src/index.ts), [package subpath와 peer 범위](../../packages/platform-nextjs/package.json).
-- [Next adapter 구현](../../packages/platform-nextjs/src/adapter.ts), [lazy loader 캐시](../../packages/platform-nextjs/src/lazy-adapter.ts), [config helper](../../packages/platform-nextjs/src/next-config.ts).
-- [Pages bridge](../../packages/platform-nextjs/src/pages-bridge.ts), [Pages transport 테스트](../../packages/platform-nextjs/src/pages-bridge.test.ts), [Web portability 테스트](../../packages/platform-nextjs/src/portability.test.ts), [실제 Next E2E](../../packages/platform-nextjs/e2e/next.test.mjs).
-- [React README](../../packages/react/README.ko.md), [공개 export](../../packages/react/src/index.ts), [ReactModule 등록](../../packages/react/src/module.ts), [dispatcher SSR 테스트](../../packages/react/src/dispatcher-ssr.test.ts).
+- [Next.js README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/src/index.ts), [package subpath와 peer 범위](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/package.json).
+- [Next adapter 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/src/adapter.ts), [lazy loader 캐시](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/src/lazy-adapter.ts), [config helper](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/src/next-config.ts).
+- [Pages bridge](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/src/pages-bridge.ts), [Pages transport 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/src/pages-bridge.test.ts), [Web portability 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/src/portability.test.ts), [실제 Next E2E](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/e2e/next.test.mjs).
+- [React README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/index.ts), [ReactModule 등록](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/module.ts), [dispatcher SSR 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/dispatcher-ssr.test.ts).
 
 본문의 테스트와 브라우저 절차는 예상 결과를 명시한 재현 자료다. 원고 작성 중 새 Next 앱의 build·브라우저·배포 검증을 실행해 통과했다고 주장하지 않는다.
 

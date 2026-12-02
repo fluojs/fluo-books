@@ -280,7 +280,7 @@ Here, the entire service method is wrapped in an explicit `transaction`. The tra
 
 When the second request's conditional update runs after the first has changed version 0 to 1, the second receives an affected row count of 0. That request ends with an exception and creates no audit record. Conversely, if the update succeeds but insertion of the audit row fails, the entire transaction rolls back. This implementation does not set `shouldRollback`, so catching the error and returning `{ ok: false }` could commit the preceding update. This chapter propagates failures as exceptions within the database atomicity boundary.
 
-Expressing expected rejection as a consumer Result requires a separate, explicit predicate in the final Fluo boundary under the [Result-based rollback contract](../../docs/architecture/transactions.md#result-based-rollback). Receiving the same root failure after successful rollback differs from a successful commit. A root cannot ignore sticky rollback-only state set by an opted-in nested failure, and native errors still propagate. This feature does not automatically change order transition rules or the exception-based HTTP contract below.
+Expressing expected rejection as a consumer Result requires a separate, explicit predicate in the final Fluo boundary under the [Result-based rollback contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.md#result-based-rollback). Receiving the same root failure after successful rollback differs from a successful commit. A root cannot ignore sticky rollback-only state set by an opted-in nested failure, and native errors still propagate. This feature does not automatically change order transition rules or the exception-based HTTP contract below.
 
 Result rollback also requires a registered `rollbackObserver` backed by native evidence. A sentinel or local session state is not proof of rollback. Missing capability rejects before the callback; missing or failed confirmation rejects with a native error or `TransactionRollbackUnconfirmedError`, never a normal Result. The shared contract above specifies registration helpers and supported configurations.
 
@@ -394,9 +394,9 @@ The next chapter moves to a question still unanswered. Even perfect enforcement 
 
 - [Amount calculation and snapshot contract from the previous chapter](./ch05-cart-and-pricing.md)
 - [Shared order fields and status names](../EDITORIAL.md)
-- [Prisma service transaction and nested boundary contracts](../../packages/prisma/README.md)
-- [Transaction execution implementation](../../packages/prisma/src/service.ts), [module and transaction tests](../../packages/prisma/src/module.test.ts)
-- [HTTP exception constructors and actual status codes](../../packages/http/src/exceptions.ts)
-- [Explicit class injection and module registration](../../packages/core/README.md)
+- [Prisma service transaction and nested boundary contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md)
+- [Transaction execution implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts), [module and transaction tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.test.ts)
+- [HTTP exception constructors and actual status codes](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts)
+- [Explicit class injection and module registration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.md)
 
 [Previous: Why You Cannot Trust Cart Prices](./ch05-cart-and-pricing.md) | [Volume 2 Contents](./toc.md) | [Next: What If Two People Buy the Last T-Shirt?](./ch07-inventory-concurrency.md)

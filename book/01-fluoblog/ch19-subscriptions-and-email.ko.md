@@ -560,8 +560,8 @@ export async function reconcileDelivery(
 
 ## 구현 근거
 
-- [Queue README: producer, 재시도, batch, 종료](../../packages/queue/README.ko.md), [공개 export](../../packages/queue/src/index.ts)
-- [작업 직렬화와 deduplication key 구현](../../packages/queue/src/service.ts), [worker·batch·종료 회귀 테스트](../../packages/queue/src/module.test.ts)
-- [Email README: transport와 수락 결과](../../packages/email/README.ko.md), [메일 공개 타입](../../packages/email/src/types.ts)
-- [부분 수락·abort·shutdown 테스트](../../packages/email/src/module.test.ts), [Email 공개 export](../../packages/email/src/index.ts)
-- [Redis README: 이름 있는 연결과 소유권](../../packages/redis/README.ko.md), [Redis 공개 export](../../packages/redis/src/index.ts)
+- [Queue README: producer, 재시도, batch, 종료](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/index.ts)
+- [작업 직렬화와 deduplication key 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/service.ts), [worker·batch·종료 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/module.test.ts)
+- [Email README: transport와 수락 결과](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/email/README.ko.md), [메일 공개 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/email/src/types.ts)
+- [부분 수락·abort·shutdown 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/email/src/module.test.ts), [Email 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/email/src/index.ts)
+- [Redis README: 이름 있는 연결과 소유권](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/README.ko.md), [Redis 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/src/index.ts)

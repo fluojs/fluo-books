@@ -386,19 +386,19 @@ The next chapter combines these features into evidence for the first release. We
 
 This chapter's startup, readiness, and shutdown explanations follow these Docs. TrafficGate, the preliminary drain budget, and operational tokens are application policies applied to the same FluoBlog, not automatic framework guarantees of uninterrupted service.
 
-- [Documentation authority and the Book's role](../../docs/contracts/documentation-authority.md)
-- [Default helpers, explicit composition, and host-owned paths](../../docs/getting-started/bootstrap-paths.md)
-- [Lifecycle, terminal admission, and shutdown order](../../docs/architecture/lifecycle-and-shutdown.md)
-- [Health registration, HTTP readiness bodies, and binary admission](../../docs/contracts/health-and-readiness.md)
+- [Documentation authority and the Book's role](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/documentation-authority.md)
+- [Default helpers, explicit composition, and host-owned paths](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/bootstrap-paths.md)
+- [Lifecycle, terminal admission, and shutdown order](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/lifecycle-and-shutdown.md)
+- [Health registration, HTTP readiness bodies, and binary admission](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/health-and-readiness.md)
 
 ## Implementation References
 
-- [Terminus readiness, DI composition, and probe timeout contracts](../../packages/terminus/README.md)
-- [Terminus module composition and readiness registration](../../packages/terminus/src/module.ts)
-- [The indicator that uses a Prisma service token](../../packages/terminus/src/indicators/prisma.ts)
-- [Sibling-module visibility success and failure tests](../../packages/terminus/src/module-sibling-composition.test.ts)
-- [Runtime lifecycle and signal ownership](../../packages/runtime/README.md)
-- [The architectural contract for startup and shutdown order](../../docs/architecture/lifecycle-and-shutdown.md)
-- [Runtime bootstrap and shutdown phase implementation](../../packages/runtime/src/bootstrap.ts)
-- [The Fastify adapter and bounded close contract](../../packages/platform-fastify/README.md)
-- [Fastify run options and adapter close implementation](../../packages/platform-fastify/src/adapter.ts)
+- [Terminus readiness, DI composition, and probe timeout contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/terminus/README.md)
+- [Terminus module composition and readiness registration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/terminus/src/module.ts)
+- [The indicator that uses a Prisma service token](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/terminus/src/indicators/prisma.ts)
+- [Sibling-module visibility success and failure tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/terminus/src/module-sibling-composition.test.ts)
+- [Runtime lifecycle and signal ownership](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.md)
+- [The architectural contract for startup and shutdown order](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/lifecycle-and-shutdown.md)
+- [Runtime bootstrap and shutdown phase implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/bootstrap.ts)
+- [The Fastify adapter and bounded close contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/README.md)
+- [Fastify run options and adapter close implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/src/adapter.ts)

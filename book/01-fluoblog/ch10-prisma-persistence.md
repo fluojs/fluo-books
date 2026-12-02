@@ -700,13 +700,13 @@ A restart no longer deletes a draft. But if an error occurs while writing a publ
 
 ## Supporting Implementations and Contracts
 
-- [Prisma integration registration, lifecycle, and transaction contracts](../../packages/prisma/README.md)
-- [Public exports](../../packages/prisma/src/index.ts) and [Prisma peer dependency range](../../packages/prisma/package.json)
-- [Synchronous and asynchronous module registration implementation](../../packages/prisma/src/module.ts)
-- [Client boundary and transaction types](../../packages/prisma/src/types.ts)
-- [`current()` and connection lifecycle implementation](../../packages/prisma/src/service.ts)
-- [Per-container registration and lifecycle tests](../../packages/prisma/src/module.test.ts)
-- [Sibling module visibility tests for asynchronous global registration](../../packages/prisma/src/module-global-visibility.test.ts)
-- [HTTP, service, and repository integration experiment](../../packages/prisma/src/vertical-slice.test.ts)
+- [Prisma integration registration, lifecycle, and transaction contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md)
+- [Public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts) and [Prisma peer dependency range](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/package.json)
+- [Synchronous and asynchronous module registration implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.ts)
+- [Client boundary and transaction types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts)
+- [`current()` and connection lifecycle implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts)
+- [Per-container registration and lifecycle tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.test.ts)
+- [Sibling module visibility tests for asynchronous global registration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module-global-visibility.test.ts)
+- [HTTP, service, and repository integration experiment](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/vertical-slice.test.ts)
 
 [Previous: Running the Same Code in Different Environments](./ch09-configuration.md) - [Volume 1 Contents](./toc.md) - [Next: Making Post Publication a Single Operation](./ch11-publishing-transactions.md)

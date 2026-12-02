@@ -4,7 +4,7 @@
 # Chapter 18. GraphQL API
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -321,6 +321,6 @@ export class CatalogResolver {
 
 Fluo에서 GraphQL은 주변 기능이 아니라 DI, 런타임 퍼사드, 표준 데코레이터와 맞물린 API 계층입니다. 이 구조를 사용하면 클라이언트에는 유연한 질의 모델을 제공하고, 서버 쪽에는 유지보수 가능한 리졸버 경계를 남길 수 있습니다.
 
-module을 등록하고 resolver를 discovery하며 operation 범위 DataLoader를 사용하고 SSE subscription을 검증하는 실행 가능한 companion은 [`examples/graphql`](../../examples/graphql/README.ko.md)에서 확인하세요.
+module을 등록하고 resolver를 discovery하며 operation 범위 DataLoader를 사용하고 SSE subscription을 검증하는 실행 가능한 companion은 [`examples/graphql`](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/graphql/README.ko.md)에서 확인하세요.
 
 다음 장에서는 이 API를 구동하는 데이터를 **MongoDB와 Mongoose**로 영속화하는 방법을 다룹니다.

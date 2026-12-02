@@ -525,12 +525,12 @@ export async function publicationVersions(
 
 ## 근거가 되는 구현과 계약
 
-- [Prisma 등록, 트랜잭션 인식 조회, 수동 경계 계약](../../packages/prisma/README.ko.md)
-- [공개 export](../../packages/prisma/src/index.ts)와 [호환 클라이언트 범위](../../packages/prisma/package.json)
-- [`current()`와 원시 조회 메서드 전달 구현](../../packages/prisma/src/service.ts)
-- [주입 가능한 서비스·클라이언트 타입](../../packages/prisma/src/types.ts)
-- [현재 컨텍스트로 최상위 클라이언트 메서드를 전달하는 테스트](../../packages/prisma/src/transaction-decorator.red.test.ts)
-- [같은 등록을 형제 기능 모듈에서 사용하는 테스트](../../packages/prisma/src/module-global-visibility.test.ts)
-- [저장소와 서비스 호출의 연결 근거](../../packages/prisma/src/vertical-slice.test.ts)
+- [Prisma 등록, 트랜잭션 인식 조회, 수동 경계 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)
+- [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts)와 [호환 클라이언트 범위](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/package.json)
+- [`current()`와 원시 조회 메서드 전달 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts)
+- [주입 가능한 서비스·클라이언트 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts)
+- [현재 컨텍스트로 최상위 클라이언트 메서드를 전달하는 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/transaction-decorator.red.test.ts)
+- [같은 등록을 형제 기능 모듈에서 사용하는 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module-global-visibility.test.ts)
+- [저장소와 서비스 호출의 연결 근거](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/vertical-slice.test.ts)
 
 [이전: 글 발행을 하나의 작업으로 보장하기](./ch11-publishing-transactions.ko.md) · [1권 목차](./toc.ko.md) · [다음: 사용자와 자격 증명 모델링하기](./ch13-accounts-and-credentials.ko.md)

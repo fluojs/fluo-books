@@ -19,7 +19,7 @@ FluoBlog 운영자는 이제 다른 작성자에게도 계정을 발급한다. �
 이 장의 native 편집기와 서버 version 확인을 먼저 유지한다. 문서를 이동하지 않는
 검색이나 행 저장이 필요하면 기존 provider 안의 `useForm`에만 background를 opt-in한다.
 새 fetcher나 client matcher를 만들지 않는다. 실행 가능한 별도 companion은
-[Vite 예제](../../examples/react-vite-ssr/README.ko.md)의 `/catalog/background`다.
+[Vite 예제](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/react-vite-ssr/README.ko.md)의 `/catalog/background`다.
 실제 검색 결과와 두 행의 동시 저장을 확인하고, 저장 확인 뒤 read가 실패한 경우를 구별한다.
 
 ```tsx
@@ -34,7 +34,7 @@ Component 안에서 호출하고 native form에 `search.formProps`를 spread한�
 JSON 요청과 native HTML 검색을 같은 경로에서 처리한다. `read` data는 수동 fields라면
 `unknown`이다. 취소는 저장 rollback이 아니며 이 장의 version/idempotency 확인을 대신하지
 않는다. 역순 응답과 정리는 예제의 `tests/background-interactions.spec.ts`,
-정확한 기본값·실패·소유권은 [form 계약](../../docs/contracts/react-progressive-forms.ko.md)이 소유한다.
+정확한 기본값·실패·소유권은 [form 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-progressive-forms.ko.md)이 소유한다.
 
 `@fluojs/react`의 안정 경로는 HTTP를 통한 React SSR이다. `@Router`와 `@Path`는 기존 HTTP 라우트 메타데이터 위에 놓인다. React 파일 이름을 보고 라우트를 자동 발견하지 않으며, 컴포넌트가 새로운 인증 파이프라인을 만들지도 않는다. API와 같은 미들웨어, 가드, DTO 바인딩, 요청 범위가 적용된다.
 
@@ -724,13 +724,13 @@ export default defineConfig({
 
 ## 구현 근거
 
-- [React README: 모듈, SSR, 네이티브 폼](../../packages/react/README.ko.md)
-- [React 공개 export](../../packages/react/src/index.ts), [ReactModule 등록 구현](../../packages/react/src/module.ts)
-- [직접 ReactElement 반환 테스트](../../packages/react/src/direct-page-return.test.ts), [SSR 요청 수명주기 테스트](../../packages/react/src/lifecycle-pipeline.test.ts)
-- [Vite README](../../packages/vite/README.ko.md), [데코레이터 변환 대상과 순서](../../packages/vite/src/decorators-plugin.ts)
-- [HTTP 요청·응답·principal 타입](../../packages/http/src/types.ts), [Fastify의 multipart 지원](../../packages/platform-fastify/README.ko.md)
-- [Passport 전략·지역 등록](../../packages/passport/README.ko.md), [principal 설정과 scope 검사](../../packages/passport/src/guard.ts)
-- [쿠키 쓰기와 삭제](../../packages/passport/src/cookie/cookie-manager.ts), [Prisma의 current·transaction](../../packages/prisma/README.ko.md)
+- [React README: 모듈, SSR, 네이티브 폼](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/README.ko.md)
+- [React 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/index.ts), [ReactModule 등록 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/module.ts)
+- [직접 ReactElement 반환 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/direct-page-return.test.ts), [SSR 요청 수명주기 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/lifecycle-pipeline.test.ts)
+- [Vite README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/README.ko.md), [데코레이터 변환 대상과 순서](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/decorators-plugin.ts)
+- [HTTP 요청·응답·principal 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/types.ts), [Fastify의 multipart 지원](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/README.ko.md)
+- [Passport 전략·지역 등록](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/README.ko.md), [principal 설정과 scope 검사](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/guard.ts)
+- [쿠키 쓰기와 삭제](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/cookie/cookie-manager.ts), [Prisma의 current·transaction](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)
 
 
 ## Hydrated session approval and app-owned cleanup
@@ -752,13 +752,13 @@ unmount 때 실제 소유 resource를 정리해야 합니다. 통지 settlement�
 다른 사용자의 새 화면으로 복구합니다.
 
 아래 native exercise와 함께
-[session migration](../../docs/getting-started/migrate-react-session-composition.ko.md)과
+[session migration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-react-session-composition.ko.md)과
 `examples/react-vite-ssr/tests/session-transition.spec.ts`를 참고하세요. Cross-tab cookie 감지와
 향후 dirty-navigation 확인은 제공하지 않으며 auth 철회는 해당 후속 조립보다 우선합니다.
 
 ## Progressive native HTTP forms
 
-[Progressive form 계약](../../docs/contracts/react-progressive-forms.ko.md)은 기존 provider의 `useForm`과 root의
+[Progressive form 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-progressive-forms.ko.md)은 기존 provider의 `useForm`과 root의
 `ReactModule.formResult`를 하나의 native HTTP 경로로 연결합니다. DTO/guard/interceptor,
 request scope, status/error는 HTTP가 계속 소유하며 native POST/303/GET을 유지합니다.
 `saved`와 follow-up read 실패, validation/auth와 uncertain persistence를 구분하고
@@ -767,7 +767,7 @@ request scope, status/error는 HTTP가 계속 소유하며 native POST/303/GET�
 `useRouter().refresh()`의 승인 후 page reset 의미는 바꾸지 않습니다.
 
 이 절은 작성 화면의 progressive-interaction companion입니다. 완전한 실행 경로는
-[공식 catalog example](../../examples/react-vite-ssr/README.ko.md)의 production CRUD를
+[공식 catalog example](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/react-vite-ssr/README.ko.md)의 production CRUD를
 따라갑니다. 이 chapter의 기존 native write 경로를 대체하거나 manuscript 검사를
 browser 실행 증거로 간주하지 않습니다.
 
@@ -831,8 +831,8 @@ HTTP validation이나 CSRF 정책을 대체하지는 않는다. Generated form�
 authoritative read로 확인한다. POST를 자동 반복하지 않는다. Native 성공은 계속
 POST/303/GET이며 session 전환과 public-prefetch 제한도 그대로다.
 
-[타입 계약](../../docs/contracts/react-end-to-end-types.ko.md)과
-[이주](../../docs/getting-started/migrate-react-typegen.ko.md)에 따라 일반 typecheck/build
+[타입 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-end-to-end-types.ko.md)과
+[이주](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-react-typegen.ko.md)에 따라 일반 typecheck/build
 앞에 `--check`를 둔다. 이 확장도 DB·browser에서 검증할 실습이지 원고 검사만으로
 완료된 실행 예제가 아니다.
 
@@ -850,9 +850,9 @@ navigate follow-up 취소·실패는 saved를 유지하며 GET만 retry합니다
 Logout/401/403은 열린 dirty 결정 전에 보호 화면·head·입력과 결정 권한을 철회합니다.
 관리되는 tagged same-document history만 복원하며 native 새 탭·JS-disabled form과
 untagged/cross-document 이탈은 별도 경계입니다. beforeunload로 async 저장이나 탭 종료
-후 복구를 보장하지 않습니다. [Owning 계약](../../docs/contracts/react-navigation-payload.ko.md#navigation-permission)과
-[migration](../../docs/getting-started/migrate-react-navigation-guards.ko.md)을 따라
-[runnable example](../../examples/react-vite-ssr/README.ko.md#navigation-permission)을 실행하세요.
+후 복구를 보장하지 않습니다. [Owning 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-navigation-payload.ko.md#navigation-permission)과
+[migration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-react-navigation-guards.ko.md)을 따라
+[runnable example](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/react-vite-ssr/README.ko.md#navigation-permission)을 실행하세요.
 
 ## 장시간 편집과 주크박스 검증
 
@@ -862,7 +862,7 @@ navigation, `useForm` background search/row write와 session-aware resource를
 같은 document, warmed quiescence baseline을 함께 확인해야 합니다. Counter label이나
 heap 한 번의 감소로 리소스 보존을 증명하지 않습니다.
 
-[장시간 세션 guide](../../docs/guides/react-long-session-reliability.ko.md)는
+[장시간 세션 guide](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/guides/react-long-session-reliability.ko.md)는
 seed/index/fault trace, 최소 1,000 measured action, 별도 실제 2시간 soak와 exact-head
 handoff를 설명합니다. Source harness나 Book 검사는 실행 근거가 아닙니다.
 Logout/401/403은 보호 화면과 실제 port를 정리해야 하며 명시적 reload는 새 document입니다.

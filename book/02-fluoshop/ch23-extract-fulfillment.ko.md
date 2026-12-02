@@ -645,13 +645,13 @@ DB 트랜잭션을 커밋한 직후 ACK 전에 소비 연결을 끊으면 브로
 
 이 장은 애플리케이션 소유 Outbox·Inbox·Prisma 모델과 연결 조합을 정의한다. 저장소에 완성된 두 서비스 배포가 존재한다고 주장하지 않는다. 실제 브로커 큐 생성, DB migration, 배송사 요청은 실행하지 않았으며, 위 장애 주입의 예상 결과는 독립된 통합 환경에서 확인해야 한다.
 
-- [microservices README: 완료 경계와 caller-owned 자원](../../packages/microservices/README.ko.md)
-- [공개 transport·facade 계약](../../packages/microservices/src/types.ts)
-- [RabbitMQ transport: consumer 완료·응답·종료](../../packages/microservices/src/transports/rabbitmq-transport.ts)
-- [RabbitMQ adapter 테스트](../../packages/microservices/src/transports/rabbitmq-transport.test.ts)
-- [MICROSERVICE 등록과 alias 구성](../../packages/microservices/src/module.ts)
-- [handler 탐색·clone·inbound drain](../../packages/microservices/src/service.ts)
-- [provider 토큰별 handler 탐색 회귀 테스트](../../packages/microservices/src/handler-discovery-provider-token.test.ts)
-- [Prisma README: 같은 facade의 중첩 트랜잭션 문맥](../../packages/prisma/README.ko.md)
+- [microservices README: 완료 경계와 caller-owned 자원](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/README.ko.md)
+- [공개 transport·facade 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/types.ts)
+- [RabbitMQ transport: consumer 완료·응답·종료](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/rabbitmq-transport.ts)
+- [RabbitMQ adapter 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/rabbitmq-transport.test.ts)
+- [MICROSERVICE 등록과 alias 구성](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/module.ts)
+- [handler 탐색·clone·inbound drain](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/service.ts)
+- [provider 토큰별 handler 탐색 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/handler-discovery-provider-token.test.ts)
+- [Prisma README: 같은 facade의 중첩 트랜잭션 문맥](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)
 
 [이전 장](./ch22-international-commerce.ko.md) · [2권 목차](./toc.ko.md) · [다음 장](./ch24-transport-lab.ko.md)

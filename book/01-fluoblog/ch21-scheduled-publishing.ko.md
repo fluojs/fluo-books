@@ -950,9 +950,9 @@ pnpm exec vitest run test/scheduled-publishing.integration.test.ts src/posts/pub
 
 ## 구현 근거
 
-- [Cron 등록·시간대·중복 실행·종료 계약](../../packages/cron/README.ko.md)
-- [공개 Cron 타입과 scheduler 교체 경계](../../packages/cron/src/types.ts)
-- [스케줄러 수명주기와 tick 진입 제어](../../packages/cron/src/service.ts)
-- [작업 호출과 오류 hook 처리](../../packages/cron/src/task-runner.ts)
-- [종료 중 대기 tick과 lease 경합 테스트](../../packages/cron/src/lifecycle-race.test.ts)
-- [Prisma 등록·트랜잭션·종료 계약](../../packages/prisma/README.ko.md)
+- [Cron 등록·시간대·중복 실행·종료 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/README.ko.md)
+- [공개 Cron 타입과 scheduler 교체 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/src/types.ts)
+- [스케줄러 수명주기와 tick 진입 제어](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/src/service.ts)
+- [작업 호출과 오류 hook 처리](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/src/task-runner.ts)
+- [종료 중 대기 tick과 lease 경합 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/src/lifecycle-race.test.ts)
+- [Prisma 등록·트랜잭션·종료 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)

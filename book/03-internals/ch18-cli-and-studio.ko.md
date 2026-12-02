@@ -215,10 +215,10 @@ console.log('REPORT_CONTRACT_OK');
 
 ## 소스 근거와 검증 범위
 
-- [CLI README](../../packages/cli/README.ko.md), [공개 inspect 진입점](../../packages/cli/src/public-inspect.ts), [검사 구현](../../packages/cli/src/commands/inspect.ts): loader, adapterless bootstrap, 출력, close, 종료 코드.
-- [출력 경로 보호](../../packages/cli/src/commands/output-path-safety.ts), [CLI 테스트](../../packages/cli/src/cli.test.ts): 검사 인수와 artifact 경계.
-- [Studio README](../../packages/studio/README.ko.md), [공개 export](../../packages/studio/src/index.ts), [소비자 계약](../../packages/studio/src/contracts.ts): 정적·실시간 자료의 구분, 파싱, 정규화, 필터와 렌더링.
-- [Studio 계약 테스트](../../packages/studio/src/contracts.test.ts), [live 계약 테스트](../../packages/studio/src/live-contracts.test.ts): 보고서 일관성 및 이벤트 검증.
-- [CLI sidecar 종료 테스트](../../packages/cli/src/studio/sidecar-shutdown.test.ts): 로컬 ingestion과 종료 경계.
+- [CLI README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cli/README.ko.md), [공개 inspect 진입점](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cli/src/public-inspect.ts), [검사 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cli/src/commands/inspect.ts): loader, adapterless bootstrap, 출력, close, 종료 코드.
+- [출력 경로 보호](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cli/src/commands/output-path-safety.ts), [CLI 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cli/src/cli.test.ts): 검사 인수와 artifact 경계.
+- [Studio README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/studio/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/studio/src/index.ts), [소비자 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/studio/src/contracts.ts): 정적·실시간 자료의 구분, 파싱, 정규화, 필터와 렌더링.
+- [Studio 계약 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/studio/src/contracts.test.ts), [live 계약 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/studio/src/live-contracts.test.ts): 보고서 일관성 및 이벤트 검증.
+- [CLI sidecar 종료 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cli/src/studio/sidecar-shutdown.test.ts): 로컬 ingestion과 종료 경계.
 
 이 장은 현재 공개 API와 소스를 대조한 실행 실험을 제공한다. 여기서 새 검사 fixture, viewer, live 세션을 실제로 실행해 통과했다고 주장하지 않는다. 특히 실제 주문 데이터나 외부 인프라에 연결한 검사는 수행하지 않았다.

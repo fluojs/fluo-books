@@ -686,14 +686,14 @@ The customer-facing summary now cannot move backward when old events arrive, and
 
 ## Implementation References
 
-- [CQRS usage, projections, and publication order contracts](../../packages/cqrs/README.md)
-- [Public exports](../../packages/cqrs/src/index.ts), [command/query/event types](../../packages/cqrs/src/types.ts)
-- [Delegated event-bus registration implementation](../../packages/cqrs/src/module.ts)
-- [Event pipeline](../../packages/cqrs/src/buses/event-bus.ts), [query dispatch implementation](../../packages/cqrs/src/buses/query-bus.ts)
-- [Single-handler, failure, and discovery contract tests](../../packages/cqrs/src/module.test.ts)
-- [Event fan-out and ordering tests](../../packages/cqrs/src/event-fanout-contract.test.ts)
-- [Prisma transaction and current contracts](../../packages/prisma/README.md)
-- [HTTP DTO and routing public APIs](../../packages/http/src/index.portable.ts), [distinguishing authentication failures from infrastructure errors](../../packages/passport/src/guard.ts)
-- [Request tests using the actual dispatcher](../../packages/testing/README.md)
+- [CQRS usage, projections, and publication order contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/README.md)
+- [Public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/index.ts), [command/query/event types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/types.ts)
+- [Delegated event-bus registration implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/module.ts)
+- [Event pipeline](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/buses/event-bus.ts), [query dispatch implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/buses/query-bus.ts)
+- [Single-handler, failure, and discovery contract tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/module.test.ts)
+- [Event fan-out and ordering tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/event-fanout-contract.test.ts)
+- [Prisma transaction and current contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md)
+- [HTTP DTO and routing public APIs](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/index.portable.ts), [distinguishing authentication failures from infrastructure errors](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/guard.ts)
+- [Request tests using the actual dispatcher](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/README.md)
 
 [Previous: Running Failed Jobs Again](./ch15-reliable-jobs.md) | [Volume 2 Contents](./toc.md) | [Next: Coordinating Multiple Stages of Order Processing](./ch17-order-sagas.md)

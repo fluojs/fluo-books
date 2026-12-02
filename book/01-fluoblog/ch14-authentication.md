@@ -6,7 +6,7 @@
 
 When documenting protected routes, retain `@ApiBearerAuth()` and register the live
 document through `OpenApiModule`; use the object-only decorators in the
-[OpenAPI 3 Migration Guide](../../docs/architecture/openapi-migration.md).
+[OpenAPI 3 Migration Guide](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/openapi-migration.md).
 
 ## Carrying a Successful Password Check Across Requests
 
@@ -469,12 +469,12 @@ We can now explain where a request's `principal.subject` comes from. But we have
 
 ## Evidence and Further Source Reading
 
-- [JWT registration, key, claim, and runtime contracts](../../packages/jwt/README.md)
-- [JWT public exports and types](../../packages/jwt/src/index.ts), [verification options](../../packages/jwt/src/types.ts)
-- [Signing implementation](../../packages/jwt/src/signing/signer.ts), [time, issuer, and audience verification](../../packages/jwt/src/signing/verifier.ts)
-- [Passport registration, strategy, and error-mapping contracts](../../packages/passport/README.md)
-- [Passport public exports](../../packages/passport/src/index.ts), [bearer strategy](../../packages/passport/src/bearer/bearer-jwt.ts)
-- [Authentication and scope-checking implementation](../../packages/passport/src/guard.ts), [failure-response tests](../../packages/passport/src/guard.test.ts)
-- [HTTP exception status codes and response shapes](../../packages/http/src/exceptions.ts)
+- [JWT registration, key, claim, and runtime contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/jwt/README.md)
+- [JWT public exports and types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/jwt/src/index.ts), [verification options](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/jwt/src/types.ts)
+- [Signing implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/jwt/src/signing/signer.ts), [time, issuer, and audience verification](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/jwt/src/signing/verifier.ts)
+- [Passport registration, strategy, and error-mapping contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/README.md)
+- [Passport public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/index.ts), [bearer strategy](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/bearer/bearer-jwt.ts)
+- [Authentication and scope-checking implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/guard.ts), [failure-response tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/guard.test.ts)
+- [HTTP exception status codes and response shapes](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts)
 
 [Previous Chapter](./ch13-accounts-and-credentials.md) | [Volume 1 Contents](./toc.md) | [Next Chapter](./ch15-authorization.md)

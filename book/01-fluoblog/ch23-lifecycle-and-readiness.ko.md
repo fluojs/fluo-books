@@ -386,19 +386,19 @@ FluoBlog는 이제 시작 성공과 listener 개방을 구분하고, DB와 앱�
 
 이 장의 시작·readiness·종료 설명은 다음 Docs를 따른다. TrafficGate, 사전 drain 예산과 운영 토큰은 같은 FluoBlog에 적용한 앱 정책이며, 프레임워크의 자동 무중단 보장이 아니다.
 
-- [문서 권위와 Book의 역할](../../docs/contracts/documentation-authority.ko.md)
-- [기본 helper, 명시적 조립과 host-owned 경로](../../docs/getting-started/bootstrap-paths.ko.md)
-- [라이프사이클, terminal admission과 종료 순서](../../docs/architecture/lifecycle-and-shutdown.ko.md)
-- [Health 등록, HTTP readiness body와 binary admission](../../docs/contracts/health-and-readiness.ko.md)
+- [문서 권위와 Book의 역할](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/documentation-authority.ko.md)
+- [기본 helper, 명시적 조립과 host-owned 경로](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/bootstrap-paths.ko.md)
+- [라이프사이클, terminal admission과 종료 순서](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/lifecycle-and-shutdown.ko.md)
+- [Health 등록, HTTP readiness body와 binary admission](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/health-and-readiness.ko.md)
 
 ## 구현 근거
 
-- [Terminus readiness·DI 조합·probe timeout 계약](../../packages/terminus/README.ko.md)
-- [Terminus 모듈 조합과 readiness 등록](../../packages/terminus/src/module.ts)
-- [Prisma 서비스 token을 이용하는 indicator](../../packages/terminus/src/indicators/prisma.ts)
-- [형제 모듈 가시성 성공·실패 테스트](../../packages/terminus/src/module-sibling-composition.test.ts)
-- [Runtime lifecycle와 signal 소유권](../../packages/runtime/README.ko.md)
-- [시작·종료 순서의 아키텍처 계약](../../docs/architecture/lifecycle-and-shutdown.md)
-- [Runtime bootstrap과 종료 phase 구현](../../packages/runtime/src/bootstrap.ts)
-- [Fastify adapter와 제한된 close 계약](../../packages/platform-fastify/README.ko.md)
-- [Fastify 실행 옵션과 adapter close 구현](../../packages/platform-fastify/src/adapter.ts)
+- [Terminus readiness·DI 조합·probe timeout 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/terminus/README.ko.md)
+- [Terminus 모듈 조합과 readiness 등록](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/terminus/src/module.ts)
+- [Prisma 서비스 token을 이용하는 indicator](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/terminus/src/indicators/prisma.ts)
+- [형제 모듈 가시성 성공·실패 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/terminus/src/module-sibling-composition.test.ts)
+- [Runtime lifecycle와 signal 소유권](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.ko.md)
+- [시작·종료 순서의 아키텍처 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/lifecycle-and-shutdown.md)
+- [Runtime bootstrap과 종료 phase 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/bootstrap.ts)
+- [Fastify adapter와 제한된 close 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/README.ko.md)
+- [Fastify 실행 옵션과 adapter close 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/src/adapter.ts)

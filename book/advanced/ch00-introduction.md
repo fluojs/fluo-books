@@ -4,14 +4,14 @@
 # Introduction: Peering into the Engine Room
 
 <!-- fluo:docs-navigation:start -->
-> **Previous edition — framework and contributor internals.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](../../docs/reference/package-surface.md) and [toolchain contract](../../docs/reference/toolchain-contract-matrix.md).
+> **Previous edition — framework and contributor internals.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.md) and [toolchain contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.md).
 >
 > [This volume's topic index](./toc.md) · [Book hub](../README.md)
 
 <!-- fluo:docs-navigation:end -->
 The third volume of the fluo series goes beyond using the framework and asks *why* the framework behaves the way it does. We trace where its performance comes from and how Dependency Injection (DI) and runtime abstraction appear directly in the source code.
 
-The Advanced volume is deep-dive reading for framework and contributor work. Follow the [current tutorial](../../apps/docs/content/docs/tutorial/index.mdx) for your first application, then select internal components here to read alongside their source and contracts. Completing the Beginner and Intermediate volumes is not required.
+The Advanced volume is deep-dive reading for framework and contributor work. Follow the [current tutorial](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/index.mdx) for your first application, then select internal components here to read alongside their source and contracts. Completing the Beginner and Intermediate volumes is not required.
 
 ## The Source-Analysis Posture
 
@@ -163,7 +163,7 @@ This book shows how those contracts are enforced at the type level and verified 
 
 ## A Note on Versions
 
-`advanced-v0` and `project-state` identify the older narrative, not a release or a verified checkout. Source excerpts and KSRs remain starting points for locating evidence. Confirm current behavior against the package README, [behavioral contracts](../../docs/contracts/behavioral-contract-policy.md), and the relevant source and tests.
+`advanced-v0` and `project-state` identify the older narrative, not a release or a verified checkout. Source excerpts and KSRs remain starting points for locating evidence. Confirm current behavior against the package README, [behavioral contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/behavioral-contract-policy.md), and the relevant source and tests.
 
 ## Ready to Begin?
 

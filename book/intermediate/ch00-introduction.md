@@ -5,14 +5,14 @@
 # Introduction: Scaling Beyond the Monolith
 
 <!-- fluo:docs-navigation:start -->
-> **Previous edition — optional capability deep dives.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](../../docs/reference/package-surface.md) and [toolchain contract](../../docs/reference/toolchain-contract-matrix.md).
+> **Previous edition — optional capability deep dives.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.md) and [toolchain contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.md).
 >
 > [This volume's topic index](./toc.md) · [Book hub](../README.md)
 
 <!-- fluo:docs-navigation:end -->
 The Intermediate volume is supplementary reading for capabilities and architecture you need after the tutorial. It is not a required course in adopting microservices or adding every feature.
 
-Build your first app in the [current FluoBlog tutorial](../../apps/docs/content/docs/tutorial/index.mdx). Once you understand modules, explicit DI, and the basic HTTP flow, jump to the chapter you need. You do not need to finish the Beginner Book or bring an existing FluoShop app.
+Build your first app in the [current FluoBlog tutorial](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/index.mdx). Once you understand modules, explicit DI, and the basic HTTP flow, jump to the chapter you need. You do not need to finish the Beginner Book or bring an existing FluoShop app.
 
 The intermediate volume moves beyond web server basics and focuses on the cost and responsibility of system design. Data Locality, network partitions, and Service Discovery are no longer side topics. In a monolith, a single database and local transactions provide much of the consistency story. In a distributed system, local function calls must be treated as network messages, and Eventual Consistency must become an explicit design condition.
 
@@ -52,7 +52,7 @@ In fluo, everything is an explicit Provider. The dependency graph is auditable, 
 
 ## How to Navigate This Book
 
-Select your current problem in the [topic index](./toc.md). For transports, begin with the [capability chooser](./ch01-microservices-intro.md#123-transport-capability-chooser) and [package capability matrix](../../packages/microservices/README.md#transport-capability-matrix). Part and chapter numbers preserve existing links, not a mandatory sequence.
+Select your current problem in the [topic index](./toc.md). For transports, begin with the [capability chooser](./ch01-microservices-intro.md#123-transport-capability-chooser) and [package capability matrix](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/README.md#transport-capability-matrix). Part and chapter numbers preserve existing links, not a mandatory sequence.
 
 - **Communication boundaries and transport choices (Parts 0–1, Chapters 1–8)**: Decide whether separation is needed, then compare TCP, Redis, RabbitMQ, Kafka, NATS, MQTT, and gRPC.
 - **Events and background work (Part 2, Chapters 9–12)**: Choose among event bus, CQRS/Saga, queues, scheduling, and distributed locks.
@@ -63,7 +63,7 @@ Select your current problem in the [topic index](./toc.md). For transports, begi
 
 ## Setting Expectations
 
-Older versions and `project-state` labels distinguish the narrative. Do not assume `examples/` provides completed snapshots for every chapter; check each example's scope in the [example catalog](../../examples/README.md). Package READMEs and behavioral contracts define supported capabilities and limitations.
+Older versions and `project-state` labels distinguish the narrative. Do not assume `examples/` provides completed snapshots for every chapter; check each example's scope in the [example catalog](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/README.md). Package READMEs and behavioral contracts define supported capabilities and limitations.
 
 Microservices are not a cure-all. They introduce new costs, including network latency, partial failure, data consistency, and operational overhead. This book does not hide those costs. It also explains when you should *not* use microservices, the trap of the Distributed Monolith, and the fact that architecture is a series of intentional tradeoffs.
 
@@ -113,4 +113,4 @@ CQRS and event models make search, analytics, and dashboard experiences more fle
 
 You will read transports, events, queues, and realtime connections as parts of one system. You will be able to explain why FluoShop's next change is necessary. It is fine if difficult concepts do not become clear all at once. What matters is widening your systems thinking a little in each chapter. When questions come up, there is a community, code to experiment with, and examples to reread. Use the foundations from the current tutorial to explore the design space you need. Distributed systems are hard, but they can be learned, and fluo is designed to support that learning.
 
-Choose a capability from the [topic index](./toc.md), or return to the [current tutorial’s next steps](../../apps/docs/content/docs/tutorial/next-steps.mdx).
+Choose a capability from the [topic index](./toc.md), or return to the [current tutorial’s next steps](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/next-steps.mdx).

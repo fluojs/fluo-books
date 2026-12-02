@@ -465,11 +465,11 @@ FluoBlog now has an account boundary that can identify people without exposing p
 
 ## Evidence and Further Source Reading
 
-- [Prisma registration, transaction, and lifecycle contracts](../../packages/prisma/README.md)
-- [Prisma public exports](../../packages/prisma/src/index.ts)
-- [Module registration and global visibility implementation](../../packages/prisma/src/module.ts)
-- [Current transaction and client lifecycle implementation](../../packages/prisma/src/service.ts)
-- [Service transaction boundary tests](../../packages/prisma/src/vertical-slice.test.ts)
-- [Shutdown and active-transaction race tests](../../packages/prisma/src/lifecycle-race.test.ts)
+- [Prisma registration, transaction, and lifecycle contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md)
+- [Prisma public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts)
+- [Module registration and global visibility implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.ts)
+- [Current transaction and client lifecycle implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts)
+- [Service transaction boundary tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/vertical-slice.test.ts)
+- [Shutdown and active-transaction race tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/lifecycle-race.test.ts)
 
 [Previous Chapter](./ch12-efficient-queries.md) | [Volume 1 Contents](./toc.md) | [Next Chapter](./ch14-authentication.md)

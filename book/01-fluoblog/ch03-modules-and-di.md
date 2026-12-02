@@ -275,9 +275,9 @@ The current state is clear. `PostsModule` owns the initial data, `PostsService`,
 
 ## Evidence and Further Reading
 
-- [Module, injection, and scope contracts in core](../../packages/core/README.md), [Public token types](../../packages/core/src/types.ts), [Public exports](../../packages/core/src/index.ts)
-- [DI registration, replacement, and lifecycle contracts](../../packages/di/README.md), [Provider types](../../packages/di/src/types.ts), [Error classes](../../packages/di/src/errors.ts), [Container implementation](../../packages/di/src/container.ts)
-- [Module assembly and standalone contexts in runtime](../../packages/runtime/README.md), [Module graph implementation](../../packages/runtime/src/module-graph.ts), [Module visibility regression tests](../../packages/runtime/src/module-graph-alias-visibility.test.ts)
-- [Test boundaries for scopes and circular dependencies](../../packages/testing/src/module-lifecycle-resolution-regression.test.ts)
+- [Module, injection, and scope contracts in core](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.md), [Public token types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/types.ts), [Public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts)
+- [DI registration, replacement, and lifecycle contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/README.md), [Provider types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/types.ts), [Error classes](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/errors.ts), [Container implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.ts)
+- [Module assembly and standalone contexts in runtime](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.md), [Module graph implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/module-graph.ts), [Module visibility regression tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/module-graph-alias-visibility.test.ts)
+- [Test boundaries for scopes and circular dependencies](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/module-lifecycle-resolution-regression.test.ts)
 
 [Previous: Serving the First Post over HTTP](./ch02-first-http-route.md) | [Volume 1 contents](./toc.md) | [Next: Developing with Evidence of Behavior](./ch04-testing-from-the-start.md)

@@ -355,8 +355,8 @@ Drafts can now safely hold incomplete posts, and publication transitions only po
 ## Sources and Further Reading
 
 - [Editorial contract](../EDITORIAL.md) and [finalized contents manifest](../series.json): the basis for post fields and product continuity.
-- [`@fluojs/core` README](../../packages/core/README.md), [public exports](../../packages/core/src/index.ts): evidence for class-level `@Inject`, module registration, and the default singleton scope.
-- [`@fluojs/http` exception implementation](../../packages/http/src/exceptions.ts): the boundary where we will translate domain failures into HTTP failures in the next chapter.
-- [`@fluojs/validation` tests](../../packages/validation/src/validation.test.ts): evidence for keeping input validation separate from domain state transitions. The post rules in this chapter are application code defined in the text, not Fluo package APIs.
+- [`@fluojs/core` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.md), [public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts): evidence for class-level `@Inject`, module registration, and the default singleton scope.
+- [`@fluojs/http` exception implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts): the boundary where we will translate domain failures into HTTP failures in the next chapter.
+- [`@fluojs/validation` tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/validation/src/validation.test.ts): evidence for keeping input validation separate from domain state transitions. The post rules in this chapter are application code defined in the text, not Fluo package APIs.
 
 [Previous: Developing by Proving Behavior](./ch04-testing-from-the-start.md) | [Volume 1 Contents](./toc.md) | [Next: Turning External Input into Internal Data](./ch06-request-boundaries.md)

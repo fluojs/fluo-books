@@ -1,0 +1,2874 @@
+{
+  "sourceCommit": "984140aec8e1cab4d6c84da27bc2c8fa75a33d51",
+  "sourceTree": "892851c4718b15292086771c5969e1c5f1615e97",
+  "paths": {
+    ".github/workflows/release.yml": {
+      "kind": "blob",
+      "oid": "b3baa13d0f6e3cac7dbe088ea5bfa6f236f7ea78",
+      "anchors": []
+    },
+    "apps/docs/content/docs/guides/messaging-workflows.mdx": {
+      "kind": "blob",
+      "oid": "dc2797ee53a181f44bc9412cf87ec53a34aee42e",
+      "anchors": []
+    },
+    "apps/docs/content/docs/tutorial/create-app.mdx": {
+      "kind": "blob",
+      "oid": "f6141db22dc3bf230c6464d79b8167c52e29057b",
+      "anchors": []
+    },
+    "apps/docs/content/docs/tutorial/dependency-injection.mdx": {
+      "kind": "blob",
+      "oid": "fb3ce802ff54f4b1305c66325bb7709eee514837",
+      "anchors": []
+    },
+    "apps/docs/content/docs/tutorial/first-route.mdx": {
+      "kind": "blob",
+      "oid": "029710dfe73a8c0b946cb89ba0a54369667e54df",
+      "anchors": []
+    },
+    "apps/docs/content/docs/tutorial/index.mdx": {
+      "kind": "blob",
+      "oid": "0d0faa7842ad6b5e5b706ad16ce747df7fca5a59",
+      "anchors": []
+    },
+    "apps/docs/content/docs/tutorial/next-steps.mdx": {
+      "kind": "blob",
+      "oid": "2e0d839f53b1a5aada342bbc526d17804da83ecb",
+      "anchors": []
+    },
+    "apps/docs/content/docs/tutorial/testing.mdx": {
+      "kind": "blob",
+      "oid": "20633236652961302cb969bfb81e1a5d9de7e414",
+      "anchors": []
+    },
+    "apps/docs/content/docs/tutorial/validation-errors.mdx": {
+      "kind": "blob",
+      "oid": "04877a6eb691dbd3544ad0755bc0c15ee3dc2f33",
+      "anchors": []
+    },
+    "docs/README.ko.md": {
+      "kind": "blob",
+      "oid": "ba48126858dfb8316eedf77fd3ffa1a8d34e7f8f",
+      "anchors": [
+        "원본-책임"
+      ]
+    },
+    "docs/README.md": {
+      "kind": "blob",
+      "oid": "916e48fee1cad3bedf36a4c836b4e008b92ad0ab",
+      "anchors": [
+        "source-ownership"
+      ]
+    },
+    "docs/architecture/config-and-environments.ko.md": {
+      "kind": "blob",
+      "oid": "63207526650bbe77d2104573e774cbb2ba691170",
+      "anchors": []
+    },
+    "docs/architecture/config-and-environments.md": {
+      "kind": "blob",
+      "oid": "db17b8c266e4fba99c2b586f6e9570a634141d43",
+      "anchors": []
+    },
+    "docs/architecture/decorators-and-metadata.ko.md": {
+      "kind": "blob",
+      "oid": "05b6ff3f1ece3483e606a18ebc5169427be1f712",
+      "anchors": []
+    },
+    "docs/architecture/decorators-and-metadata.md": {
+      "kind": "blob",
+      "oid": "b6c4c4bb005f73e9ba3aeddd59efd0fa5fc09f3b",
+      "anchors": []
+    },
+    "docs/architecture/http-runtime.ko.md": {
+      "kind": "blob",
+      "oid": "51703ca7d713afbfb6b61bb3e40055052364ac3c",
+      "anchors": []
+    },
+    "docs/architecture/http-runtime.md": {
+      "kind": "blob",
+      "oid": "3c81ae9426813c3c138b8f6799faae7c796f8174",
+      "anchors": []
+    },
+    "docs/architecture/lifecycle-and-shutdown.ko.md": {
+      "kind": "blob",
+      "oid": "c680559ea700f8c68af9edb2e53804c5161e2dfd",
+      "anchors": []
+    },
+    "docs/architecture/lifecycle-and-shutdown.md": {
+      "kind": "blob",
+      "oid": "10d6bb403d5631a667acd0e4b6d49a70e4a54e24",
+      "anchors": []
+    },
+    "docs/architecture/openapi-migration.ko.md": {
+      "kind": "blob",
+      "oid": "2577698672f82a69178926a3a953257271991fc9",
+      "anchors": []
+    },
+    "docs/architecture/openapi-migration.md": {
+      "kind": "blob",
+      "oid": "a0cd785c17a059dc211ce8a75d23b1dc5c239e07",
+      "anchors": []
+    },
+    "docs/architecture/transactions.ko.md": {
+      "kind": "blob",
+      "oid": "86c6ce5e9315316975459ca211aeefc77cdb0c0c",
+      "anchors": [
+        "반환값-기반-롤백"
+      ]
+    },
+    "docs/architecture/transactions.md": {
+      "kind": "blob",
+      "oid": "a804e0dd07ba1aca05c85715fcbd2798557626a8",
+      "anchors": [
+        "result-based-rollback"
+      ]
+    },
+    "docs/contracts/behavioral-contract-policy.ko.md": {
+      "kind": "blob",
+      "oid": "f190b949d816b8068871280831129962dfc7d3b1",
+      "anchors": []
+    },
+    "docs/contracts/behavioral-contract-policy.md": {
+      "kind": "blob",
+      "oid": "17a78d9905758e29ba2805c0c74e2cb0c15dfe64",
+      "anchors": []
+    },
+    "docs/contracts/documentation-authority.ko.md": {
+      "kind": "blob",
+      "oid": "5a914d9a08efe1071ef084a358d60abb0f7f5f43",
+      "anchors": []
+    },
+    "docs/contracts/documentation-authority.md": {
+      "kind": "blob",
+      "oid": "0cb4d0c3c8743f82e8c91a9a421da9b6cb60c248",
+      "anchors": []
+    },
+    "docs/contracts/health-and-readiness.ko.md": {
+      "kind": "blob",
+      "oid": "37f36a23ca6dbd6dd2814b48efc57c0f57af5b0f",
+      "anchors": []
+    },
+    "docs/contracts/health-and-readiness.md": {
+      "kind": "blob",
+      "oid": "931de52ba62d4f1bdd1649fc11a474dcfd8e13c8",
+      "anchors": []
+    },
+    "docs/contracts/platform-conformance-authoring-checklist.ko.md": {
+      "kind": "blob",
+      "oid": "6d347555e4292d3875beaa53128b0c6a771d660e",
+      "anchors": []
+    },
+    "docs/contracts/platform-conformance-authoring-checklist.md": {
+      "kind": "blob",
+      "oid": "b9472bd62ef85bc6ac5f54ac3d3063737af91a5a",
+      "anchors": []
+    },
+    "docs/contracts/react-end-to-end-types.ko.md": {
+      "kind": "blob",
+      "oid": "477d4efde4c59d3d00707f9b6f4a8f0a666d8881",
+      "anchors": []
+    },
+    "docs/contracts/react-end-to-end-types.md": {
+      "kind": "blob",
+      "oid": "a88714fb3da6a13798d01530f1045f08560bf9e4",
+      "anchors": []
+    },
+    "docs/contracts/react-navigation-payload.ko.md": {
+      "kind": "blob",
+      "oid": "19f65227d4d1013d9770d82a288bff7d2b3e2ede",
+      "anchors": [
+        "navigation-permission"
+      ]
+    },
+    "docs/contracts/react-navigation-payload.md": {
+      "kind": "blob",
+      "oid": "fa66f69660338faddaa91a456c5cc18f6e8b162f",
+      "anchors": [
+        "navigation-permission"
+      ]
+    },
+    "docs/contracts/react-progressive-forms.ko.md": {
+      "kind": "blob",
+      "oid": "d2d6f85348da4fdabc38c3b210dfed3b3e3b1261",
+      "anchors": []
+    },
+    "docs/contracts/react-progressive-forms.md": {
+      "kind": "blob",
+      "oid": "851f5899054a4ac6995cc3b55160ba6acc241244",
+      "anchors": []
+    },
+    "docs/contracts/release-governance.ko.md": {
+      "kind": "blob",
+      "oid": "0163362e8306335940403d23b5e46869597dfb4a",
+      "anchors": []
+    },
+    "docs/contracts/release-governance.md": {
+      "kind": "blob",
+      "oid": "badb88a0f6e874b2686552e3ce309ae30950e95d",
+      "anchors": []
+    },
+    "docs/contracts/testing-guide.ko.md": {
+      "kind": "blob",
+      "oid": "c384c58e93df6cc72948256088495ff31a21f38f",
+      "anchors": []
+    },
+    "docs/contracts/testing-guide.md": {
+      "kind": "blob",
+      "oid": "27444ab8241a622055e28ae710a15a21a03581f9",
+      "anchors": []
+    },
+    "docs/contracts/third-party-extension-contract.ko.md": {
+      "kind": "blob",
+      "oid": "776bb14cb160af72f8b674b22c10697dca6b46d7",
+      "anchors": []
+    },
+    "docs/contracts/third-party-extension-contract.md": {
+      "kind": "blob",
+      "oid": "578ce3f26aef37171ab065fa6445a5cf6c971cf5",
+      "anchors": []
+    },
+    "docs/getting-started/bootstrap-paths.ko.md": {
+      "kind": "blob",
+      "oid": "5dd5217c78d5244d4074bea0d248a1744a79a2a4",
+      "anchors": []
+    },
+    "docs/getting-started/bootstrap-paths.md": {
+      "kind": "blob",
+      "oid": "cb21fba7dd310a85dfadb7ab54f3185bf99c7bc7",
+      "anchors": []
+    },
+    "docs/getting-started/migrate-auth-ownership.ko.md": {
+      "kind": "blob",
+      "oid": "f6919973ea4eb64e254f3bf87ab88aa2f820f917",
+      "anchors": []
+    },
+    "docs/getting-started/migrate-auth-ownership.md": {
+      "kind": "blob",
+      "oid": "0c4c504b120eab2aae3ca1bd22d63fc27f40a6ea",
+      "anchors": []
+    },
+    "docs/getting-started/migrate-from-deno.ko.md": {
+      "kind": "blob",
+      "oid": "e104cc700b019c574b2fc39c50bb5f45cf21dce3",
+      "anchors": []
+    },
+    "docs/getting-started/migrate-from-deno.md": {
+      "kind": "blob",
+      "oid": "b98f4015c73c4d5f4a705fd37cd1c1e7dbb9089c",
+      "anchors": []
+    },
+    "docs/getting-started/migrate-from-nestjs.ko.md": {
+      "kind": "blob",
+      "oid": "9ef9ed16c71caf78919a1f9da95f8527bb2a7f05",
+      "anchors": [
+        "nested-dto-and-mapped-type-rewrites"
+      ]
+    },
+    "docs/getting-started/migrate-from-nestjs.md": {
+      "kind": "blob",
+      "oid": "c57f46b7235da4fa63a54cafb73e59382404f057",
+      "anchors": [
+        "nested-dto-and-mapped-type-rewrites"
+      ]
+    },
+    "docs/getting-started/migrate-node-adapter-create.ko.md": {
+      "kind": "blob",
+      "oid": "64ca79904e95c9c946ba956b8316a18f671f6642",
+      "anchors": []
+    },
+    "docs/getting-started/migrate-node-adapter-create.md": {
+      "kind": "blob",
+      "oid": "9dccc007976f11ab57427ee826d24d9bbaa76134",
+      "anchors": []
+    },
+    "docs/getting-started/migrate-node24.ko.md": {
+      "kind": "blob",
+      "oid": "e05107b2f2bc30cd92e16e37315207c3fed67b5b",
+      "anchors": []
+    },
+    "docs/getting-started/migrate-node24.md": {
+      "kind": "blob",
+      "oid": "fb01abd420d05ca179b973b9ea0b1ba14162ae1c",
+      "anchors": []
+    },
+    "docs/getting-started/migrate-prisma-registration.ko.md": {
+      "kind": "blob",
+      "oid": "1b1fd3e702a0e96620b2f0f30028139120411fa2",
+      "anchors": [
+        "중복-등록-정리"
+      ]
+    },
+    "docs/getting-started/migrate-prisma-registration.md": {
+      "kind": "blob",
+      "oid": "94ac1e5e6f1cb0c468dd19d7928ec3e58b1817e4",
+      "anchors": [
+        "resolve-duplicate-registrations"
+      ]
+    },
+    "docs/getting-started/migrate-react-navigation-guards.ko.md": {
+      "kind": "blob",
+      "oid": "09490e6bbb7e444564f1cdd0215c4e593e7031cf",
+      "anchors": []
+    },
+    "docs/getting-started/migrate-react-navigation-guards.md": {
+      "kind": "blob",
+      "oid": "26658355a4a4218048be1f44d9bd438721f6fd37",
+      "anchors": []
+    },
+    "docs/getting-started/migrate-react-session-composition.ko.md": {
+      "kind": "blob",
+      "oid": "6edc873110f4d8ac49cfa6e655b6463300ebac56",
+      "anchors": []
+    },
+    "docs/getting-started/migrate-react-session-composition.md": {
+      "kind": "blob",
+      "oid": "cb2c4dc2d6c925c22517a62518bddf035bc45f6b",
+      "anchors": []
+    },
+    "docs/getting-started/migrate-react-typegen.ko.md": {
+      "kind": "blob",
+      "oid": "b26568419a5d9d4f7b53dd2601e5a45d69e78b65",
+      "anchors": []
+    },
+    "docs/getting-started/migrate-react-typegen.md": {
+      "kind": "blob",
+      "oid": "2aa1a1b3af74a4d63e9fc577454526f531fd174e",
+      "anchors": []
+    },
+    "docs/guides/react-long-session-reliability.ko.md": {
+      "kind": "blob",
+      "oid": "b0123344ba466b4e813205c153da166b8a89a7b8",
+      "anchors": []
+    },
+    "docs/guides/react-long-session-reliability.md": {
+      "kind": "blob",
+      "oid": "c766c13ade646cb89f29dd0693a2f82d79d4073f",
+      "anchors": []
+    },
+    "docs/reference/decorator-defaults.ko.md": {
+      "kind": "blob",
+      "oid": "4f2c69c883e66176f86c7397e00732534ad91107",
+      "anchors": []
+    },
+    "docs/reference/decorator-defaults.md": {
+      "kind": "blob",
+      "oid": "56e6cd3433eb816e20616c12fcaa0a74d72b459e",
+      "anchors": []
+    },
+    "docs/reference/package-chooser.ko.md": {
+      "kind": "blob",
+      "oid": "e4bbeac86e6f15d09ad0350ca96875fc45712579",
+      "anchors": [
+        "마이크로서비스-스타터-만들기"
+      ]
+    },
+    "docs/reference/package-chooser.md": {
+      "kind": "blob",
+      "oid": "982ab582af6112a3f3f25ed43f86a161cfb3c0a6",
+      "anchors": [
+        "build-a-microservice-starter"
+      ]
+    },
+    "docs/reference/package-surface.ko.md": {
+      "kind": "blob",
+      "oid": "7970fa58be2d15986cb51355a6d1f87899ad2f6a",
+      "anchors": []
+    },
+    "docs/reference/package-surface.md": {
+      "kind": "blob",
+      "oid": "85c6cd6615f5a94b961c652ded5f57f17f52cc0d",
+      "anchors": []
+    },
+    "docs/reference/toolchain-contract-matrix.ko.md": {
+      "kind": "blob",
+      "oid": "7caa3d05a68bafa92d9bdae4cbfdf5f5b53b6f9a",
+      "anchors": []
+    },
+    "docs/reference/toolchain-contract-matrix.md": {
+      "kind": "blob",
+      "oid": "924cab7b0700b3449d79a0676c11a96acc038ac9",
+      "anchors": []
+    },
+    "examples/README.ko.md": {
+      "kind": "blob",
+      "oid": "d3e8403e63f92ceaf9ef91e8a972accfd81d16bb",
+      "anchors": []
+    },
+    "examples/README.md": {
+      "kind": "blob",
+      "oid": "85f14fcd1f0561f3fd79f3b60b435f249a15c6e5",
+      "anchors": []
+    },
+    "examples/fluo-blog": {
+      "kind": "tree",
+      "oid": "9461e78164f06f29afa52c5617e7a6a033b036f7",
+      "anchors": []
+    },
+    "examples/fluo-blog/README.ko.md": {
+      "kind": "blob",
+      "oid": "ddda0e84b1a31e8b2ff39ca5d18c7985dc86209c",
+      "anchors": []
+    },
+    "examples/fluo-blog/README.md": {
+      "kind": "blob",
+      "oid": "34f1651c73f119baf107de9c91221fcbb8409526",
+      "anchors": []
+    },
+    "examples/graphql/README.ko.md": {
+      "kind": "blob",
+      "oid": "120aac81ec44bbcff0a98f5027bb8a02c6d0d2b5",
+      "anchors": []
+    },
+    "examples/graphql/README.md": {
+      "kind": "blob",
+      "oid": "cb98cbe04605b133c902ca023ea56505cfbaa2bf",
+      "anchors": []
+    },
+    "examples/graphql/src/app.ts": {
+      "kind": "blob",
+      "oid": "0bdba2e33e26014c0684bbca44f8a2e4cab30629",
+      "anchors": []
+    },
+    "examples/react-vite-ssr/README.ko.md": {
+      "kind": "blob",
+      "oid": "27a61419e90129650c18b3d8689f124467014867",
+      "anchors": [
+        "navigation-permission"
+      ]
+    },
+    "examples/react-vite-ssr/README.md": {
+      "kind": "blob",
+      "oid": "15a1d173882ec2011d0f3820cdd47c82f9e7df32",
+      "anchors": [
+        "navigation-permission"
+      ]
+    },
+    "packages/cache-manager/README.ko.md": {
+      "kind": "blob",
+      "oid": "961684acae9d0c1c222968f16120ad730d08d8c5",
+      "anchors": [
+        "remember-저장소-오류-정책",
+        "원자-갱신"
+      ]
+    },
+    "packages/cache-manager/README.md": {
+      "kind": "blob",
+      "oid": "930637ae76c3c091d04a06869c11c27d0fa05c0a",
+      "anchors": [
+        "atomic-updates",
+        "remember-store-error-policy"
+      ]
+    },
+    "packages/cache-manager/src/atomic-update.ts": {
+      "kind": "blob",
+      "oid": "caf575b480e763f998ada75572c22a690ef4ad8e",
+      "anchors": []
+    },
+    "packages/cache-manager/src/cache-service.concurrency.test.ts": {
+      "kind": "blob",
+      "oid": "395b9ab3123d1cf452dd450802ea00598fb305b0",
+      "anchors": []
+    },
+    "packages/cache-manager/src/cache-service.test.ts": {
+      "kind": "blob",
+      "oid": "235df0c922959b35c963a35ce2106fbe344cccca",
+      "anchors": []
+    },
+    "packages/cache-manager/src/cache-update.consumer.test.ts": {
+      "kind": "blob",
+      "oid": "84fc4e1e0929f8193183c04c06e10c0b6d37d9da",
+      "anchors": []
+    },
+    "packages/cache-manager/src/cache-update.test.ts": {
+      "kind": "blob",
+      "oid": "f18cc7142dbe04f66c9ce272e203c3407d781a40",
+      "anchors": []
+    },
+    "packages/cache-manager/src/index.ts": {
+      "kind": "blob",
+      "oid": "afa4ec36e1c8b42d30cdb000b76c386da8cafb70",
+      "anchors": []
+    },
+    "packages/cache-manager/src/interceptor.contract-regression.test.ts": {
+      "kind": "blob",
+      "oid": "c44b3cb075cce80b34a899e93d9ab103465f6f79",
+      "anchors": []
+    },
+    "packages/cache-manager/src/module.ts": {
+      "kind": "blob",
+      "oid": "fe286ec0f69ccc6126a7bbe1b66b71b0f68514a1",
+      "anchors": []
+    },
+    "packages/cache-manager/src/service.ts": {
+      "kind": "blob",
+      "oid": "a69b2297014b964fc418148937beccc57fb78779",
+      "anchors": []
+    },
+    "packages/cache-manager/src/stores/memory-store.ts": {
+      "kind": "blob",
+      "oid": "da6a160d57a873a9d64cab21a36882a2311c240d",
+      "anchors": []
+    },
+    "packages/cache-manager/src/stores/redis-store.ts": {
+      "kind": "blob",
+      "oid": "8d83a6e9731b3cbede8481fd073049f99d1ddef6",
+      "anchors": []
+    },
+    "packages/cache-manager/test/redis-update.native.test.ts": {
+      "kind": "blob",
+      "oid": "57795c7750e03e1e6b75ee2aa374f0f788958e86",
+      "anchors": []
+    },
+    "packages/cli/README.ko.md": {
+      "kind": "blob",
+      "oid": "aa3465c412a8c4dd56c478c7722a75bbc030c801",
+      "anchors": []
+    },
+    "packages/cli/README.md": {
+      "kind": "blob",
+      "oid": "7f832a35a47fd4be7a6b7d7a48ee720f391adceb",
+      "anchors": []
+    },
+    "packages/cli/src/cli.test.ts": {
+      "kind": "blob",
+      "oid": "3d2815dea290fbda2450230cda8ada2beb5163ca",
+      "anchors": []
+    },
+    "packages/cli/src/commands/inspect.ts": {
+      "kind": "blob",
+      "oid": "19d0eb89eb3111ae16c79c17025bc81fdb2389da",
+      "anchors": []
+    },
+    "packages/cli/src/commands/output-path-safety.ts": {
+      "kind": "blob",
+      "oid": "d37b04d24a2e28ead24e5a4b5b01d4d32e9166b4",
+      "anchors": []
+    },
+    "packages/cli/src/new/scaffold.test.ts": {
+      "kind": "blob",
+      "oid": "227c92fda22af58aa51450c7e428e9e8b6f4ba13",
+      "anchors": []
+    },
+    "packages/cli/src/new/scaffold.ts": {
+      "kind": "blob",
+      "oid": "371cfa16a820edbd70e4331297efe83bed33b558",
+      "anchors": []
+    },
+    "packages/cli/src/public-inspect.ts": {
+      "kind": "blob",
+      "oid": "270ae5aaacace8942824580caa6db9fb3b604d2f",
+      "anchors": []
+    },
+    "packages/cli/src/studio/sidecar-shutdown.test.ts": {
+      "kind": "blob",
+      "oid": "037ff06207a98c3d00a89c6cb52945b4015c07ab",
+      "anchors": []
+    },
+    "packages/config/README.ko.md": {
+      "kind": "blob",
+      "oid": "c144e4d4bab58a3a80c51d54ddd841c1dd322229",
+      "anchors": []
+    },
+    "packages/config/README.md": {
+      "kind": "blob",
+      "oid": "c3e9e61bf7451b1d5570a30a6312d20e4f86ea26",
+      "anchors": []
+    },
+    "packages/config/src/index.ts": {
+      "kind": "blob",
+      "oid": "a2e2507a531194f28597fff8c8c94aaa505b53cb",
+      "anchors": []
+    },
+    "packages/config/src/load-env-file-paths.test.ts": {
+      "kind": "blob",
+      "oid": "23eb6d201d28ac1b3b522064a6bd4d2975fd708f",
+      "anchors": []
+    },
+    "packages/config/src/load-merge-contract.test.ts": {
+      "kind": "blob",
+      "oid": "e7ec022f294f0d652d5b02692cec7ddc6f36d589",
+      "anchors": []
+    },
+    "packages/config/src/load.test.ts": {
+      "kind": "blob",
+      "oid": "566c2c827467449a561afc1908ff57fcf8561247",
+      "anchors": []
+    },
+    "packages/config/src/load.ts": {
+      "kind": "blob",
+      "oid": "7f5efc97e5f4222469f127b0e3d530ed07dc5ea2",
+      "anchors": []
+    },
+    "packages/config/src/module.ts": {
+      "kind": "blob",
+      "oid": "1bef61feef6444b99d1a3d99fc1c476c2c46adab",
+      "anchors": []
+    },
+    "packages/config/src/service.ts": {
+      "kind": "blob",
+      "oid": "e5b8a40cb73b1b56d13ffd24c1eef41845512204",
+      "anchors": []
+    },
+    "packages/config/src/types.ts": {
+      "kind": "blob",
+      "oid": "766932cf58cbb5caaa0041a7c9a37d0b5a77279a",
+      "anchors": []
+    },
+    "packages/core/README.ko.md": {
+      "kind": "blob",
+      "oid": "25658579cf41aa1c380b175073ec4a9649944be8",
+      "anchors": []
+    },
+    "packages/core/README.md": {
+      "kind": "blob",
+      "oid": "8bb2bfb80340623024bca49ed7530cbd57242266",
+      "anchors": []
+    },
+    "packages/core/src/build-output.test.ts": {
+      "kind": "blob",
+      "oid": "0acb7c1796052ea7244841eca1649ae416663445",
+      "anchors": []
+    },
+    "packages/core/src/decorator-transform.test.ts": {
+      "kind": "blob",
+      "oid": "2aa9e236b974f4a8c88e6799f3b312567f9acf5d",
+      "anchors": []
+    },
+    "packages/core/src/decorators.ts": {
+      "kind": "blob",
+      "oid": "e8ff1f46ca18a73e46752861e7b6377bbed4a12d",
+      "anchors": []
+    },
+    "packages/core/src/index.ts": {
+      "kind": "blob",
+      "oid": "584977a9ce798caf1276d44566aa0aa5d4811ef7",
+      "anchors": []
+    },
+    "packages/core/src/metadata-precedence.test.ts": {
+      "kind": "blob",
+      "oid": "d278876c697e07976a673575ed7988659175d0eb",
+      "anchors": []
+    },
+    "packages/core/src/metadata.test.ts": {
+      "kind": "blob",
+      "oid": "6df606b5774adc3d5b0e1750a118c9550b18b759",
+      "anchors": []
+    },
+    "packages/core/src/metadata/class-di.ts": {
+      "kind": "blob",
+      "oid": "b9da010685dbfe37cf6ea91320cc25c90d1dff2f",
+      "anchors": []
+    },
+    "packages/core/src/metadata/controller-route.ts": {
+      "kind": "blob",
+      "oid": "f35e3529cc7e672ec910fba678a0ead45b1f5dfc",
+      "anchors": []
+    },
+    "packages/core/src/metadata/module.ts": {
+      "kind": "blob",
+      "oid": "0ea4d69b1dd6ac8c810818cb671846ae85f20c9e",
+      "anchors": []
+    },
+    "packages/core/src/metadata/shared.ts": {
+      "kind": "blob",
+      "oid": "48ca721a7afc73ce8ad9425e670a2ef358872a68",
+      "anchors": []
+    },
+    "packages/core/src/module-defaults.test.ts": {
+      "kind": "blob",
+      "oid": "46f9f607a333e209eba7ce1e607d8fdb3011fe1d",
+      "anchors": []
+    },
+    "packages/core/src/public-api.test.ts": {
+      "kind": "blob",
+      "oid": "a4f81d91dab6e45f69566c9f604a87cce96aa025",
+      "anchors": []
+    },
+    "packages/core/src/request-pipeline.ts": {
+      "kind": "blob",
+      "oid": "9de2017c3408c52a89c4b3553027f2d048644276",
+      "anchors": []
+    },
+    "packages/core/src/types.ts": {
+      "kind": "blob",
+      "oid": "e5e6800e2152062093f897e596c1809a0643f6ed",
+      "anchors": []
+    },
+    "packages/cqrs/README.ko.md": {
+      "kind": "blob",
+      "oid": "da79656c3943836b053e998f26b89ed1e128d9b5",
+      "anchors": []
+    },
+    "packages/cqrs/README.md": {
+      "kind": "blob",
+      "oid": "62b0e10e2a8fe715d6b06566b4fe4d50d4c63e0a",
+      "anchors": []
+    },
+    "packages/cqrs/src/buses/event-bus.ts": {
+      "kind": "blob",
+      "oid": "a2eef1284fe01477b67e5117ef1b6b48eee1458b",
+      "anchors": []
+    },
+    "packages/cqrs/src/buses/query-bus.ts": {
+      "kind": "blob",
+      "oid": "eac33064e16528c5786baab0990e874bce1deeb0",
+      "anchors": []
+    },
+    "packages/cqrs/src/dispatch-topology-contract.test.ts": {
+      "kind": "blob",
+      "oid": "ac16f679935630f06c0f4003fb0a85372b6308a1",
+      "anchors": []
+    },
+    "packages/cqrs/src/event-fanout-contract.test.ts": {
+      "kind": "blob",
+      "oid": "81e9abe1be8ef0e556958ef14fd4abe771214a16",
+      "anchors": []
+    },
+    "packages/cqrs/src/index.ts": {
+      "kind": "blob",
+      "oid": "3485dba46e9a2d61a0bbdf816edf97f0431abdd5",
+      "anchors": []
+    },
+    "packages/cqrs/src/module.test.ts": {
+      "kind": "blob",
+      "oid": "cb07ab3f386db9221d31af3e052b426e275dbbc5",
+      "anchors": []
+    },
+    "packages/cqrs/src/module.ts": {
+      "kind": "blob",
+      "oid": "a74f90845679af1e294a22465e3dc1e87b538192",
+      "anchors": []
+    },
+    "packages/cqrs/src/saga-fifo-contract.test.ts": {
+      "kind": "blob",
+      "oid": "b8b5a4d673839cc43d96e6b0b1d0d03e5eade27d",
+      "anchors": []
+    },
+    "packages/cqrs/src/shutdown-deadline-contract.test.ts": {
+      "kind": "blob",
+      "oid": "8662454b38a0f07324c6359617037951563a4468",
+      "anchors": []
+    },
+    "packages/cqrs/src/types.ts": {
+      "kind": "blob",
+      "oid": "56014fb16ddc7092ff7c6881dab48ed244d785b5",
+      "anchors": []
+    },
+    "packages/cron/README.ko.md": {
+      "kind": "blob",
+      "oid": "4dd5f62af453cd43e5022ed2596b5aa411d3598a",
+      "anchors": []
+    },
+    "packages/cron/README.md": {
+      "kind": "blob",
+      "oid": "840cb4ed388f815d474e1dd0fb41b0d0ad463ce8",
+      "anchors": []
+    },
+    "packages/cron/src/index.ts": {
+      "kind": "blob",
+      "oid": "74ba2e01bac01614e7e1e535a92ac568475306a7",
+      "anchors": []
+    },
+    "packages/cron/src/lifecycle-race.test.ts": {
+      "kind": "blob",
+      "oid": "67944892ce973ed5c7803c9badf8d4e66b1b550a",
+      "anchors": []
+    },
+    "packages/cron/src/module.test.ts": {
+      "kind": "blob",
+      "oid": "ee0c4e1818abde9d6ba404cad9593c6d185a1619",
+      "anchors": []
+    },
+    "packages/cron/src/module.ts": {
+      "kind": "blob",
+      "oid": "1c12b3be01e8a582680c11083acd574e3ee576cf",
+      "anchors": []
+    },
+    "packages/cron/src/service.ts": {
+      "kind": "blob",
+      "oid": "d22fcb7d3d03bf8591907158e00fcfdc47ceab1c",
+      "anchors": []
+    },
+    "packages/cron/src/task-runner.ts": {
+      "kind": "blob",
+      "oid": "00b7bf7fcd5ba3730c6e96fba565620b99fb991b",
+      "anchors": []
+    },
+    "packages/cron/src/types.ts": {
+      "kind": "blob",
+      "oid": "dd0208dd8f7bec90e780cbc76f328b658da9e3be",
+      "anchors": []
+    },
+    "packages/di/README.ko.md": {
+      "kind": "blob",
+      "oid": "084c81f7568d194e7e57e82e0e6f95ba02057a38",
+      "anchors": []
+    },
+    "packages/di/README.md": {
+      "kind": "blob",
+      "oid": "00e032af34db7e607c95325e6d46193d99dc09fa",
+      "anchors": []
+    },
+    "packages/di/src/circular-dependency-error.test.ts": {
+      "kind": "blob",
+      "oid": "7855da430698c59fe6a970b30f20cab5e0ca4c71",
+      "anchors": []
+    },
+    "packages/di/src/container-construction-boundary.test.ts": {
+      "kind": "blob",
+      "oid": "5fe46f0032b3efa06d0da3c8a1017ebd5f313a4f",
+      "anchors": []
+    },
+    "packages/di/src/container-disposal-order.test.ts": {
+      "kind": "blob",
+      "oid": "fe8542688117008a3bf5731d2e57c7265603aaed",
+      "anchors": []
+    },
+    "packages/di/src/container-disposal-ownership.test.ts": {
+      "kind": "blob",
+      "oid": "66a23929089b7f04823588adaba6d1969ef5900a",
+      "anchors": []
+    },
+    "packages/di/src/container-disposal-retry.test.ts": {
+      "kind": "blob",
+      "oid": "1b3b6b6439b73a292171e5fdeb792c051f50bab3",
+      "anchors": []
+    },
+    "packages/di/src/container-lifecycle-regression.test.ts": {
+      "kind": "blob",
+      "oid": "a3508d64e1daf0e360cb7c4668e365216786f00e",
+      "anchors": []
+    },
+    "packages/di/src/container-multi-provider-scope-validation-regression.test.ts": {
+      "kind": "blob",
+      "oid": "ad2c395d2ea1e63b8fa7fdc8587cf94f47feff53",
+      "anchors": []
+    },
+    "packages/di/src/container-override-atomicity-regression.test.ts": {
+      "kind": "blob",
+      "oid": "12b7c9c4f83ee6dd75b132546bef9f941727da8e",
+      "anchors": []
+    },
+    "packages/di/src/container.test.ts": {
+      "kind": "blob",
+      "oid": "5e8cd6e73159c914918dc6799b26424598edf3c1",
+      "anchors": []
+    },
+    "packages/di/src/container.ts": {
+      "kind": "blob",
+      "oid": "e70ce9e24a92f0c39834e78f11c8dfebaa123184",
+      "anchors": []
+    },
+    "packages/di/src/errors.ts": {
+      "kind": "blob",
+      "oid": "208227e0853747ff612ee3e56ba7050b6d92eec6",
+      "anchors": []
+    },
+    "packages/di/src/index.ts": {
+      "kind": "blob",
+      "oid": "d59c1fdb1058afe486ce8abde168ef2c9155a580",
+      "anchors": []
+    },
+    "packages/di/src/inject-wrapper-compatibility.test.ts": {
+      "kind": "blob",
+      "oid": "fc2dc3419560672820e250496523d862bee7eafe",
+      "anchors": []
+    },
+    "packages/di/src/provider-normalization.ts": {
+      "kind": "blob",
+      "oid": "96684e9f6f38d0612b71adae3a2d7c4555b17eaf",
+      "anchors": []
+    },
+    "packages/di/src/provider-validation.test.ts": {
+      "kind": "blob",
+      "oid": "d8725d1d7b53ca2e7a33b9050e8df351e6faa9b8",
+      "anchors": []
+    },
+    "packages/di/src/types.ts": {
+      "kind": "blob",
+      "oid": "5f3dd99e491311a7f1afc9f5cf5afd208e16c42e",
+      "anchors": []
+    },
+    "packages/discord/README.ko.md": {
+      "kind": "blob",
+      "oid": "07414960c4fe2d654c24de899bc81a6b891d3cef",
+      "anchors": []
+    },
+    "packages/discord/README.md": {
+      "kind": "blob",
+      "oid": "40bee3bcacbb397e634cbbaee55df7345b79e872",
+      "anchors": []
+    },
+    "packages/discord/src/index.ts": {
+      "kind": "blob",
+      "oid": "db83a798131a9cf9279e882f17e6fb57c64f9cbf",
+      "anchors": []
+    },
+    "packages/discord/src/lifecycle-shutdown.test.ts": {
+      "kind": "blob",
+      "oid": "ae5c21c797e1b66432f7140e1a201528a12cc536",
+      "anchors": []
+    },
+    "packages/discord/src/webhook.ts": {
+      "kind": "blob",
+      "oid": "36e5d87adc4a3a949ac8f28a1e28a4b5bec649bb",
+      "anchors": []
+    },
+    "packages/drizzle/README.ko.md": {
+      "kind": "blob",
+      "oid": "20ab1d5aead0bf06c7914295609ffa8ae85847bc",
+      "anchors": [
+        "런타임-지원",
+        "루트-전용-호출-이관",
+        "반환값으로-롤백-선택"
+      ]
+    },
+    "packages/drizzle/README.md": {
+      "kind": "blob",
+      "oid": "10deef3fa2a7e4276e9e11e554e203b0482056fa",
+      "anchors": [
+        "choosing-rollback-from-a-result",
+        "migrating-root-only-calls",
+        "runtime-support"
+      ]
+    },
+    "packages/drizzle/src/after-commit.test.ts": {
+      "kind": "blob",
+      "oid": "0231b5a17da5c509d4880ecca120bf2ff98f307d",
+      "anchors": []
+    },
+    "packages/drizzle/src/concurrent-boundaries.test.ts": {
+      "kind": "blob",
+      "oid": "5b9439f729aac6d6dfc22f10f17751d8b5b18cb1",
+      "anchors": []
+    },
+    "packages/drizzle/src/database.ts": {
+      "kind": "blob",
+      "oid": "a02308b5e49aa1ac403fbc2d8c88825d7af9e8cc",
+      "anchors": []
+    },
+    "packages/drizzle/src/index.ts": {
+      "kind": "blob",
+      "oid": "12ff1393e594dc4861cda626b0edeb8c9168e547",
+      "anchors": []
+    },
+    "packages/drizzle/src/types.ts": {
+      "kind": "blob",
+      "oid": "8963b2a71395148744426a1d3bb1cf8de25879a5",
+      "anchors": []
+    },
+    "packages/drizzle/src/vertical-slice.test.ts": {
+      "kind": "blob",
+      "oid": "16a44efd921eb5e544c3326c6fa1027da0ff5010",
+      "anchors": []
+    },
+    "packages/email/README.ko.md": {
+      "kind": "blob",
+      "oid": "97c202d661cc4e16aed98a6287753049c68e6185",
+      "anchors": []
+    },
+    "packages/email/README.md": {
+      "kind": "blob",
+      "oid": "66a9179fa14bf133f44cbfe36facad29481c65f5",
+      "anchors": []
+    },
+    "packages/email/src/channel.ts": {
+      "kind": "blob",
+      "oid": "502949ae9a79b8d72e7bb39c81572cb38ef748c0",
+      "anchors": []
+    },
+    "packages/email/src/index.ts": {
+      "kind": "blob",
+      "oid": "a4b726381456211f42ac2bb5d7d6efc6e3a11088",
+      "anchors": []
+    },
+    "packages/email/src/module.test.ts": {
+      "kind": "blob",
+      "oid": "1ad8e036664c200ee8e1b8bad6240f438ad83e8e",
+      "anchors": []
+    },
+    "packages/email/src/types.ts": {
+      "kind": "blob",
+      "oid": "44646c87d5fffd508664f31826e715835e39fb58",
+      "anchors": []
+    },
+    "packages/event-bus/README.ko.md": {
+      "kind": "blob",
+      "oid": "50a07b57e8eb25e537cfc05f83652e88d9d2d375",
+      "anchors": []
+    },
+    "packages/event-bus/README.md": {
+      "kind": "blob",
+      "oid": "d579416aa02656fd2975f1d540a82cccaa65cb34",
+      "anchors": []
+    },
+    "packages/event-bus/examples/publish-results.ts": {
+      "kind": "blob",
+      "oid": "30d39742cdd7c7762f331d4e0f151cc9b00df16e",
+      "anchors": []
+    },
+    "packages/event-bus/src/index.ts": {
+      "kind": "blob",
+      "oid": "7b430409961c00844b1dd4981f2ff5728d837e7c",
+      "anchors": []
+    },
+    "packages/event-bus/src/module.test.ts": {
+      "kind": "blob",
+      "oid": "520553d1527a98fbd2ee9d615268e27933af9ab5",
+      "anchors": []
+    },
+    "packages/event-bus/src/publish-result-bounds.test.ts": {
+      "kind": "blob",
+      "oid": "b90b0765d3bacf1939a346f4d05397ea7aace155",
+      "anchors": []
+    },
+    "packages/event-bus/src/publish-result-lifecycle.test.ts": {
+      "kind": "blob",
+      "oid": "77208c3d9064136792db7318202b6383fd3b1701",
+      "anchors": []
+    },
+    "packages/event-bus/src/publish-result.test.ts": {
+      "kind": "blob",
+      "oid": "9aa3289101f103af71e47639b6ddc33848e53371",
+      "anchors": []
+    },
+    "packages/event-bus/src/publish-result.ts": {
+      "kind": "blob",
+      "oid": "b110ebe2103ccce7edf52dcc2b2779373819fdd9",
+      "anchors": []
+    },
+    "packages/event-bus/src/service.ts": {
+      "kind": "blob",
+      "oid": "d717399eeae060c2f0cf830c13b25daa07c9c2cd",
+      "anchors": []
+    },
+    "packages/event-bus/src/shutdown-contract.test.ts": {
+      "kind": "blob",
+      "oid": "91972d6884d947b818e50963219f39844a4c8a2b",
+      "anchors": []
+    },
+    "packages/event-bus/src/types.ts": {
+      "kind": "blob",
+      "oid": "b97d4e195cb28c6a917100583e708a94963ae39f",
+      "anchors": []
+    },
+    "packages/graphql/README.ko.md": {
+      "kind": "blob",
+      "oid": "e2c70b657e8a882c2afbb902b5e0387df3f7c0fe",
+      "anchors": []
+    },
+    "packages/graphql/README.md": {
+      "kind": "blob",
+      "oid": "4e0c2df41d9e1eab2d93c513ee833399c46f936f",
+      "anchors": []
+    },
+    "packages/graphql/src/dataloader/dataloader.ts": {
+      "kind": "blob",
+      "oid": "522183e74df7f507f938bd4ac0aa8081e351e6d6",
+      "anchors": []
+    },
+    "packages/graphql/src/decorators.ts": {
+      "kind": "blob",
+      "oid": "87595a725981d0046da717597584f718a7fa56cf",
+      "anchors": []
+    },
+    "packages/graphql/src/field-resolver-input.test.ts": {
+      "kind": "blob",
+      "oid": "2aed17a0f30a3c07cf6ecd3f1ccc3f9501c00aad",
+      "anchors": []
+    },
+    "packages/graphql/src/field-resolver.test.ts": {
+      "kind": "blob",
+      "oid": "c6788564f18c7477a0aa2c98a8117ab74edf8717",
+      "anchors": []
+    },
+    "packages/graphql/src/guardrails.ts": {
+      "kind": "blob",
+      "oid": "86be1257651c527ae7a6a96ae5aa9c79c1ac0a22",
+      "anchors": []
+    },
+    "packages/graphql/src/index.ts": {
+      "kind": "blob",
+      "oid": "efe6248ed0d244ee4076f79e9e1c5a415f435961",
+      "anchors": []
+    },
+    "packages/graphql/src/module.test.ts": {
+      "kind": "blob",
+      "oid": "e3fe139dc8d4fc607fff497de6832d32ef947f63",
+      "anchors": []
+    },
+    "packages/graphql/src/pipeline/input-pipeline.ts": {
+      "kind": "blob",
+      "oid": "63f4afb83b2a6288ca82ed0a9adc7c51bb2d90b6",
+      "anchors": []
+    },
+    "packages/graphql/src/service.ts": {
+      "kind": "blob",
+      "oid": "7f056f0811cc9eb00ede4b99d5943121f063065f",
+      "anchors": []
+    },
+    "packages/graphql/src/types.ts": {
+      "kind": "blob",
+      "oid": "9dda6adb791fe174fe9bbe7b3cc16827f928d705",
+      "anchors": []
+    },
+    "packages/http/README.ko.md": {
+      "kind": "blob",
+      "oid": "f19881544900d52ac9b2e73ab0d10436a0ffe939",
+      "anchors": [
+        "bounded-body-parser-policy",
+        "명시적-입력-정책"
+      ]
+    },
+    "packages/http/README.md": {
+      "kind": "blob",
+      "oid": "7f9ee9058c85e90c3c42b8b5f232bcca86814cdf",
+      "anchors": [
+        "bounded-body-parser-policy",
+        "explicit-input-policies"
+      ]
+    },
+    "packages/http/src/access-log-observer.test.ts": {
+      "kind": "blob",
+      "oid": "c6e61307c64891744ef429b20c34dae9fd378189",
+      "anchors": []
+    },
+    "packages/http/src/access-log-observer.ts": {
+      "kind": "blob",
+      "oid": "6e432021e2a497e4f9423b2f09f5125374757bc7",
+      "anchors": []
+    },
+    "packages/http/src/adapter.ts": {
+      "kind": "blob",
+      "oid": "5d88495f0d7058e8842feacfdbb990185c80cde0",
+      "anchors": []
+    },
+    "packages/http/src/adapters/binding.test.ts": {
+      "kind": "blob",
+      "oid": "60a59b43ff3a0891ca446d0a9ba70594c0f93ae5",
+      "anchors": []
+    },
+    "packages/http/src/adapters/binding.ts": {
+      "kind": "blob",
+      "oid": "bb231643b8e687b8ac583c63a0598e6b7a4b9f81",
+      "anchors": []
+    },
+    "packages/http/src/adapters/dto-binding-plan.ts": {
+      "kind": "blob",
+      "oid": "6e91af27797e00312845acc2abf7ceb78751be21",
+      "anchors": []
+    },
+    "packages/http/src/adapters/dto-validation-adapter.ts": {
+      "kind": "blob",
+      "oid": "d8a4bc1535e8adcda3029298cb62f830b67d3933",
+      "anchors": []
+    },
+    "packages/http/src/connection.ts": {
+      "kind": "blob",
+      "oid": "01981c73def31d23accc7bbb1b7665e7bb13e4ad",
+      "anchors": []
+    },
+    "packages/http/src/context/sse.ts": {
+      "kind": "blob",
+      "oid": "878849444121fc47535a5226852fd580cae7103d",
+      "anchors": []
+    },
+    "packages/http/src/decorators.ts": {
+      "kind": "blob",
+      "oid": "9679fc526f6f62f6707378aa05eb0a68849f004d",
+      "anchors": []
+    },
+    "packages/http/src/dispatch/dispatch-error-representation.ts": {
+      "kind": "blob",
+      "oid": "8172075f6e43ee45e30a9fec80b0dea8faddc8c0",
+      "anchors": []
+    },
+    "packages/http/src/dispatch/dispatch-handler-policy.ts": {
+      "kind": "blob",
+      "oid": "a36ea9ef582d884618b392a1b27395ee84150469",
+      "anchors": []
+    },
+    "packages/http/src/dispatch/dispatcher-cancellation.test.ts": {
+      "kind": "blob",
+      "oid": "0e67e538423e337159fae6c180bd81847691e5be",
+      "anchors": []
+    },
+    "packages/http/src/dispatch/dispatcher-lifecycle-ordering.test.ts": {
+      "kind": "blob",
+      "oid": "76a757f918285a6acfde1b875391c1c6a3dbf536",
+      "anchors": []
+    },
+    "packages/http/src/dispatch/dispatcher-manual-sse-lifecycle.test.ts": {
+      "kind": "blob",
+      "oid": "d1a84e9e0b21601a26d87d9dcbee1fb222e9dd49",
+      "anchors": []
+    },
+    "packages/http/src/dispatch/dispatcher-sse-backpressure-cancellation.test.ts": {
+      "kind": "blob",
+      "oid": "b030e15af46a2af77c6dbff0451fb8a49fbb31c9",
+      "anchors": []
+    },
+    "packages/http/src/dispatch/dispatcher.test.ts": {
+      "kind": "blob",
+      "oid": "1d0c9533a73ddb2690a10be0a657e36609234b95",
+      "anchors": []
+    },
+    "packages/http/src/dispatch/dispatcher.ts": {
+      "kind": "blob",
+      "oid": "a67a98d2117d704afd7bf822aa510b9b47bcf62d",
+      "anchors": []
+    },
+    "packages/http/src/exceptions.ts": {
+      "kind": "blob",
+      "oid": "e755cf95b114b4766656b8e22a15666707b4ed2f",
+      "anchors": []
+    },
+    "packages/http/src/guards.ts": {
+      "kind": "blob",
+      "oid": "87ca54d0c7a2cd5e894d35899b6b6ab9845e522c",
+      "anchors": []
+    },
+    "packages/http/src/header-helpers.test.ts": {
+      "kind": "blob",
+      "oid": "01d3f15994e1169bd5e71c75b37a39cb1c44cc7b",
+      "anchors": []
+    },
+    "packages/http/src/header-helpers.ts": {
+      "kind": "blob",
+      "oid": "100961af0bb6f7223f0afb2d57ab2af6be6c3b9b",
+      "anchors": []
+    },
+    "packages/http/src/index.portable.ts": {
+      "kind": "blob",
+      "oid": "ec97e6fcc3f343383ead367df5d6a883a3706a32",
+      "anchors": []
+    },
+    "packages/http/src/input-materialization.test.ts": {
+      "kind": "blob",
+      "oid": "562b0e49efe45391d745b20d54913feb01c92707",
+      "anchors": []
+    },
+    "packages/http/src/interceptors.ts": {
+      "kind": "blob",
+      "oid": "c352f9cc61b7bc5287334715248d705a1bb43daa",
+      "anchors": []
+    },
+    "packages/http/src/mapping.test.ts": {
+      "kind": "blob",
+      "oid": "3853554c8a61fc49a413cf9beafef3c87532b8f6",
+      "anchors": []
+    },
+    "packages/http/src/mapping.ts": {
+      "kind": "blob",
+      "oid": "16c59d9145ac4440b671cc3ca7e308241c85c4b1",
+      "anchors": []
+    },
+    "packages/http/src/middleware/rate-limit.ts": {
+      "kind": "blob",
+      "oid": "039ffa762d4314c1ed438f8dffa637a7957db2f9",
+      "anchors": []
+    },
+    "packages/http/src/types.ts": {
+      "kind": "blob",
+      "oid": "920c5acc1951e970cc59f864f77cd396571849bf",
+      "anchors": []
+    },
+    "packages/i18n/README.ko.md": {
+      "kind": "blob",
+      "oid": "8f9e7850b31b54c3af446a63adaef9efdd0290ff",
+      "anchors": []
+    },
+    "packages/i18n/README.md": {
+      "kind": "blob",
+      "oid": "0f231b3a2f9a80843a1c9d9d0041fd3a6b0f9107",
+      "anchors": []
+    },
+    "packages/i18n/src/http.test.ts": {
+      "kind": "blob",
+      "oid": "65d56a75d9a81c584a3723447ea0772108fb350f",
+      "anchors": []
+    },
+    "packages/i18n/src/http.ts": {
+      "kind": "blob",
+      "oid": "a053653aa0ef0201a7667706f9043e9f013cd6e6",
+      "anchors": []
+    },
+    "packages/i18n/src/index.test.ts": {
+      "kind": "blob",
+      "oid": "a66f92a69ef6b793c2ce211d707e5c4da9242247",
+      "anchors": []
+    },
+    "packages/i18n/src/index.ts": {
+      "kind": "blob",
+      "oid": "457128a21db3bb138b58e224a1272ca452babd7c",
+      "anchors": []
+    },
+    "packages/i18n/src/locale-resolution.ts": {
+      "kind": "blob",
+      "oid": "5536e5c9ae01f0d852d2b3f64a332613d47b64e9",
+      "anchors": []
+    },
+    "packages/i18n/src/service.ts": {
+      "kind": "blob",
+      "oid": "6d0769632d4d189b889d058eebe8ac7191a9c3a1",
+      "anchors": []
+    },
+    "packages/jwt/README.ko.md": {
+      "kind": "blob",
+      "oid": "32933eafe5e50c188944e5c20cf108b016e461f4",
+      "anchors": []
+    },
+    "packages/jwt/README.md": {
+      "kind": "blob",
+      "oid": "9474ee31f6d4aeb7008ce51b4d1e752481b2268e",
+      "anchors": []
+    },
+    "packages/jwt/src/index.ts": {
+      "kind": "blob",
+      "oid": "9a919b2f091b7c50333ba2763866619089bad9d1",
+      "anchors": []
+    },
+    "packages/jwt/src/signing/signer.ts": {
+      "kind": "blob",
+      "oid": "29ac7a3d81e4e0051649fb4829e10e60f2dbb2df",
+      "anchors": []
+    },
+    "packages/jwt/src/signing/verifier.ts": {
+      "kind": "blob",
+      "oid": "e01c221b9fbbc9317ec32c4e1ae044b8682ec3b9",
+      "anchors": []
+    },
+    "packages/jwt/src/types.ts": {
+      "kind": "blob",
+      "oid": "6ba39fff0dc02f06453942eeacd697aa84fa9867",
+      "anchors": []
+    },
+    "packages/metrics/README.ko.md": {
+      "kind": "blob",
+      "oid": "aab7ddbe827345f55448dd2811824c7acace249b",
+      "anchors": []
+    },
+    "packages/metrics/README.md": {
+      "kind": "blob",
+      "oid": "b3244d8d55420e9271a15bd4df62140a4b7f8360",
+      "anchors": []
+    },
+    "packages/metrics/src/http-metrics-middleware.ts": {
+      "kind": "blob",
+      "oid": "033dd4db87f3837e08d920ec9a91f499da96739e",
+      "anchors": []
+    },
+    "packages/metrics/src/index.ts": {
+      "kind": "blob",
+      "oid": "0e68ca97e90b5c10e5f56681e9223df548380b6e",
+      "anchors": []
+    },
+    "packages/metrics/src/metrics-module.request.test.ts": {
+      "kind": "blob",
+      "oid": "c5da9f0b2ace7a46b5116b9841019eb265b57599",
+      "anchors": []
+    },
+    "packages/metrics/src/metrics-module.ts": {
+      "kind": "blob",
+      "oid": "e87eda06e40dd1de8ec4edb40e64b51cc5e13e91",
+      "anchors": []
+    },
+    "packages/metrics/src/metrics-service.ts": {
+      "kind": "blob",
+      "oid": "2d6ab0fb5e66d356273a7038f4b546888de671de",
+      "anchors": []
+    },
+    "packages/microservices/README.ko.md": {
+      "kind": "blob",
+      "oid": "48c0d15030de81667420df4662bc42c650769043",
+      "anchors": [
+        "트랜스포트-기능-매트릭스"
+      ]
+    },
+    "packages/microservices/README.md": {
+      "kind": "blob",
+      "oid": "2f0d597b6bfdc83e447ffb53fee0c872e3d5ae54",
+      "anchors": [
+        "transport-capability-matrix"
+      ]
+    },
+    "packages/microservices/src/handler-discovery-provider-token.test.ts": {
+      "kind": "blob",
+      "oid": "bb4dc11f5fe7105541a6a07ff609e0f91b33ad83",
+      "anchors": []
+    },
+    "packages/microservices/src/index.ts": {
+      "kind": "blob",
+      "oid": "bd9798cd349bc99880bf9aa60c05b386b157f743",
+      "anchors": []
+    },
+    "packages/microservices/src/lifecycle-regression.test.ts": {
+      "kind": "blob",
+      "oid": "fc1170c08589a684534347970613d9d6bee88df8",
+      "anchors": []
+    },
+    "packages/microservices/src/module.ts": {
+      "kind": "blob",
+      "oid": "50639bff321b260b5574bed327a683b1ffc70f20",
+      "anchors": []
+    },
+    "packages/microservices/src/service.ts": {
+      "kind": "blob",
+      "oid": "40cca926813c2e74f37106908085a5c5b4db8431",
+      "anchors": []
+    },
+    "packages/microservices/src/transports/event-failure-signal.test.ts": {
+      "kind": "blob",
+      "oid": "ed33edbc672f3b8e2a88e7b499ef0b6d83a2cb3d",
+      "anchors": []
+    },
+    "packages/microservices/src/transports/grpc-transport.ts": {
+      "kind": "blob",
+      "oid": "21d6cda68c04e86b23afb8e27fe46e778b38009e",
+      "anchors": []
+    },
+    "packages/microservices/src/transports/kafka-transport.ts": {
+      "kind": "blob",
+      "oid": "3d759bcf061e8e5f41f0dd982cd62a06f2fe6d46",
+      "anchors": []
+    },
+    "packages/microservices/src/transports/mqtt-transport.ts": {
+      "kind": "blob",
+      "oid": "2b2a2632068e59dbc6805c03af30846c5378d232",
+      "anchors": []
+    },
+    "packages/microservices/src/transports/nats-transport.ts": {
+      "kind": "blob",
+      "oid": "0315c32d520d04c664cf748f8520530ad42262b3",
+      "anchors": []
+    },
+    "packages/microservices/src/transports/rabbitmq-transport.test.ts": {
+      "kind": "blob",
+      "oid": "26e8272a12ce8e2680d1dc8d9af8b76aa57289cb",
+      "anchors": []
+    },
+    "packages/microservices/src/transports/rabbitmq-transport.ts": {
+      "kind": "blob",
+      "oid": "160c3c981de90b74e77e9c6cb04eb34b5d0343ed",
+      "anchors": []
+    },
+    "packages/microservices/src/transports/redis-streams-transport.ts": {
+      "kind": "blob",
+      "oid": "4f31423bc96a6ae66f2039753c4fd7cd6822399f",
+      "anchors": []
+    },
+    "packages/microservices/src/transports/redis-transport.test.ts": {
+      "kind": "blob",
+      "oid": "cd12a409a7af81a3a3336902bbb483e70730dae5",
+      "anchors": []
+    },
+    "packages/microservices/src/transports/redis-transport.ts": {
+      "kind": "blob",
+      "oid": "6e9b8378ed07748f038fc9437e06f35308bf1611",
+      "anchors": []
+    },
+    "packages/microservices/src/transports/tcp-transport.test.ts": {
+      "kind": "blob",
+      "oid": "2df54d4fa10c27689c2c78a77a55704b86e7241b",
+      "anchors": []
+    },
+    "packages/microservices/src/transports/tcp-transport.ts": {
+      "kind": "blob",
+      "oid": "acaa9730d69f3c4e12c0ad50d4f702c59a72d04b",
+      "anchors": []
+    },
+    "packages/microservices/src/types.ts": {
+      "kind": "blob",
+      "oid": "4b6a3430acbca008910a5074cdd6779a53cd8bbb",
+      "anchors": []
+    },
+    "packages/mongoose/README.ko.md": {
+      "kind": "blob",
+      "oid": "3a799d28ad4d5bb1546742c6bb906e2899af189e",
+      "anchors": [
+        "반환값으로-롤백-선택"
+      ]
+    },
+    "packages/mongoose/README.md": {
+      "kind": "blob",
+      "oid": "77e8c2315488be6e35c899299d821a2de333ce33",
+      "anchors": [
+        "choosing-rollback-from-a-result"
+      ]
+    },
+    "packages/mongoose/src/after-commit.test.ts": {
+      "kind": "blob",
+      "oid": "1b3bd7aa05dc726a4b6c73e6a2655f7b14925ec4",
+      "anchors": []
+    },
+    "packages/mongoose/src/connection.ts": {
+      "kind": "blob",
+      "oid": "c45fe7cafb163a1d3c11051f21d633e5bfa32ac6",
+      "anchors": []
+    },
+    "packages/mongoose/src/index.ts": {
+      "kind": "blob",
+      "oid": "ea1b420cba6a73a654306b73b1a62f235720ccb7",
+      "anchors": []
+    },
+    "packages/mongoose/src/module.test.ts": {
+      "kind": "blob",
+      "oid": "da64fa26252a466a51a7f95330d6bfe06a107124",
+      "anchors": []
+    },
+    "packages/mongoose/src/module.ts": {
+      "kind": "blob",
+      "oid": "dc0967b7bb5c0e940f4fdafd931a0ad40559a23f",
+      "anchors": []
+    },
+    "packages/mongoose/src/session-isolation.test.ts": {
+      "kind": "blob",
+      "oid": "862b06794fb3635d729fe60e6eaa1ad0f7006759",
+      "anchors": []
+    },
+    "packages/mongoose/src/transaction.ts": {
+      "kind": "blob",
+      "oid": "a1e63efd4a404f7624a64beea7299f6459f8b885",
+      "anchors": []
+    },
+    "packages/mongoose/src/types.ts": {
+      "kind": "blob",
+      "oid": "bc03d9636e6eadee37ca37484c4522da51f76329",
+      "anchors": []
+    },
+    "packages/mongoose/src/vertical-slice.test.ts": {
+      "kind": "blob",
+      "oid": "b1abd203463b8d70256c0533656bff0fb7dfc84d",
+      "anchors": []
+    },
+    "packages/notifications/README.ko.md": {
+      "kind": "blob",
+      "oid": "6b7c5be74481679612fed19560e44f60be927356",
+      "anchors": []
+    },
+    "packages/notifications/README.md": {
+      "kind": "blob",
+      "oid": "80cf67900231b4a5f8107580cd32c5b232305605",
+      "anchors": []
+    },
+    "packages/notifications/src/index.ts": {
+      "kind": "blob",
+      "oid": "ca95acc96005fb310d63c3be4bbf5b510af22dcf",
+      "anchors": []
+    },
+    "packages/notifications/src/module.test.ts": {
+      "kind": "blob",
+      "oid": "9cdaf2d102f71e7173994842df24909c725f6c99",
+      "anchors": []
+    },
+    "packages/notifications/src/service.ts": {
+      "kind": "blob",
+      "oid": "a30c7c9f9bf17ec09eb7a482e601f48c5949e5ec",
+      "anchors": []
+    },
+    "packages/notifications/src/types.ts": {
+      "kind": "blob",
+      "oid": "42555bb1fd153adca6332e453152b0771a274202",
+      "anchors": []
+    },
+    "packages/openapi/README.ko.md": {
+      "kind": "blob",
+      "oid": "001b7135f9443ee3c6ecb78182066cf03ab40586",
+      "anchors": []
+    },
+    "packages/openapi/README.md": {
+      "kind": "blob",
+      "oid": "74e048121ee738d927d2fc8979d9a3194e2da783",
+      "anchors": []
+    },
+    "packages/openapi/src/decorators.ts": {
+      "kind": "blob",
+      "oid": "59f416fdf8402447d874141829e98c5e991d0150",
+      "anchors": []
+    },
+    "packages/openapi/src/index.ts": {
+      "kind": "blob",
+      "oid": "74e2bcf0b0f19806140092fafe3e90e02d57f0b9",
+      "anchors": []
+    },
+    "packages/openapi/src/openapi-module-routes.test.ts": {
+      "kind": "blob",
+      "oid": "7ddffaf8e59027a5de7e446bbffa5fba7935dc88",
+      "anchors": []
+    },
+    "packages/openapi/src/openapi-module.ts": {
+      "kind": "blob",
+      "oid": "f5c4e2425872b4d0a612a04e0f8ed083371193f4",
+      "anchors": []
+    },
+    "packages/openapi/src/schema-builder.test.ts": {
+      "kind": "blob",
+      "oid": "a27f2bb6c747e13c7dbc216e42e516c2b2d5bb42",
+      "anchors": []
+    },
+    "packages/openapi/src/schema-builder.ts": {
+      "kind": "blob",
+      "oid": "5e1ec3a8eab5edd0996720f659f774cabbe26278",
+      "anchors": []
+    },
+    "packages/passport/README.ko.md": {
+      "kind": "blob",
+      "oid": "7f826af5a6d8b504eae643df413f1f7ef1d71c03",
+      "anchors": []
+    },
+    "packages/passport/README.md": {
+      "kind": "blob",
+      "oid": "504e6897bdb6d76d75e4f6c6c5d44a663b97a143",
+      "anchors": []
+    },
+    "packages/passport/src/bearer/bearer-jwt.ts": {
+      "kind": "blob",
+      "oid": "c1043272161332e6b8c72b55bfbd25fb112d46fb",
+      "anchors": []
+    },
+    "packages/passport/src/cookie/cookie-manager.ts": {
+      "kind": "blob",
+      "oid": "f22b7d1cb880a0fd5661682e539d09062fd50270",
+      "anchors": []
+    },
+    "packages/passport/src/decorators.ts": {
+      "kind": "blob",
+      "oid": "6f84139fa578f85ba58bcff6102359585ca2ddcc",
+      "anchors": []
+    },
+    "packages/passport/src/errors.ts": {
+      "kind": "blob",
+      "oid": "7bbc42fc186062da66440080eb9fed94a5b63bbf",
+      "anchors": []
+    },
+    "packages/passport/src/guard.test.ts": {
+      "kind": "blob",
+      "oid": "47c54b85e1c71626f83f3611463b4db862ec5d95",
+      "anchors": []
+    },
+    "packages/passport/src/guard.ts": {
+      "kind": "blob",
+      "oid": "3b92e91dc7be9e2d875b7ab997de65901a09a538",
+      "anchors": []
+    },
+    "packages/passport/src/index.ts": {
+      "kind": "blob",
+      "oid": "8de67f6f2047cd6b56c9af20b096cd2768c4bdb3",
+      "anchors": []
+    },
+    "packages/passport/src/scope.ts": {
+      "kind": "blob",
+      "oid": "e2f0d5f025885404d37305c0618c06cf2221622c",
+      "anchors": []
+    },
+    "packages/persistence/README.ko.md": {
+      "kind": "blob",
+      "oid": "e64e8c2a635c4257221d89036535020471e52f28",
+      "anchors": []
+    },
+    "packages/persistence/README.md": {
+      "kind": "blob",
+      "oid": "76bc26f612859ad75558e62b848bc76a6205c15d",
+      "anchors": []
+    },
+    "packages/platform-bun/README.ko.md": {
+      "kind": "blob",
+      "oid": "1c17191749c3d7d3798dc6faf26dbc891dd1e58d",
+      "anchors": []
+    },
+    "packages/platform-bun/README.md": {
+      "kind": "blob",
+      "oid": "29d7d3964f632e7512158ae46076c9a4efa61315",
+      "anchors": []
+    },
+    "packages/platform-bun/src/adapter.test.ts": {
+      "kind": "blob",
+      "oid": "2130f1a749dd5e181573c47a73382f743c85d696",
+      "anchors": []
+    },
+    "packages/platform-bun/src/adapter.ts": {
+      "kind": "blob",
+      "oid": "46e4ea65411a6bd8fe2b483068e132d837a835af",
+      "anchors": []
+    },
+    "packages/platform-bun/src/index.ts": {
+      "kind": "blob",
+      "oid": "fbdea7bc11b14b40f467c3532dcfbb704014161a",
+      "anchors": []
+    },
+    "packages/platform-cloudflare-workers/README.ko.md": {
+      "kind": "blob",
+      "oid": "22b0f31423b04522a4a6444e4fec1acb017fd161",
+      "anchors": []
+    },
+    "packages/platform-cloudflare-workers/README.md": {
+      "kind": "blob",
+      "oid": "1f2ad44195ece5b78ecddfa56ec47325e31734f3",
+      "anchors": []
+    },
+    "packages/platform-cloudflare-workers/src/adapter-lifecycle.test.ts": {
+      "kind": "blob",
+      "oid": "a1d326862d4a85cf72490408087e9ce8a1f095cd",
+      "anchors": []
+    },
+    "packages/platform-cloudflare-workers/src/adapter.ts": {
+      "kind": "blob",
+      "oid": "fcd0c1842b8a397884dac686fe0707cce5a5e296",
+      "anchors": []
+    },
+    "packages/platform-cloudflare-workers/src/index.ts": {
+      "kind": "blob",
+      "oid": "ddec7b57f2a7f3100b0de2566eb6e9cc60838e9e",
+      "anchors": []
+    },
+    "packages/platform-deno/README.ko.md": {
+      "kind": "blob",
+      "oid": "6123903581a7345da429834d756afa59bda497b1",
+      "anchors": []
+    },
+    "packages/platform-deno/README.md": {
+      "kind": "blob",
+      "oid": "6dd3d89d4f158c0ab301a1df620b12919df42497",
+      "anchors": []
+    },
+    "packages/platform-express/README.ko.md": {
+      "kind": "blob",
+      "oid": "fd347d4068e0a1fe7416b4606b1d43adbe51f37a",
+      "anchors": []
+    },
+    "packages/platform-express/README.md": {
+      "kind": "blob",
+      "oid": "360564f095411f19473ed90b385a29ff212d4f29",
+      "anchors": []
+    },
+    "packages/platform-express/src/adapter.test.ts": {
+      "kind": "blob",
+      "oid": "d2945cfbb5f1688e8a916e7b2bc5676a764334d7",
+      "anchors": []
+    },
+    "packages/platform-express/src/adapter.ts": {
+      "kind": "blob",
+      "oid": "aa1869fc019eb2889dbddfea18779b0402983445",
+      "anchors": []
+    },
+    "packages/platform-express/src/index.ts": {
+      "kind": "blob",
+      "oid": "ddec7b57f2a7f3100b0de2566eb6e9cc60838e9e",
+      "anchors": []
+    },
+    "packages/platform-fastify/README.ko.md": {
+      "kind": "blob",
+      "oid": "1d3302634cd45a053eaf28d506b6e5d853fea683",
+      "anchors": []
+    },
+    "packages/platform-fastify/README.md": {
+      "kind": "blob",
+      "oid": "60d42def627df1c61c14288be7fe69756f5cc3c2",
+      "anchors": []
+    },
+    "packages/platform-fastify/src/adapter.test.ts": {
+      "kind": "blob",
+      "oid": "3a26191e31569fb7869a26668c028c4baedab20c",
+      "anchors": []
+    },
+    "packages/platform-fastify/src/adapter.ts": {
+      "kind": "blob",
+      "oid": "08a421be08ad8bf143586c02e0fc85f9cacf0091",
+      "anchors": []
+    },
+    "packages/platform-fastify/src/index.ts": {
+      "kind": "blob",
+      "oid": "ddec7b57f2a7f3100b0de2566eb6e9cc60838e9e",
+      "anchors": []
+    },
+    "packages/platform-nextjs/README.ko.md": {
+      "kind": "blob",
+      "oid": "ae0129629b6503e5fb918dfcc222cfab7a0f26bf",
+      "anchors": [
+        "api-migration",
+        "bounded-body-parsing",
+        "head-routing",
+        "process-local-application-accessor"
+      ]
+    },
+    "packages/platform-nextjs/README.md": {
+      "kind": "blob",
+      "oid": "97315a8b52dc8256a4ab4c787a575e76261ef1a7",
+      "anchors": [
+        "api-migration",
+        "bounded-body-parsing",
+        "head-routing",
+        "process-local-application-accessor"
+      ]
+    },
+    "packages/platform-nextjs/e2e/README.ko.md": {
+      "kind": "blob",
+      "oid": "086caab45e1158f3a893791e6a9588ba2374d9d6",
+      "anchors": []
+    },
+    "packages/platform-nextjs/e2e/README.md": {
+      "kind": "blob",
+      "oid": "b2d63c8880b9f50e2e171c962ca705bdff0aae2b",
+      "anchors": []
+    },
+    "packages/platform-nextjs/e2e/fixture/backend.ts": {
+      "kind": "blob",
+      "oid": "f0559af3afc8cb1269495659e37a622de8b1c448",
+      "anchors": []
+    },
+    "packages/platform-nextjs/e2e/next.test.mjs": {
+      "kind": "blob",
+      "oid": "87df94d30314caa80b1590a5904ce0156bebcf81",
+      "anchors": []
+    },
+    "packages/platform-nextjs/package.json": {
+      "kind": "blob",
+      "oid": "d057ba9611da71acf2512233c1f0498e8d5c51b2",
+      "anchors": []
+    },
+    "packages/platform-nextjs/src/adapter.ts": {
+      "kind": "blob",
+      "oid": "bbe2becd48d3b653e415763c3061a7a432a520e4",
+      "anchors": []
+    },
+    "packages/platform-nextjs/src/index.ts": {
+      "kind": "blob",
+      "oid": "e81687b90d67adecc1013650d8ca8753f2ee51cf",
+      "anchors": []
+    },
+    "packages/platform-nextjs/src/lazy-adapter.ts": {
+      "kind": "blob",
+      "oid": "afe2c158b9a07cfa10300c84eaa5e0a492c3e42e",
+      "anchors": []
+    },
+    "packages/platform-nextjs/src/next-config.ts": {
+      "kind": "blob",
+      "oid": "fba59bafa2304ee9710bdeb6fb52eb41f08fd169",
+      "anchors": []
+    },
+    "packages/platform-nextjs/src/pages-bridge.test.ts": {
+      "kind": "blob",
+      "oid": "4163bb18920d232323cd1640b17aaffdf299645b",
+      "anchors": []
+    },
+    "packages/platform-nextjs/src/pages-bridge.ts": {
+      "kind": "blob",
+      "oid": "ec4c3cff898cbab6b62d1c982a810793f9020ff6",
+      "anchors": []
+    },
+    "packages/platform-nextjs/src/portability.test.ts": {
+      "kind": "blob",
+      "oid": "5ea76617366262fd51ac5cbd14caad2e70178c6a",
+      "anchors": []
+    },
+    "packages/platform-nextjs/src/schema-input-materialization.test.ts": {
+      "kind": "blob",
+      "oid": "26c99644972d98d11e0aa45cd4ae05d3fff349b1",
+      "anchors": []
+    },
+    "packages/platform-nodejs/README.ko.md": {
+      "kind": "blob",
+      "oid": "9a8ca2828b9ec8a5016bfdec55a152b23e70fa2e",
+      "anchors": []
+    },
+    "packages/platform-nodejs/README.md": {
+      "kind": "blob",
+      "oid": "d9fe1fad4ebf2b539974961f2e7b230cb7a8d326",
+      "anchors": []
+    },
+    "packages/platform-nodejs/src/index.ts": {
+      "kind": "blob",
+      "oid": "9decf51c35ed452e768109c25c6fdf039507c16a",
+      "anchors": []
+    },
+    "packages/platform-nodejs/src/lifecycle.integration.test.ts": {
+      "kind": "blob",
+      "oid": "e27895dbe898263b53049216be829bfe290445ba",
+      "anchors": []
+    },
+    "packages/platform-nodejs/src/node/internal-node.ts": {
+      "kind": "blob",
+      "oid": "db0035d13707627710e92bf0732423df3197c234",
+      "anchors": []
+    },
+    "packages/prisma/README.ko.md": {
+      "kind": "blob",
+      "oid": "5dfa8f00082869d6bd2b0b0d4de7aff1de1a6259",
+      "anchors": [
+        "반환값으로-롤백-선택"
+      ]
+    },
+    "packages/prisma/README.md": {
+      "kind": "blob",
+      "oid": "ff1eda86477ae609d460747ba3bf96f389b6b78c",
+      "anchors": [
+        "choosing-rollback-from-a-result"
+      ]
+    },
+    "packages/prisma/fixtures/after-commit": {
+      "kind": "tree",
+      "oid": "642f137778095b46e1b7d249cd042163adfd5f38",
+      "anchors": []
+    },
+    "packages/prisma/package.json": {
+      "kind": "blob",
+      "oid": "c6af36af82a78957ab31a5d050a23397c7d89b67",
+      "anchors": []
+    },
+    "packages/prisma/src/after-commit.test.ts": {
+      "kind": "blob",
+      "oid": "42faa5a6a1430dabbac4e38bcdcabe6ff5e1baae",
+      "anchors": []
+    },
+    "packages/prisma/src/index.ts": {
+      "kind": "blob",
+      "oid": "bf307b615ca8025978a09a9fa904f95a56b4ebb8",
+      "anchors": []
+    },
+    "packages/prisma/src/lifecycle-race.test.ts": {
+      "kind": "blob",
+      "oid": "317940d2288b5105ca87945e3d6ed64dc2b96c28",
+      "anchors": []
+    },
+    "packages/prisma/src/module-global-visibility.test.ts": {
+      "kind": "blob",
+      "oid": "4dd8891ea2d6fee08d044f3605f518141289f0f3",
+      "anchors": []
+    },
+    "packages/prisma/src/module.test.ts": {
+      "kind": "blob",
+      "oid": "8eb8e25f70c9bcc056ccedcb19152fab368486a4",
+      "anchors": []
+    },
+    "packages/prisma/src/module.ts": {
+      "kind": "blob",
+      "oid": "f3864b8a65f8158b314a833eaf3e8baf5238b0a2",
+      "anchors": []
+    },
+    "packages/prisma/src/service.ts": {
+      "kind": "blob",
+      "oid": "2ca740ce12165fcb454cf3f989c609d452b84d54",
+      "anchors": []
+    },
+    "packages/prisma/src/shutdown-drain-status.test.ts": {
+      "kind": "blob",
+      "oid": "c0b90023cf1d1917d259fbce64818071826d4008",
+      "anchors": []
+    },
+    "packages/prisma/src/transaction-decorator.red.test.ts": {
+      "kind": "blob",
+      "oid": "d2c238217c144e06bdf4fe2231a1d642fc28afd5",
+      "anchors": []
+    },
+    "packages/prisma/src/transaction.ts": {
+      "kind": "blob",
+      "oid": "81e0599368f5e6a8f7e0ecb4784fc17dbcef29ad",
+      "anchors": []
+    },
+    "packages/prisma/src/types.ts": {
+      "kind": "blob",
+      "oid": "4e272d7ca36a5a0c9913af45cfa76b8556017e76",
+      "anchors": []
+    },
+    "packages/prisma/src/vertical-slice.test.ts": {
+      "kind": "blob",
+      "oid": "babd1431d21aa8e7ad53a5fc69536b004cc8d9b4",
+      "anchors": []
+    },
+    "packages/queue/README.ko.md": {
+      "kind": "blob",
+      "oid": "191870bacc653d65174d30be2ba3ca58fefaf937",
+      "anchors": [
+        "빠른-시작"
+      ]
+    },
+    "packages/queue/README.md": {
+      "kind": "blob",
+      "oid": "37abe422f80d983799ffb62d95441977c947971c",
+      "anchors": [
+        "quick-start"
+      ]
+    },
+    "packages/queue/src/dead-letter-manager.test.ts": {
+      "kind": "blob",
+      "oid": "75a1ca0b8f2ae6884cf527b7b61f070459391561",
+      "anchors": []
+    },
+    "packages/queue/src/dead-letter-manager.ts": {
+      "kind": "blob",
+      "oid": "add10761408fb30ee7f4f62312b26a7e88081d4d",
+      "anchors": []
+    },
+    "packages/queue/src/decorators.ts": {
+      "kind": "blob",
+      "oid": "4ab118d580e717c37a7530e81a47e7e1a722824f",
+      "anchors": []
+    },
+    "packages/queue/src/index.ts": {
+      "kind": "blob",
+      "oid": "0ee8331e0f4ab3f0bc4f527a7c67600211b032d6",
+      "anchors": []
+    },
+    "packages/queue/src/module.test.ts": {
+      "kind": "blob",
+      "oid": "a68969373f7d1e31880d56940453f9de4d2f9814",
+      "anchors": []
+    },
+    "packages/queue/src/module.ts": {
+      "kind": "blob",
+      "oid": "ddac68e3abc5fc6c8a9ee6d2142fd192bca971d4",
+      "anchors": []
+    },
+    "packages/queue/src/service.inspection-lifecycle.test.ts": {
+      "kind": "blob",
+      "oid": "af75c3f7829fef4c87b7d07975b2126f4b6add66",
+      "anchors": []
+    },
+    "packages/queue/src/service.ts": {
+      "kind": "blob",
+      "oid": "7777d823e71817be450bb4bde105e636b5a2f6c3",
+      "anchors": []
+    },
+    "packages/queue/src/types.ts": {
+      "kind": "blob",
+      "oid": "02a7ecd6fbd8e1a675a21480509aa238ff28b312",
+      "anchors": []
+    },
+    "packages/react/README.ko.md": {
+      "kind": "blob",
+      "oid": "bf2450b675b6b80bab4aaa7d81ffb5963b10ae76",
+      "anchors": []
+    },
+    "packages/react/README.md": {
+      "kind": "blob",
+      "oid": "dc3dd375fbaf00fef937cb41fb58989b6943d799",
+      "anchors": []
+    },
+    "packages/react/src/direct-page-return.test.ts": {
+      "kind": "blob",
+      "oid": "0b72532b1af4ec8c98791943c336923958360ae6",
+      "anchors": []
+    },
+    "packages/react/src/dispatcher-ssr.test.ts": {
+      "kind": "blob",
+      "oid": "dbb489db00fcdbd60f617f0044e7077f05710328",
+      "anchors": []
+    },
+    "packages/react/src/index.ts": {
+      "kind": "blob",
+      "oid": "9fce97f962fcd46641f2f13011f2c34ec32cf226",
+      "anchors": []
+    },
+    "packages/react/src/lifecycle-pipeline.test.ts": {
+      "kind": "blob",
+      "oid": "3d4d30ad697a7f1cffa3f3ff8319b87162746572",
+      "anchors": []
+    },
+    "packages/react/src/module.ts": {
+      "kind": "blob",
+      "oid": "e4868893f1fd4b26b09a9942e7d8b52af68a5ce3",
+      "anchors": []
+    },
+    "packages/react/src/render-stream-lifecycle.test.ts": {
+      "kind": "blob",
+      "oid": "7694cf1d88dc32f25e9a815f8b589bf53db942f7",
+      "anchors": []
+    },
+    "packages/react/src/render.ts": {
+      "kind": "blob",
+      "oid": "c88a9b667e94d74b34292a69f062925c64ed7469",
+      "anchors": []
+    },
+    "packages/react/src/server-entry.ts": {
+      "kind": "blob",
+      "oid": "092351f9501c8b6babf3c48e478c238933396cc9",
+      "anchors": []
+    },
+    "packages/react/src/vite.test.ts": {
+      "kind": "blob",
+      "oid": "7aeb9a88d832939381f63a015c8b4e88ba933025",
+      "anchors": []
+    },
+    "packages/react/src/vite.ts": {
+      "kind": "blob",
+      "oid": "331f1bc1af22a29c9672c4388804ffa9497b6afb",
+      "anchors": []
+    },
+    "packages/redis/README.ko.md": {
+      "kind": "blob",
+      "oid": "eb3279812f5e1f2070be4b3580392c26482ae89f",
+      "anchors": []
+    },
+    "packages/redis/README.md": {
+      "kind": "blob",
+      "oid": "ad4129a90820acbbbc262db37d936c6aa119e248",
+      "anchors": []
+    },
+    "packages/redis/src/index.ts": {
+      "kind": "blob",
+      "oid": "b9c0b66dfb2694643e3a780f79043de2bd43bebf",
+      "anchors": []
+    },
+    "packages/redis/src/module.test.ts": {
+      "kind": "blob",
+      "oid": "b61edb8533e5af154fde8d4d99f9ff74eb6e7b0f",
+      "anchors": []
+    },
+    "packages/redis/src/redis-service.ts": {
+      "kind": "blob",
+      "oid": "f22b90f0f105555aec519164b66c8575d90e1f80",
+      "anchors": []
+    },
+    "packages/runtime/README.ko.md": {
+      "kind": "blob",
+      "oid": "64f8a228e4c2dcb7a3ed0287e6eae70d77954897",
+      "anchors": [
+        "http-binder-composition"
+      ]
+    },
+    "packages/runtime/README.md": {
+      "kind": "blob",
+      "oid": "15bf671113bacaf55065069d0037dd028fcf931f",
+      "anchors": [
+        "http-binder-composition"
+      ]
+    },
+    "packages/runtime/package.json": {
+      "kind": "blob",
+      "oid": "c012b5d2e9c1c600a6350be8798a3b12a1163dd3",
+      "anchors": []
+    },
+    "packages/runtime/src/abort.test.ts": {
+      "kind": "blob",
+      "oid": "0cd4148d088933f6eddb9d72034e4fa999984888",
+      "anchors": []
+    },
+    "packages/runtime/src/abort.ts": {
+      "kind": "blob",
+      "oid": "1f6b70c7b2104c263a097ffddbc67618a32c295c",
+      "anchors": []
+    },
+    "packages/runtime/src/adapters/request-response-factory.ts": {
+      "kind": "blob",
+      "oid": "35c62ca447ba684c156d917e995372aa1eb7476c",
+      "anchors": []
+    },
+    "packages/runtime/src/application.test.ts": {
+      "kind": "blob",
+      "oid": "059154c273c6255a39b67244249b401a684c0441",
+      "anchors": []
+    },
+    "packages/runtime/src/bootstrap.test.ts": {
+      "kind": "blob",
+      "oid": "8739faf858e95f874cbe2f8831f55f95ac330d51",
+      "anchors": []
+    },
+    "packages/runtime/src/bootstrap.ts": {
+      "kind": "blob",
+      "oid": "d26aa2ea7de96918a453c952825a4c49d01b1824",
+      "anchors": []
+    },
+    "packages/runtime/src/empty-module-default.test.ts": {
+      "kind": "blob",
+      "oid": "fcc1c3bec95390fd1c6f48b2dcd090f5365434c0",
+      "anchors": []
+    },
+    "packages/runtime/src/health/diagnostics.ts": {
+      "kind": "blob",
+      "oid": "be6f6dd4746085876a7cffaf9e4c2763d57036c7",
+      "anchors": []
+    },
+    "packages/runtime/src/index.ts": {
+      "kind": "blob",
+      "oid": "4dae7040ea7e27bb418f3bfd3b958deca627de43",
+      "anchors": []
+    },
+    "packages/runtime/src/input-materialization-public-types.test.ts": {
+      "kind": "blob",
+      "oid": "95fb394f8c7909f2a6d49996025b00aab4996c4e",
+      "anchors": []
+    },
+    "packages/runtime/src/module-graph-alias-visibility.test.ts": {
+      "kind": "blob",
+      "oid": "81913fe8be801cc6cdabb62d807a091336e83cb4",
+      "anchors": []
+    },
+    "packages/runtime/src/module-graph-provider-validation.test.ts": {
+      "kind": "blob",
+      "oid": "b3a823365f9c6fe3e7a5883f476f7360987fc95a",
+      "anchors": []
+    },
+    "packages/runtime/src/module-graph.test.ts": {
+      "kind": "blob",
+      "oid": "a9fc7b2deb672ccae35f19daadb487d462906a95",
+      "anchors": []
+    },
+    "packages/runtime/src/module-graph.ts": {
+      "kind": "blob",
+      "oid": "1559bca43d6ba51ef28ee6149a1f5b6cb75dd7b6",
+      "anchors": []
+    },
+    "packages/runtime/src/multipart.ts": {
+      "kind": "blob",
+      "oid": "95ff4a3cfc084814df67ef768a9cdb837edbd234",
+      "anchors": []
+    },
+    "packages/runtime/src/platform-shell.lifecycle.test.ts": {
+      "kind": "blob",
+      "oid": "e0ecab5c6f16adb1b14bb4e32ac49e4f185afdd3",
+      "anchors": []
+    },
+    "packages/runtime/src/request-transaction.ts": {
+      "kind": "blob",
+      "oid": "07435e9c0b750d1f07c7706d1efa80ba7a69f47a",
+      "anchors": []
+    },
+    "packages/runtime/src/retryable-shutdown.ts": {
+      "kind": "blob",
+      "oid": "8240854266d7e89c8ccef61fa065e34ee425fda9",
+      "anchors": []
+    },
+    "packages/runtime/src/types.ts": {
+      "kind": "blob",
+      "oid": "4617d5d4d55a1bf86fac5ba13b72730a0fa4e6a8",
+      "anchors": []
+    },
+    "packages/runtime/src/web.ts": {
+      "kind": "blob",
+      "oid": "a3bc0c94e968e2b936db48698fec18fa61b0387b",
+      "anchors": []
+    },
+    "packages/serialization/README.ko.md": {
+      "kind": "blob",
+      "oid": "9302c3e85e884831fee245503c5af6ff933c2662",
+      "anchors": []
+    },
+    "packages/serialization/README.md": {
+      "kind": "blob",
+      "oid": "4f11770b5045601214ee194bec79d374fe99f51d",
+      "anchors": []
+    },
+    "packages/serialization/src/index.ts": {
+      "kind": "blob",
+      "oid": "614ae1acc371efe5be6230d0951d01632a2fc2b3",
+      "anchors": []
+    },
+    "packages/serialization/src/metadata-inheritance.test.ts": {
+      "kind": "blob",
+      "oid": "d97a7217c58f3c24755c3f58cb7bf0b856673809",
+      "anchors": []
+    },
+    "packages/serialization/src/serialize.test.ts": {
+      "kind": "blob",
+      "oid": "75915bb53cb4a6ba76ad71543c1c48398d76fc4c",
+      "anchors": []
+    },
+    "packages/serialization/src/serialize.ts": {
+      "kind": "blob",
+      "oid": "d5571a9ca755297c0a3c5fe6ec9a33817f18049c",
+      "anchors": []
+    },
+    "packages/serialization/src/serializer-interceptor.test.ts": {
+      "kind": "blob",
+      "oid": "6475901bd4658178ca4c764232e9fbd545c0fe10",
+      "anchors": []
+    },
+    "packages/serialization/src/serializer-interceptor.ts": {
+      "kind": "blob",
+      "oid": "2b818769516a285d7334e5e3d954d1ae8f1b898a",
+      "anchors": []
+    },
+    "packages/slack/README.ko.md": {
+      "kind": "blob",
+      "oid": "360666a68fa884a628149c2bb439cee004180b01",
+      "anchors": []
+    },
+    "packages/slack/README.md": {
+      "kind": "blob",
+      "oid": "34f0461ac15da417ebdec3d278ac1ded3e1c3740",
+      "anchors": []
+    },
+    "packages/slack/src/index.ts": {
+      "kind": "blob",
+      "oid": "3f9a984d5a64d409b49a4769da6e59e630014795",
+      "anchors": []
+    },
+    "packages/slack/src/lifecycle-regression.test.ts": {
+      "kind": "blob",
+      "oid": "b19749449c392c4dae01de92fa7179be0edfc7d6",
+      "anchors": []
+    },
+    "packages/slack/src/webhook.ts": {
+      "kind": "blob",
+      "oid": "1c96d2535c0a4ca966d2edc8f3acf050ba1e4412",
+      "anchors": []
+    },
+    "packages/socket.io/README.ko.md": {
+      "kind": "blob",
+      "oid": "7a72c2a64fffe6e10528167873b2476bf56aaf0a",
+      "anchors": []
+    },
+    "packages/socket.io/README.md": {
+      "kind": "blob",
+      "oid": "b6abcfe0d12fd4ec25e7acc8aa49f99cc68a7aff",
+      "anchors": []
+    },
+    "packages/socket.io/src/adapter.ts": {
+      "kind": "blob",
+      "oid": "035b1de9fb5c8a221ccd8e99c414cb2191dd0f33",
+      "anchors": []
+    },
+    "packages/socket.io/src/index.ts": {
+      "kind": "blob",
+      "oid": "c897735495414119ab98b64ab49804cfe7070b17",
+      "anchors": []
+    },
+    "packages/socket.io/src/module.test.ts": {
+      "kind": "blob",
+      "oid": "4c9710f53d67b4aa70c210129ec1f6cf2bd58e2f",
+      "anchors": []
+    },
+    "packages/socket.io/src/shutdown-admission.test.ts": {
+      "kind": "blob",
+      "oid": "a32e65fbd2c18c6d8af1f4ba211e645e31da7593",
+      "anchors": []
+    },
+    "packages/socket.io/src/shutdown-lifecycle.test.ts": {
+      "kind": "blob",
+      "oid": "db37706e079a141eb24e80f3299c70b936c71c80",
+      "anchors": []
+    },
+    "packages/socket.io/src/types.ts": {
+      "kind": "blob",
+      "oid": "5927406f29600a56ded7ea908305d434ccd660e8",
+      "anchors": []
+    },
+    "packages/studio/README.ko.md": {
+      "kind": "blob",
+      "oid": "c496ebae7c311976cec3e7d0d6ccde8d3e23a6d7",
+      "anchors": []
+    },
+    "packages/studio/README.md": {
+      "kind": "blob",
+      "oid": "b7f1d98a77a116724a1336c685ceafb2070f6893",
+      "anchors": []
+    },
+    "packages/studio/src/contracts.test.ts": {
+      "kind": "blob",
+      "oid": "858269f4ccac35d6085812206417accdb7fb25dc",
+      "anchors": []
+    },
+    "packages/studio/src/contracts.ts": {
+      "kind": "blob",
+      "oid": "b2e38fa22cd28fc26d50c3858c37b1656947c857",
+      "anchors": []
+    },
+    "packages/studio/src/index.ts": {
+      "kind": "blob",
+      "oid": "d4babb81a020cf5e63cb11ca178eaf84b739cdd3",
+      "anchors": []
+    },
+    "packages/studio/src/live-contracts.test.ts": {
+      "kind": "blob",
+      "oid": "c4693c5e4cd18376df48bc3b490dcd86fdae9072",
+      "anchors": []
+    },
+    "packages/terminus/README.ko.md": {
+      "kind": "blob",
+      "oid": "25224ae0b2775c406ebc7fe2450515e0690ae42e",
+      "anchors": []
+    },
+    "packages/terminus/README.md": {
+      "kind": "blob",
+      "oid": "5453d9c155c8aebeb77dca18cea427e36e0f9773",
+      "anchors": []
+    },
+    "packages/terminus/src/health-check.test.ts": {
+      "kind": "blob",
+      "oid": "a217bba0d8027c708a00d3573dd2f9b040ba0a90",
+      "anchors": []
+    },
+    "packages/terminus/src/index.ts": {
+      "kind": "blob",
+      "oid": "f53ea2126c3c6c1999c540fbf225cf0d541fa690",
+      "anchors": []
+    },
+    "packages/terminus/src/indicators/prisma.ts": {
+      "kind": "blob",
+      "oid": "0ce95a9b5d036c7347c4e07421fe71d9795e8df0",
+      "anchors": []
+    },
+    "packages/terminus/src/module-sibling-composition.test.ts": {
+      "kind": "blob",
+      "oid": "3bad520e20e78155b2a1e8ec90144280fca14a7e",
+      "anchors": []
+    },
+    "packages/terminus/src/module.ts": {
+      "kind": "blob",
+      "oid": "78326b1fe774c5baf9889593a57bc40758a598f1",
+      "anchors": []
+    },
+    "packages/terminus/src/public-subpaths.test.ts": {
+      "kind": "blob",
+      "oid": "f0c3190e079e8bfb6a1db3d54fb4ebcb58904e79",
+      "anchors": []
+    },
+    "packages/terminus/src/request-regressions.test.ts": {
+      "kind": "blob",
+      "oid": "c3a5ed26beb821db4cd1b5c912ba2ca8f4ca78ce",
+      "anchors": []
+    },
+    "packages/terminus/src/types.ts": {
+      "kind": "blob",
+      "oid": "422b6aebe03032119ed8200958a23adbe7558303",
+      "anchors": []
+    },
+    "packages/testing/README.ko.md": {
+      "kind": "blob",
+      "oid": "ac675053c617a26756484b1aa11109f8fc2fd4bc",
+      "anchors": []
+    },
+    "packages/testing/README.md": {
+      "kind": "blob",
+      "oid": "b91967fa4b193773343a3cc241e0ec1bd7a969cb",
+      "anchors": []
+    },
+    "packages/testing/src/http.ts": {
+      "kind": "blob",
+      "oid": "b5d581b978bea1cca51afea71c85b8b46a5749c8",
+      "anchors": []
+    },
+    "packages/testing/src/index.ts": {
+      "kind": "blob",
+      "oid": "f9dfedc3f44131cbdc87ee34ac94e494f670a4c0",
+      "anchors": []
+    },
+    "packages/testing/src/input-materialization.e2e.test.ts": {
+      "kind": "blob",
+      "oid": "7b0b64b4ba4624e77beeb309be35d4c179f5a33f",
+      "anchors": []
+    },
+    "packages/testing/src/module-lifecycle-resolution-regression.test.ts": {
+      "kind": "blob",
+      "oid": "e0bb7cff63176f9f00cd80e561dbe6074f5c61cd",
+      "anchors": []
+    },
+    "packages/testing/src/module.compile-failure.test.ts": {
+      "kind": "blob",
+      "oid": "1fd3e8ad5c24980672a759c70849f7c0af57a2bc",
+      "anchors": []
+    },
+    "packages/testing/src/module.ts": {
+      "kind": "blob",
+      "oid": "e907764d5d39a53a21b4d3ceb029de3be32cc48f",
+      "anchors": []
+    },
+    "packages/testing/src/portability/web-runtime-adapter-portability.test.ts": {
+      "kind": "blob",
+      "oid": "32418d439d2abcc7f27ee2f6e2bc3c4109b950e6",
+      "anchors": []
+    },
+    "packages/testing/src/portability/web-runtime-adapter-portability.ts": {
+      "kind": "blob",
+      "oid": "256693a83fde447d9b15e870571c11cc0553acac",
+      "anchors": []
+    },
+    "packages/testing/src/types.ts": {
+      "kind": "blob",
+      "oid": "32097d09a2e0755339c440f50069dc541d6e7bf6",
+      "anchors": []
+    },
+    "packages/throttler/README.ko.md": {
+      "kind": "blob",
+      "oid": "bba723eb9f454afa7dcc26a91fbaa4f05bb738d6",
+      "anchors": []
+    },
+    "packages/throttler/README.md": {
+      "kind": "blob",
+      "oid": "098d57205dfd7dd3177712e88ec584473424fdee",
+      "anchors": []
+    },
+    "packages/throttler/src/guard.ts": {
+      "kind": "blob",
+      "oid": "e2b376d2d32a6d5ad9da5d17822de0bc46a6033a",
+      "anchors": []
+    },
+    "packages/throttler/src/index.ts": {
+      "kind": "blob",
+      "oid": "fd075e8edef5422414d1ad90082c588cd52d0ad9",
+      "anchors": []
+    },
+    "packages/throttler/src/module.test.ts": {
+      "kind": "blob",
+      "oid": "03403c4d9359012b3d955c849312cb3313eaa6d7",
+      "anchors": []
+    },
+    "packages/throttler/src/redis-store.test.ts": {
+      "kind": "blob",
+      "oid": "65f8656408b2f9754d4bc8f7c3be73e52fd81cc9",
+      "anchors": []
+    },
+    "packages/throttler/src/redis-store.ts": {
+      "kind": "blob",
+      "oid": "c3b4bdb41e250bd52317972206855f60957c0f34",
+      "anchors": []
+    },
+    "packages/throttler/src/store.ts": {
+      "kind": "blob",
+      "oid": "2ff1cf7b9b1c8839ea0bc885965f0c77fbfa3341",
+      "anchors": []
+    },
+    "packages/throttler/src/types.ts": {
+      "kind": "blob",
+      "oid": "6e2c35cbc4b7c881b24a49aa0c629ee56c1ce42b",
+      "anchors": []
+    },
+    "packages/validation/README.ko.md": {
+      "kind": "blob",
+      "oid": "1d3653af7ee5ef721e1ca528e05bafde9ae65d84",
+      "anchors": [
+        "standard-schema-output-parsing"
+      ]
+    },
+    "packages/validation/README.md": {
+      "kind": "blob",
+      "oid": "5e3f51d579cca0fc41c1d9e2c090feb654c8c462",
+      "anchors": [
+        "standard-schema-output-parsing"
+      ]
+    },
+    "packages/validation/src/decorators.ts": {
+      "kind": "blob",
+      "oid": "0280fbc1ab28eee090f22a42bb71e76e577f21ae",
+      "anchors": []
+    },
+    "packages/validation/src/errors.ts": {
+      "kind": "blob",
+      "oid": "3bef5b26e6723cb38c8b8572bfaeebd6226be7ad",
+      "anchors": []
+    },
+    "packages/validation/src/index.ts": {
+      "kind": "blob",
+      "oid": "b9a1080ea151af4118ff35ab62575c1dda8b072f",
+      "anchors": []
+    },
+    "packages/validation/src/standard-schema-output.test.ts": {
+      "kind": "blob",
+      "oid": "34221d8450f736bef2387638503f3791e617ae38",
+      "anchors": []
+    },
+    "packages/validation/src/validation-migration-contract.test.ts": {
+      "kind": "blob",
+      "oid": "8a4b3a487d5e358befb8774c06580d6ec5183606",
+      "anchors": []
+    },
+    "packages/validation/src/validation.test.ts": {
+      "kind": "blob",
+      "oid": "7de7eaf3981e799fd011aba54ba6cd390c0f01d3",
+      "anchors": []
+    },
+    "packages/vite/README.ko.md": {
+      "kind": "blob",
+      "oid": "8d516859c56ec0b63e0c992108be310305bcfc23",
+      "anchors": [
+        "데코레이터-변환-경계"
+      ]
+    },
+    "packages/vite/README.md": {
+      "kind": "blob",
+      "oid": "df822848a24908179644454c23932adc0d054e75",
+      "anchors": [
+        "decorator-transform-boundary"
+      ]
+    },
+    "packages/vite/src/decorators-plugin.ts": {
+      "kind": "blob",
+      "oid": "e377e0499e1f7e8b2fc7d98c1adfcc6192660bb7",
+      "anchors": []
+    },
+    "packages/vite/src/index.ts": {
+      "kind": "blob",
+      "oid": "b5a95bf2db5e9d03e86c9c14ad172d2073060e01",
+      "anchors": []
+    },
+    "packages/vite/src/plugin-stage.test.ts": {
+      "kind": "blob",
+      "oid": "961dcd87d28bb85301a82c816e59ebc583e0614f",
+      "anchors": []
+    },
+    "packages/vite/src/transform-boundary.test.ts": {
+      "kind": "blob",
+      "oid": "7a5cee742eb8a9e8c223e3dcfb16c266d333f9de",
+      "anchors": []
+    },
+    "packages/vite/src/transform-options.test.ts": {
+      "kind": "blob",
+      "oid": "254754830d4f52dfe9214914061a9372e7fd03eb",
+      "anchors": []
+    },
+    "packages/vite/src/vite8-rolldown.test.ts": {
+      "kind": "blob",
+      "oid": "47d9dcaac77c7effef8508627a2e093b131a19d7",
+      "anchors": []
+    },
+    "packages/websockets/README.ko.md": {
+      "kind": "blob",
+      "oid": "085bb0562739dc672478d710fc7186b0e14edd45",
+      "anchors": []
+    },
+    "packages/websockets/README.md": {
+      "kind": "blob",
+      "oid": "df0da6c21645dbd787b27395e61958c2bea27777",
+      "anchors": []
+    },
+    "packages/websockets/src/decorators.ts": {
+      "kind": "blob",
+      "oid": "d9dd28563d11b2d3e0004a80d30d5cb017779912",
+      "anchors": []
+    },
+    "packages/websockets/src/index.ts": {
+      "kind": "blob",
+      "oid": "4fe16769953bfeb2a2f586f9837468fe1182203e",
+      "anchors": []
+    },
+    "tooling/governance/after-commit-contract.test.ts": {
+      "kind": "blob",
+      "oid": "cc59bb42e07accf05c610b0538d982696b761205",
+      "anchors": []
+    }
+  },
+  "packages": {
+    "packages/auth-http/package.json": {
+      "name": "@fluojs/auth-http",
+      "private": false,
+      "oid": "8b51cb7967283a6627108cf7fa215ad7960e3a27"
+    },
+    "packages/auth/package.json": {
+      "name": "@fluojs/auth",
+      "private": false,
+      "oid": "12e94f9321e7b199ad6348336f73ad8ee31cb43c"
+    },
+    "packages/cache-manager/package.json": {
+      "name": "@fluojs/cache-manager",
+      "private": false,
+      "oid": "852182cb70486231f9b4e909dc0c67810271ca77"
+    },
+    "packages/cli/package.json": {
+      "name": "@fluojs/cli",
+      "private": false,
+      "oid": "fbcd8a5c2869e9158072102ebcec625c4b3e826f"
+    },
+    "packages/config/package.json": {
+      "name": "@fluojs/config",
+      "private": false,
+      "oid": "182f1a86e9640d3d3547effae36b2312c3a3208c"
+    },
+    "packages/core/package.json": {
+      "name": "@fluojs/core",
+      "private": false,
+      "oid": "ee421db0dac3588677ca34663450c4255fdc5610"
+    },
+    "packages/cqrs/package.json": {
+      "name": "@fluojs/cqrs",
+      "private": false,
+      "oid": "d7093e28e2e83bff42d36b82e5ed0c1acbbeb395"
+    },
+    "packages/cron/package.json": {
+      "name": "@fluojs/cron",
+      "private": false,
+      "oid": "13f17b0fba160717f9196a22ec43dd6499ba3db0"
+    },
+    "packages/di/package.json": {
+      "name": "@fluojs/di",
+      "private": false,
+      "oid": "bca3317deb72d56f80c6581d08b5f20643db6e07"
+    },
+    "packages/diagnostics/package.json": {
+      "name": "@fluojs/diagnostics",
+      "private": false,
+      "oid": "af52870a56dcdd5ba2f862328cd7e990435a4287"
+    },
+    "packages/discord/package.json": {
+      "name": "@fluojs/discord",
+      "private": false,
+      "oid": "d9a374f143c97746ce7e3f6b4d15ec2c18a524a2"
+    },
+    "packages/drizzle/package.json": {
+      "name": "@fluojs/drizzle",
+      "private": false,
+      "oid": "f11711f627f9778cda1470ec738c053149bea3ff"
+    },
+    "packages/email/package.json": {
+      "name": "@fluojs/email",
+      "private": false,
+      "oid": "040b72a320fe172230b78187ea4688622ba8cfc6"
+    },
+    "packages/event-bus/package.json": {
+      "name": "@fluojs/event-bus",
+      "private": false,
+      "oid": "8756c53be43490cde65de8ceddab773098632d01"
+    },
+    "packages/graphql/package.json": {
+      "name": "@fluojs/graphql",
+      "private": false,
+      "oid": "f5fc92ec4e00e9b690c0f912de2473ef30e720e5"
+    },
+    "packages/http/package.json": {
+      "name": "@fluojs/http",
+      "private": false,
+      "oid": "c97099ef55e27a7db2217e55d38df6b4003a0de1"
+    },
+    "packages/i18n/package.json": {
+      "name": "@fluojs/i18n",
+      "private": false,
+      "oid": "02c5d6189f7e50f93059365fd479be2095154816"
+    },
+    "packages/jwt/package.json": {
+      "name": "@fluojs/jwt",
+      "private": false,
+      "oid": "829435d207ee4701c2447fa6fe5000018f6bd583"
+    },
+    "packages/metrics/package.json": {
+      "name": "@fluojs/metrics",
+      "private": false,
+      "oid": "2c964b61f20c5780d4f9b6dcca24e3e7206e0136"
+    },
+    "packages/microservices/package.json": {
+      "name": "@fluojs/microservices",
+      "private": false,
+      "oid": "953cde0898934cd4738d3f43555915d2f3ccfc33"
+    },
+    "packages/mongoose/package.json": {
+      "name": "@fluojs/mongoose",
+      "private": false,
+      "oid": "f5e6c7bff00b71777a2d072512f567a34f378cbc"
+    },
+    "packages/notifications/package.json": {
+      "name": "@fluojs/notifications",
+      "private": false,
+      "oid": "e67dc956a3ed4e4d1d4245828c6f04cb7561c150"
+    },
+    "packages/openapi/package.json": {
+      "name": "@fluojs/openapi",
+      "private": false,
+      "oid": "5753b5c5d4fc308605ae68b68d135206f71e9be9"
+    },
+    "packages/passport/package.json": {
+      "name": "@fluojs/passport",
+      "private": false,
+      "oid": "8b3d211a540586766ce212cca11e68efaf513c98"
+    },
+    "packages/persistence/package.json": {
+      "name": "@fluojs/persistence",
+      "private": false,
+      "oid": "e02adc23fce72f9b565cd3a59bb30e4e18fc08f9"
+    },
+    "packages/platform-bun/package.json": {
+      "name": "@fluojs/platform-bun",
+      "private": false,
+      "oid": "f45d8dff58f3e285c0efc4f6ce7b9d2db791b705"
+    },
+    "packages/platform-cloudflare-workers/package.json": {
+      "name": "@fluojs/platform-cloudflare-workers",
+      "private": false,
+      "oid": "61d03dcadd9667ab24d48d50dff33f1cd400dcb7"
+    },
+    "packages/platform-express/package.json": {
+      "name": "@fluojs/platform-express",
+      "private": false,
+      "oid": "fa5dbb3beff79c9e89916932dac2a517f4662624"
+    },
+    "packages/platform-fastify/package.json": {
+      "name": "@fluojs/platform-fastify",
+      "private": false,
+      "oid": "cbf36b7ca8f82d87a29437b0fedae755ac76ec2d"
+    },
+    "packages/platform-nextjs/package.json": {
+      "name": "@fluojs/platform-nextjs",
+      "private": false,
+      "oid": "d057ba9611da71acf2512233c1f0498e8d5c51b2"
+    },
+    "packages/platform-nodejs/package.json": {
+      "name": "@fluojs/platform-nodejs",
+      "private": false,
+      "oid": "a465d497f0f27843f609339964ac00f62f70a507"
+    },
+    "packages/prisma/package.json": {
+      "name": "@fluojs/prisma",
+      "private": false,
+      "oid": "c6af36af82a78957ab31a5d050a23397c7d89b67"
+    },
+    "packages/queue/package.json": {
+      "name": "@fluojs/queue",
+      "private": false,
+      "oid": "2f5dd03838299dc06c3f6b1c18ac2eb9e506784e"
+    },
+    "packages/react/package.json": {
+      "name": "@fluojs/react",
+      "private": false,
+      "oid": "267b651187c05915013728279648ee12246bf3a9"
+    },
+    "packages/redis/package.json": {
+      "name": "@fluojs/redis",
+      "private": false,
+      "oid": "c5e0f7fec912bb2c9449abc7576173baba2751c2"
+    },
+    "packages/runtime/package.json": {
+      "name": "@fluojs/runtime",
+      "private": false,
+      "oid": "c012b5d2e9c1c600a6350be8798a3b12a1163dd3"
+    },
+    "packages/serialization/package.json": {
+      "name": "@fluojs/serialization",
+      "private": false,
+      "oid": "17e0c76c2aedb77f95b289ceaf8d8dde211bb29f"
+    },
+    "packages/slack/package.json": {
+      "name": "@fluojs/slack",
+      "private": false,
+      "oid": "efd9a3cdf9e5a82a77637fcb73c954e80f66477f"
+    },
+    "packages/socket.io/package.json": {
+      "name": "@fluojs/socket.io",
+      "private": false,
+      "oid": "cc222d724e0625ef8a71a245a698c984b47758f7"
+    },
+    "packages/studio/package.json": {
+      "name": "@fluojs/studio",
+      "private": false,
+      "oid": "c5ae868c1670653973672d4163d8d32ea891af18"
+    },
+    "packages/terminus/package.json": {
+      "name": "@fluojs/terminus",
+      "private": false,
+      "oid": "7d572fd6d0892d9511220de71a4f18cc0aeeccb6"
+    },
+    "packages/testing/package.json": {
+      "name": "@fluojs/testing",
+      "private": false,
+      "oid": "ec9b6feb39fabe1d4684d496e3e910a1659f4ce6"
+    },
+    "packages/throttler/package.json": {
+      "name": "@fluojs/throttler",
+      "private": false,
+      "oid": "d20d7e52b06371986ce3b640af742837580893cf"
+    },
+    "packages/validation/package.json": {
+      "name": "@fluojs/validation",
+      "private": false,
+      "oid": "5359ac0496c08441e0125b14cb3bf31bb03b482a"
+    },
+    "packages/vite/package.json": {
+      "name": "@fluojs/vite",
+      "private": false,
+      "oid": "422584c770105b5f9b7e7ff4f6c2b8f90a0c1328"
+    },
+    "packages/websockets/package.json": {
+      "name": "@fluojs/websockets",
+      "private": false,
+      "oid": "830ddc10343323608024ae5c6696dfc47af1c378"
+    }
+  }
+}

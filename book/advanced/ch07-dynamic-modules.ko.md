@@ -4,7 +4,7 @@
 # Chapter 7. Dynamic Modules and Factory Providers
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 프레임워크·기여자 내부 구조 참고 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 프레임워크·기여자 내부 구조 참고 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -195,7 +195,7 @@ class PrismaModule {
 
 이 코드는 `forRoot()` 자체가 options provider를 먼저 만들고, 그 provider를 포함한 runtime provider 배열을 새 module class에 묶는다는 점을 보여 줍니다. 이름 없는 등록은 `PrismaService`와 default token을 export하고, named registration은 대응되는 token만 export하면서 scoped로 유지됩니다. 따라서 static 호출 하나가 등록 표면 전체를 설명합니다.
 
-앱의 여러 import 경로에서 동일한 등록 class에 도달하면 등록 하나로 처리합니다. 반면 `forRoot(...)` 또는 `forRootAsync(...)`를 별도로 호출해 같은 식별자를 만들면, `duplicateProviderPolicy: 'warn'`이나 `'ignore'`에서도 한 앱의 부팅은 거부됩니다. 독립 앱끼리는 같은 이름이나 등록 class를 사용할 수 있습니다. 기존 구성을 바꾸는 방법은 [Prisma 등록 마이그레이션](../../docs/getting-started/migrate-prisma-registration.ko.md#중복-등록-정리)을 참고하세요.
+앱의 여러 import 경로에서 동일한 등록 class에 도달하면 등록 하나로 처리합니다. 반면 `forRoot(...)` 또는 `forRootAsync(...)`를 별도로 호출해 같은 식별자를 만들면, `duplicateProviderPolicy: 'warn'`이나 `'ignore'`에서도 한 앱의 부팅은 거부됩니다. 독립 앱끼리는 같은 이름이나 등록 class를 사용할 수 있습니다. 기존 구성을 바꾸는 방법은 [Prisma 등록 마이그레이션](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-prisma-registration.ko.md#중복-등록-정리)을 참고하세요.
 
 이 "옵션 생산"과 "서비스 생산"의 분리는 Fluo의 중요한 설계 특징입니다. 정규화된 옵션을 실제 provider로 등록하면, 모듈 구성이 패키지 내부 provider factory에서 관찰 가능한 값이 됩니다. 소비자 코드는 `PrismaService`, `PRISMA_CLIENT`, `PRISMA_OPTIONS`, 이름 있는 token helper처럼 `@fluojs/prisma`가 export하는 공개 facade token만 주입해야 합니다. normalized-options token은 내부 등록 identity와 visibility metadata도 담기 때문에 의도적으로 구현 세부사항으로 남습니다.
 

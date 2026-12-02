@@ -315,9 +315,9 @@ pnpm exec vitest run src/experiments/order-bootstrap.test.ts src/experiments/ord
 
 ## 소스 근거와 검증 범위
 
-- [runtime README](../../packages/runtime/README.ko.md), [공개 export](../../packages/runtime/src/index.ts), [부트스트랩 타입](../../packages/runtime/src/types.ts): application context, cache 옵션과 diagnostics.
-- [모듈 그래프 구현](../../packages/runtime/src/module-graph.ts), [캐시 테스트](../../packages/runtime/src/module-graph.test.ts): key, 실패 비보관, 반환 snapshot 격리, capacity와 dispose.
-- [부트스트랩 구현](../../packages/runtime/src/bootstrap.ts), [부트스트랩 테스트](../../packages/runtime/src/bootstrap.test.ts), [timing 구현](../../packages/runtime/src/health/diagnostics.ts): phase 경계와 lifecycle.
-- [testing README](../../packages/testing/README.ko.md), [공개 타입](../../packages/testing/src/types.ts), [테스트 계약](../../docs/contracts/testing-guide.ko.md): slice와 실제 runtime/HTTP 검증의 역할 구분.
+- [runtime README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/index.ts), [부트스트랩 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/types.ts): application context, cache 옵션과 diagnostics.
+- [모듈 그래프 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/module-graph.ts), [캐시 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/module-graph.test.ts): key, 실패 비보관, 반환 snapshot 격리, capacity와 dispose.
+- [부트스트랩 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/bootstrap.ts), [부트스트랩 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/bootstrap.test.ts), [timing 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/health/diagnostics.ts): phase 경계와 lifecycle.
+- [testing README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/README.ko.md), [공개 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/types.ts), [테스트 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/testing-guide.ko.md): slice와 실제 runtime/HTTP 검증의 역할 구분.
 
 새 fixture와 계측 파일은 독자가 재현할 완전한 예제이며 이 원고에서 실행한 benchmark 결과가 아니다. 따라서 속도 향상 수치, 통과 로그, 데이터베이스·실제 HTTP 처리량은 제시하지 않는다. 확인한 근거는 현재 공개 API와 구현·테스트의 계약이다.

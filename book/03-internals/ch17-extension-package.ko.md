@@ -314,10 +314,10 @@ it('exports the configured recorder into a consuming module', async () => {
 
 ## 소스 근거와 검증 범위
 
-- [core README](../../packages/core/README.ko.md), [공개 export](../../packages/core/src/index.ts), [데코레이터 구현](../../packages/core/src/decorators.ts): 클래스 수준 주입과 모듈 메타데이터.
-- [DI README](../../packages/di/README.ko.md), [provider 공개 타입](../../packages/di/src/types.ts), [Container 구현](../../packages/di/src/container.ts): 등록, 별칭, singleton, 정리 소유권.
-- [확장 계약](../../docs/contracts/third-party-extension-contract.ko.md): 옵션·토큰·등록 진입점과 환경 격리.
-- [testing README](../../packages/testing/README.ko.md), [모듈 테스트 구현](../../packages/testing/src/module.ts), [테스트 계약](../../docs/contracts/testing-guide.ko.md): 실제 모듈 그래프를 통과하는 검증.
-- [DI 종료 재시도 테스트](../../packages/di/src/container-disposal-retry.test.ts): 기록 재시도와 구분해야 하는 종료 계약.
+- [core README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts), [데코레이터 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/decorators.ts): 클래스 수준 주입과 모듈 메타데이터.
+- [DI README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/README.ko.md), [provider 공개 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/types.ts), [Container 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.ts): 등록, 별칭, singleton, 정리 소유권.
+- [확장 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/third-party-extension-contract.ko.md): 옵션·토큰·등록 진입점과 환경 격리.
+- [testing README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/README.ko.md), [모듈 테스트 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/module.ts), [테스트 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/testing-guide.ko.md): 실제 모듈 그래프를 통과하는 검증.
+- [DI 종료 재시도 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-disposal-retry.test.ts): 기록 재시도와 구분해야 하는 종료 계약.
 
 예제 테스트의 예상 결과는 위 계약에 근거한 재현 기준이다. 이 원고에서 새 확장 프로젝트를 생성하거나 테스트를 실행한 결과로 제시한 것이 아니며, 영속 기록·중복 제거·Outbox 연결은 이 메모리 실험으로 검증되지 않는다.

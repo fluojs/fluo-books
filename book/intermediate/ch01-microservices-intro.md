@@ -4,7 +4,7 @@
 # Chapter 1. Microservice Architecture and fluo Strategy
 
 <!-- fluo:docs-navigation:start -->
-> **Previous edition — optional capability deep dives.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](../../docs/reference/package-surface.md) and [toolchain contract](../../docs/reference/toolchain-contract-matrix.md).
+> **Previous edition — optional capability deep dives.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.md) and [toolchain contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.md).
 >
 > [This volume's topic index](./toc.md) · [Book hub](../README.md)
 
@@ -90,7 +90,7 @@ fluo's value is that it lets you choose the right transport for each connection 
 
 ### 1.2.3 Transport Capability Chooser
 
-Use the capability boundary, not the protocol name, to make the first cut. `Streaming` below means fluo's server/client/bidirectional streaming APIs; Redis Streams is a durable broker data structure and does not expose those RPC streaming APIs. The [package README matrix](../../packages/microservices/README.md#transport-capability-matrix) remains the canonical package contract and source-evidence index.
+Use the capability boundary, not the protocol name, to make the first cut. `Streaming` below means fluo's server/client/bidirectional streaming APIs; Redis Streams is a durable broker data structure and does not expose those RPC streaming APIs. The [package README matrix](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/README.md#transport-capability-matrix) remains the canonical package contract and source-evidence index.
 
 | Transport | `send()` | `emit()` | Streaming | Durability | Resource ownership |
 | --- | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ Use the capability boundary, not the protocol name, to make the first cut. `Stre
 | [MQTT](./ch07-mqtt.md) | Yes — correlated reply topic | Yes — client publish callback | No | QoS/retain dependent — retained values are snapshots, not history, and fluo adds no handler-completion guarantee | fluo closes a URL-created client; a supplied client stays caller-owned |
 | [gRPC](./ch08-grpc.md) | Yes — unary response | Yes — remote unary acknowledgement | Server, client, and bidirectional | None — point-to-point RPC without broker persistence or replay | fluo closes cached outbound clients and a server it creates; a supplied server stays caller-owned |
 
-For runnable `fluo new` presets, continue to the [package chooser](../../docs/reference/package-chooser.md#build-a-microservice-starter). Redis Pub/Sub is a supported manual adapter but remains event-only and is not one of the listed generated transport presets.
+For runnable `fluo new` presets, continue to the [package chooser](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-chooser.md#build-a-microservice-starter). Redis Pub/Sub is a supported manual adapter but remains event-only and is not one of the listed generated transport presets.
 
 ## 1.3 Strategic Advantages
 

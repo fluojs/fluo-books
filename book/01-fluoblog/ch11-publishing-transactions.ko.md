@@ -16,8 +16,8 @@ FluoBlog의 초안은 이제 재시작해도 남는다. 운영자는 발행 버�
 
 이 장의 native transaction 실행은 `@fluojs/prisma`가 소유합니다. ORM 사이에 공유하는
 boundary 타입과 오류의 canonical import는 `@fluojs/persistence`이며 기존 core/ORM import도 유지합니다.
-[공통 트랜잭션 owner](../../docs/architecture/transactions.ko.md)와
-[persistence API](../../packages/persistence/README.ko.md)를 함께 확인하세요.
+[공통 트랜잭션 owner](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md)와
+[persistence API](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/persistence/README.ko.md)를 함께 확인하세요.
 공통 primitive를 분리해도 두 저장소가 같은 native owner를 사용해야 한다는 조건이나
 애플리케이션의 발행 정책은 바뀌지 않습니다. Portable primitive는 Prisma driver의 새 host 지원 근거가 아닙니다.
 
@@ -183,9 +183,9 @@ export class PublishingService {
 
 `record()`가 실패하면 오류가 트랜잭션 콜백 바깥까지 전파된다. 그때 앞선 게시글 갱신도 롤백된다. 이 구현은 반환값 predicate를 설정하지 않았으므로 내부에서 오류를 잡고 `{ success: false }`를 반환하면 첫 번째 갱신이 확정될 수 있다. 따라서 이 장의 예외 기반 구현에서는 그렇게 처리하지 않는다. 이 서비스의 반환 Promise가 성공한 뒤에야 호출자는 발행이 확정된 결과를 받는다.
 
-예상된 발행 거절을 소비자 정의 `Result`로 모델링하는 대안은 별도 Fluo boundary의 `shouldRollback`이다. [Prisma의 타입 지정 예제](../../packages/prisma/README.ko.md#반환값으로-롤백-선택)처럼 `TransactionBoundaryOptions<Result<T>>`에 동기 predicate를 넣는다. 루트 실패는 native rollback과 필요한 cleanup 성공 뒤 같은 값을 반환하므로, 이 대안에서는 Promise가 fulfilled라는 사실만으로 발행 성공을 판단하지 않고 Result를 판별해야 한다. native 오류를 domain 거절로 바꾸는 방법은 아니다.
+예상된 발행 거절을 소비자 정의 `Result`로 모델링하는 대안은 별도 Fluo boundary의 `shouldRollback`이다. [Prisma의 타입 지정 예제](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md#반환값으로-롤백-선택)처럼 `TransactionBoundaryOptions<Result<T>>`에 동기 predicate를 넣는다. 루트 실패는 native rollback과 필요한 cleanup 성공 뒤 같은 값을 반환하므로, 이 대안에서는 Promise가 fulfilled라는 사실만으로 발행 성공을 판단하지 않고 Result를 판별해야 한다. native 오류를 domain 거절로 바꾸는 방법은 아니다.
 
-중첩 opt-in 실패는 안쪽에 원래 값을 반환하면서 공유 owner를 sticky rollback-only로 만든다. 루트도 자기 결과를 거부하면 루트 실패값을 반환하고, 그렇지 않으면 첫 중첩 실패값을 담은 `TransactionRollbackOnlyError`로 끝난다. 단순히 잡힌 중첩 예외는 이 표시를 만들지 않는다. rollback은 모든 hook을 버리고 native callback retry는 새 owner를 사용한다. callback 전 capability 실패와 native 오류, commit 뒤 hook 오류의 구분 및 savepoint·durability 한계는 [공유 owner 계약](../../docs/architecture/transactions.ko.md#반환값-기반-롤백)을 따른다. 아래 HTTP 계약과 예제 코드는 기존 예외 기반 선택을 유지한다.
+중첩 opt-in 실패는 안쪽에 원래 값을 반환하면서 공유 owner를 sticky rollback-only로 만든다. 루트도 자기 결과를 거부하면 루트 실패값을 반환하고, 그렇지 않으면 첫 중첩 실패값을 담은 `TransactionRollbackOnlyError`로 끝난다. 단순히 잡힌 중첩 예외는 이 표시를 만들지 않는다. rollback은 모든 hook을 버리고 native callback retry는 새 owner를 사용한다. callback 전 capability 실패와 native 오류, commit 뒤 hook 오류의 구분 및 savepoint·durability 한계는 [공유 owner 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md#반환값-기반-롤백)을 따른다. 아래 HTTP 계약과 예제 코드는 기존 예외 기반 선택을 유지한다.
 
 Result rollback에는 native 증거에 기반한 `rollbackObserver` 등록도 필요합니다. Sentinel이나 local session 상태는 rollback 성공 증거가 아닙니다. Capability가 없으면 callback 전에 거부하고, 확인이 누락되거나 실패하면 native 오류 또는 `TransactionRollbackUnconfirmedError`를 던지며 정상 Result로 바꾸지 않습니다. 구체적인 등록 helper와 지원 범위는 위 공유 계약을 따릅니다.
 
@@ -339,7 +339,7 @@ Fluo는 비동기 로컬 저장소인 `AsyncLocalStorage`로 현재 트랜잭션
 
 훅 실행 시에는 기존 트랜잭션 scope가 닫혔고 종료된 ALS 바깥이다. `current()`로 새로 읽으면 예전 트랜잭션 핸들을 받지 않으며 새 트랜잭션은 새 큐를 갖는다. 닫힌 큐에 늦게 등록할 수 없다. 첫 훅이 실패해도 나머지는 순서대로 실행한다. 하나라도 실패하면 바깥 호출은 `AggregateError`를 확장한 `AfterCommitError`로 거부되지만 DB는 이미 커밋됐다. `readonly committed = true`, 모든 성공·실패 결과를 FIFO로 담는 `results: readonly PromiseSettledResult<void>[]`, 모든 실패를 담는 `errors`를 구분해서 읽는다. 이를 DB 롤백으로 표시하거나 발행 트랜잭션 전체를 재시도하지 않는다. 이 오류들과 `AfterCommitCallback`, `TransactionBoundaryOptions`는 `@fluojs/prisma` 루트 export이며, 후자의 옵션은 `readonly requireAfterCommit?: boolean`이다.
 
-이 보장은 성공한 프로세스 내부 경계 소유자의 호출에 한정된다. 원시 client가 직접 연 트랜잭션, 다른 래퍼·연결의 커밋은 관찰하지 않는다. 크래시 복구, 네트워크 전달의 exactly-once, 분산 트랜잭션이나 outbox는 제공하지 않는다. 19장의 전달 원장은 여전히 필요하고, 20장에서는 캐시 무효화의 제한된 용도로 이 훅을 적용한다. 공통 의미의 권위는 [Transaction Context](../../docs/architecture/transactions.ko.md), Prisma API의 권위는 [패키지 README](../../packages/prisma/README.ko.md)에 있다.
+이 보장은 성공한 프로세스 내부 경계 소유자의 호출에 한정된다. 원시 client가 직접 연 트랜잭션, 다른 래퍼·연결의 커밋은 관찰하지 않는다. 크래시 복구, 네트워크 전달의 exactly-once, 분산 트랜잭션이나 outbox는 제공하지 않는다. 19장의 전달 원장은 여전히 필요하고, 20장에서는 캐시 무효화의 제한된 용도로 이 훅을 적용한다. 공통 의미의 권위는 [Transaction Context](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md), Prisma API의 권위는 [패키지 README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)에 있다.
 
 ## 실패를 넣어도 한 작업인지 검사하기
 
@@ -522,15 +522,15 @@ pnpm exec vitest run test/publishing.integration.test.ts
 
 ## 근거가 되는 구현과 계약
 
-- [서비스 경계, 중첩 호출, 종료와 상태 계약](../../packages/prisma/README.ko.md)
-- [공개 export](../../packages/prisma/src/index.ts)
-- [`Transaction`의 옵션·접근자 해석과 표준 데코레이터 구현](../../packages/prisma/src/transaction.ts)
-- [비동기 컨텍스트, `current()`, 바깥 경계 추적 구현](../../packages/prisma/src/service.ts)
-- [엄격한 트랜잭션과 등록 타입](../../packages/prisma/src/types.ts)
-- [서비스·저장소·응답 순서의 통합 테스트](../../packages/prisma/src/vertical-slice.test.ts)
-- [데코레이터와 중첩 옵션 거부 계약 테스트](../../packages/prisma/src/transaction-decorator.red.test.ts)
-- [종료 중 활성 경계와 연결 해제 순서 테스트](../../packages/prisma/src/shutdown-drain-status.test.ts)
-- [after-commit 회귀 검증 대상](../../packages/prisma/src/after-commit.test.ts), [공통 동작 행렬 검증 대상](../../tooling/governance/after-commit-contract.test.ts)
-- [네이티브 Prisma 검증 fixture](../../packages/prisma/fixtures/after-commit/): 실행 환경과 실제 결과는 별도 검증 기록으로 확인한다. 이 장은 해당 fixture의 통과 기록이 아니다.
+- [서비스 경계, 중첩 호출, 종료와 상태 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)
+- [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts)
+- [`Transaction`의 옵션·접근자 해석과 표준 데코레이터 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/transaction.ts)
+- [비동기 컨텍스트, `current()`, 바깥 경계 추적 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts)
+- [엄격한 트랜잭션과 등록 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts)
+- [서비스·저장소·응답 순서의 통합 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/vertical-slice.test.ts)
+- [데코레이터와 중첩 옵션 거부 계약 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/transaction-decorator.red.test.ts)
+- [종료 중 활성 경계와 연결 해제 순서 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/shutdown-drain-status.test.ts)
+- [after-commit 회귀 검증 대상](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/after-commit.test.ts), [공통 동작 행렬 검증 대상](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/tooling/governance/after-commit-contract.test.ts)
+- [네이티브 Prisma 검증 fixture](https://github.com/fluojs/fluo/tree/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/fixtures/after-commit): 실행 환경과 실제 결과는 별도 검증 기록으로 확인한다. 이 장은 해당 fixture의 통과 기록이 아니다.
 
 [이전: 메모리의 게시글을 데이터베이스로 옮기기](./ch10-prisma-persistence.ko.md) · [1권 목차](./toc.ko.md) · [다음: 글이 많아져도 목록이 느려지지 않게 하기](./ch12-efficient-queries.ko.md)

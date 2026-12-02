@@ -4,7 +4,7 @@
 # Chapter 17. High Performance with Caching
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -159,7 +159,7 @@ export class AppModule {}
 ### 17.3.4 Cache Persistence and Reliability
 캐시는 일반적으로 "휘발성" 저장소로 간주되지만, Redis와 같은 일부 제공자는 **영속성(Persistence)** 기능을 제공합니다. 캐시 데이터의 주기적인 스냅샷(RDB)을 생성하거나 모든 수정 사항을 로그(AOF)로 기록함으로써, 시스템 재부팅 후에도 캐시를 "따뜻하게(warm)" 유지할 수 있습니다. 이는 데이터베이스에서 캐시를 재구축하는 데 수 시간이 걸리는 대규모 데이터 세트를 가진 애플리케이션에 특히 유용합니다.
 
-그러나 영속성은 쓰기 성능에 영향을 줄 수 있으므로 주의해야 합니다. 대부분의 Fluo 애플리케이션에서는 최대 속도를 위해 영속성이 없는 기본 모드를 선호합니다. 실패 동작은 캐시 호출 방식에 따라 달라집니다. `CacheInterceptor`가 감싼 HTTP route에서는 interceptor가 store read 실패를 cache miss로 취급하고 store write 또는 eviction 실패를 내부에 격리하므로, 캐시 저장소 오류 외에는 정상인 handler가 계속 완료될 수 있습니다. 직접 `get`, `set`, `del`, `reset`과 기본 `'throw'` 정책의 `remember`는 store 실패를 reject합니다. [선택적 `rememberCacheErrors: 'bypass'`](../../packages/cache-manager/README.ko.md#remember-저장소-오류-정책)는 `remember`의 store 읽기·쓰기 실패만 우회하면서 같은 인스턴스의 병합·무효화를 유지하고 loader 실패를 그대로 전파합니다. 전체 `remember`를 catch해서 원본을 재호출하지 마세요. 각 수동 호출 지점에서 cache가 필수인지 결정하고 오류를 격리할 때도 log나 metric을 남기세요.
+그러나 영속성은 쓰기 성능에 영향을 줄 수 있으므로 주의해야 합니다. 대부분의 Fluo 애플리케이션에서는 최대 속도를 위해 영속성이 없는 기본 모드를 선호합니다. 실패 동작은 캐시 호출 방식에 따라 달라집니다. `CacheInterceptor`가 감싼 HTTP route에서는 interceptor가 store read 실패를 cache miss로 취급하고 store write 또는 eviction 실패를 내부에 격리하므로, 캐시 저장소 오류 외에는 정상인 handler가 계속 완료될 수 있습니다. 직접 `get`, `set`, `del`, `reset`과 기본 `'throw'` 정책의 `remember`는 store 실패를 reject합니다. [선택적 `rememberCacheErrors: 'bypass'`](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/README.ko.md#remember-저장소-오류-정책)는 `remember`의 store 읽기·쓰기 실패만 우회하면서 같은 인스턴스의 병합·무효화를 유지하고 loader 실패를 그대로 전파합니다. 전체 `remember`를 catch해서 원본을 재호출하지 마세요. 각 수동 호출 지점에서 cache가 필수인지 결정하고 오류를 격리할 때도 log나 metric을 남기세요.
 
 ## 17.4 Automatic Response Caching
 성능을 향상시키는 가장 쉬운 방법은 전체 HTTP 응답을 캐싱하는 것입니다. Fluo는 이 목적을 위해 `CacheInterceptor`를 제공합니다. 특정 라우트에 이 인터셉터를 적용하면 아직 commit되지 않은 성공적인 GET 결과가 자동으로 캐싱되어, 이후 들어오는 동일한 요청에 대해 캐시된 내용을 즉시 반환합니다. 다만 interceptor는 store를 읽고 miss일 때 곧바로 handler를 호출하며 동시 miss를 합치지 않습니다. 따라서 같은 키를 동시에 miss한 요청은 각각 handler를 실행합니다.
@@ -277,7 +277,7 @@ export class PostsController {
 이러한 고급 수동 패턴을 자동 응답 캐싱과 결합하면 Fluo 백엔드의 성능과 신뢰성을 함께 높이는 효율적인 데이터 계층을 만들 수 있습니다. 캐싱의 목표는 사용자에게 가능한 가장 빠른 응답을 제공하는 동시에 기본 데이터 소스의 부하를 줄이는 것임을 항상 기억하십시오. 이 레이어에서 수행하는 모든 최적화는 전반적으로 더 확장 가능하고 복원력 있는 시스템을 만드는 데 기여합니다.
 
 ### 17.5.4 Advanced Manual Patterns: Coordinating Concurrent Writers
-`CacheService.update<T>(key, reducer, options?)`는 기존 `get`, `set`, `remember`, `del`, `reset`, `close`에 추가된 API입니다. [cache-manager README](../../packages/cache-manager/README.ko.md#원자-갱신)가 입력·TTL·오류·소유권을 소유하며 [FluoBlog의 독립 consumer](../01-fluoblog/ch20-caching.ko.md#key-queue-없이-캐시-값-하나를-갱신하기)는 앱의 key queue 없이 증가시키는 실제 module 조합을 보여 줍니다.
+`CacheService.update<T>(key, reducer, options?)`는 기존 `get`, `set`, `remember`, `del`, `reset`, `close`에 추가된 API입니다. [cache-manager README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/README.ko.md#원자-갱신)가 입력·TTL·오류·소유권을 소유하며 [FluoBlog의 독립 consumer](../01-fluoblog/ch20-caching.ko.md#key-queue-없이-캐시-값-하나를-갱신하기)는 앱의 key queue 없이 증가시키는 실제 module 조합을 보여 줍니다.
 
 Reducer는 분리된 값 또는 누락/만료 시 `undefined`에서 명시적 set/delete를 결정하며 경합 시 다시 실행될 수 있으므로 I/O를 넣지 않습니다. 기본 최대 시도는 16입니다. Memory는 facade들이 공유하는 store 인스턴스 하나에서 key별 FIFO이고 별도 store는 조정하지 않습니다. Redis는 RedisModule DI와 cache 측 `redis.atomicUpdates: true`, Redis >=6.2 single-primary, 앱 전용 비어 있지 않은 prefix가 필요하며 Cluster 지원을 가정하지 않습니다. Capability 없는 custom store에는 비원자 fallback 없이 `unsupported`가 반환됩니다.
 
@@ -290,7 +290,7 @@ DB 변경에 맞춘 삭제와 앞 절의 HTTP 응답 commit은 서로 다른 경
 
 해당 DB 경계의 마지막 인수로 `{ requireAfterCommit: true }`를 전달하면 콜백 전에 네이티브 커밋 관찰 능력을 요구합니다. 롤백·커밋 실패에서는 훅을 실행하지 않으며, 훅 실패는 이미 커밋된 DB를 뜻하는 `AfterCommitError.committed: true`와 모든 훅의 결과로 보고됩니다. DB 쓰기 전체를 재시도하지 말고 캐시 복구·TTL·영속 재전달 정책을 별도로 정하세요. 같은 서비스의 `remember()` 무효화와 다른 프로세스 loader의 재채우기는 여전히 다른 문제입니다.
 
-Redis는 Fluo 소유 커밋 추적이 없어 이 API를 지원하지 않습니다. DB 훅이 Redis를 호출해도 DB+Redis 원자성, outbox, 크래시·네트워크 exactly-once는 생기지 않으며, 향후 `MULTI/EXEC`는 별도 검토가 필요합니다. 공통 의미는 [Transaction Context](../../docs/architecture/transactions.ko.md), 구체적인 소비자 적용은 [현재 FluoBlog 캐시 장](../01-fluoblog/ch20-caching.ko.md)을 따릅니다.
+Redis는 Fluo 소유 커밋 추적이 없어 이 API를 지원하지 않습니다. DB 훅이 Redis를 호출해도 DB+Redis 원자성, outbox, 크래시·네트워크 exactly-once는 생기지 않으며, 향후 `MULTI/EXEC`는 별도 검토가 필요합니다. 공통 의미는 [Transaction Context](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md), 구체적인 소비자 적용은 [현재 FluoBlog 캐시 장](../01-fluoblog/ch20-caching.ko.md)을 따릅니다.
 
 - **시간 기반 무효화**: TTL에 의존하여 자동으로 데이터가 만료되게 합니다. 간단하지만 짧은 시간 동안 "오래된" 데이터를 보여줄 수 있습니다.
 - **이벤트 기반 무효화**: 기본 데이터가 변경될 때 특정 키를 수동으로 제거합니다.

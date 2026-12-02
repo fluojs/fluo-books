@@ -354,11 +354,11 @@ Now, when two readers try to buy the last unit simultaneously, only one gets a r
 
 ## Evidence and Further Reading
 
-- [Prisma module registration, facade, and manual transactions](../../packages/prisma/README.md)
-- [Service transaction execution and termination boundaries](../../packages/prisma/src/service.ts)
-- [Transaction options and client inference types](../../packages/prisma/src/types.ts)
-- [Module, nested transaction, and strict mode tests](../../packages/prisma/src/module.test.ts)
-- [Active transaction reuse and exception-based rollback contract](../../docs/architecture/transactions.md)
+- [Prisma module registration, facade, and manual transactions](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md)
+- [Service transaction execution and termination boundaries](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts)
+- [Transaction options and client inference types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts)
+- [Module, nested transaction, and strict mode tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.test.ts)
+- [Active transaction reuse and exception-based rollback contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.md)
 - [Order state and version control implementation from the previous chapter](./ch06-order-state-machine.md)
 
 [Previous: Designing Orders as a State Machine](./ch06-order-state-machine.md) | [Volume 2 Contents](./toc.md) | [Next: Two Clicks on Buy, but Only One Order](./ch08-idempotent-checkout.md)

@@ -343,9 +343,9 @@ pnpm exec vitest run \
 
 ## 근거와 더 읽기
 
-- [공식 testing 경로와 TDD 계층](../../packages/testing/README.ko.md), [공개 export](../../packages/testing/src/index.ts), [테스트 요구사항 계약](../../docs/contracts/testing-guide.ko.md)
-- [가상 앱 구현](../../packages/testing/src/module.ts), [요청 builder와 응답 타입](../../packages/testing/src/http.ts), [공개 앱·모듈 타입](../../packages/testing/src/types.ts)
-- [모듈 builder 구현](../../packages/testing/src/module.ts), [컴파일 실패와 정리 회귀 테스트](../../packages/testing/src/module.compile-failure.test.ts)
-- [Vite 데코레이터 변환 경계](../../packages/vite/README.ko.md#데코레이터-변환-경계), [데코레이터 변환 구현](../../packages/vite/src/decorators-plugin.ts)
+- [공식 testing 경로와 TDD 계층](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/index.ts), [테스트 요구사항 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/testing-guide.ko.md)
+- [가상 앱 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/module.ts), [요청 builder와 응답 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/http.ts), [공개 앱·모듈 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/types.ts)
+- [모듈 builder 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/module.ts), [컴파일 실패와 정리 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/module.compile-failure.test.ts)
+- [Vite 데코레이터 변환 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/README.ko.md#데코레이터-변환-경계), [데코레이터 변환 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/decorators-plugin.ts)
 
 [이전: 컨트롤러에서 로직 꺼내기](./ch03-modules-and-di.ko.md) · [1권 목차](./toc.ko.md) · [다음: 초안과 발행된 글은 무엇이 다른가](./ch05-post-domain.ko.md)

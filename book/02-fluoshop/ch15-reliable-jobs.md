@@ -324,12 +324,12 @@ The next requirement comes from reads, not execution. Customers want to see thei
 
 ## Implementation References
 
-- [Queue registration, producer, retry, and dead-letter contracts](../../packages/queue/README.md)
-- [Queue public exports](../../packages/queue/src/index.ts), [worker and enqueue options](../../packages/queue/src/types.ts)
-- [JSON serialization, job ID, and worker execution implementation](../../packages/queue/src/service.ts)
-- [Discovery, retry option, and duplicate key contract tests](../../packages/queue/src/module.test.ts)
-- [Dead-letter reading and retention implementation](../../packages/queue/src/dead-letter-manager.ts), [inspection tests](../../packages/queue/src/dead-letter-manager.test.ts)
-- [Redis registration and connection ownership](../../packages/redis/README.md), [public exports](../../packages/redis/src/index.ts)
-- [The transaction handing off from Outbox to Inbox and requests](./ch14-outbox-and-inbox.md), [Cron discovery and shutdown contracts](../../packages/cron/README.md)
+- [Queue registration, producer, retry, and dead-letter contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/README.md)
+- [Queue public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/index.ts), [worker and enqueue options](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/types.ts)
+- [JSON serialization, job ID, and worker execution implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/service.ts)
+- [Discovery, retry option, and duplicate key contract tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/module.test.ts)
+- [Dead-letter reading and retention implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/dead-letter-manager.ts), [inspection tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/dead-letter-manager.test.ts)
+- [Redis registration and connection ownership](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/README.md), [public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/src/index.ts)
+- [The transaction handing off from Outbox to Inbox and requests](./ch14-outbox-and-inbox.md), [Cron discovery and shutdown contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/README.md)
 
 [Previous: What If the Save Succeeded but the Event Disappeared?](./ch14-outbox-and-inbox.md) | [Volume 2 Contents](./toc.md) | [Next: Write Models and Read Models Develop Different Needs](./ch16-cqrs-projections.md)

@@ -207,8 +207,8 @@ pnpm --filter @fluojs/vite exec vitest run -c vitest.config.ts src/transform-bou
 
 ## 소스와 계약 근거
 
-- [core README의 표준 데코레이터·preload 계약](../../packages/core/README.ko.md), [클래스 데코레이터 구현](../../packages/core/src/decorators.ts), [metadata 심벌 경계](../../packages/core/src/metadata/shared.ts)
-- [Vite README의 peer·파일 경계](../../packages/vite/README.ko.md), [공개 export](../../packages/vite/src/index.ts), [Babel transform 구현](../../packages/vite/src/decorators-plugin.ts)
-- [파일 경계 테스트](../../packages/vite/src/transform-boundary.test.ts), [proposal·source map 옵션 테스트](../../packages/vite/src/transform-options.test.ts), [pre 단계 테스트](../../packages/vite/src/plugin-stage.test.ts)
-- [실제 Vite8·Rolldown 산출물 실험](../../packages/vite/src/vite8-rolldown.test.ts), [core 표준 metadata 변환 테스트](../../packages/core/src/decorator-transform.test.ts)
-- [HTTP README의 DTO 필드 선언 제약](../../packages/http/README.ko.md), [확장 데코레이터 계약](../../docs/contracts/third-party-extension-contract.ko.md)
+- [core README의 표준 데코레이터·preload 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md), [클래스 데코레이터 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/decorators.ts), [metadata 심벌 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/metadata/shared.ts)
+- [Vite README의 peer·파일 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/index.ts), [Babel transform 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/decorators-plugin.ts)
+- [파일 경계 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/transform-boundary.test.ts), [proposal·source map 옵션 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/transform-options.test.ts), [pre 단계 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/plugin-stage.test.ts)
+- [실제 Vite8·Rolldown 산출물 실험](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/vite8-rolldown.test.ts), [core 표준 metadata 변환 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/decorator-transform.test.ts)
+- [HTTP README의 DTO 필드 선언 제약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.ko.md), [확장 데코레이터 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/third-party-extension-contract.ko.md)

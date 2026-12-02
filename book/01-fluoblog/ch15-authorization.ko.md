@@ -637,12 +637,12 @@ FluoBlog는 이제 “로그인했는가” 다음에 “이 사람이 이 글�
 
 ## 근거와 더 읽을 소스
 
-- [HTTP 라우트·가드·예외 계약](../../packages/http/README.ko.md)
-- [HTTP 공개 export](../../packages/http/src/index.portable.ts), [가드 체인의 거절 동작](../../packages/http/src/guards.ts)
-- [상태 코드가 명시된 HTTP 예외](../../packages/http/src/exceptions.ts)
-- [Passport 인증·scope 계약](../../packages/passport/README.ko.md)
-- [인증 데코레이터의 가드 부착](../../packages/passport/src/decorators.ts), [scope 병합 구현](../../packages/passport/src/scope.ts)
-- [scope 부족과 인증 실패 테스트](../../packages/passport/src/guard.test.ts)
-- [Prisma 트랜잭션 경계 계약](../../packages/prisma/README.ko.md)
+- [HTTP 라우트·가드·예외 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.ko.md)
+- [HTTP 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/index.portable.ts), [가드 체인의 거절 동작](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/guards.ts)
+- [상태 코드가 명시된 HTTP 예외](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts)
+- [Passport 인증·scope 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/README.ko.md)
+- [인증 데코레이터의 가드 부착](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/decorators.ts), [scope 병합 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/scope.ts)
+- [scope 부족과 인증 실패 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/guard.test.ts)
+- [Prisma 트랜잭션 경계 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)
 
 [이전 장](./ch14-authentication.ko.md) · [1권 목차](./toc.ko.md) · [다음 장](./ch16-abuse-protection.ko.md)

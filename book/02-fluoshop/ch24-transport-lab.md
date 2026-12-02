@@ -295,14 +295,14 @@ We can now distinguish the contracts to preserve when changing transports from t
 
 The three experiments use real loopback TCP, RabbitMQ collaborator doubles, and Redis Pub/Sub client doubles, respectively. The latter two do not start external brokers. This manuscript does not claim to have executed real connectivity, failure recovery, or throughput checks for Kafka, NATS, Redis Streams, MQTT, or gRPC.
 
-- [Transport Capability, Completion, and Ownership Matrix](../../packages/microservices/README.md)
-- [Public Facade and Transport Types](../../packages/microservices/src/types.ts)
-- [TCP Implementation](../../packages/microservices/src/transports/tcp-transport.ts) - [Tests Supporting the TCP Experiment](../../packages/microservices/src/transports/tcp-transport.test.ts)
-- [RabbitMQ Implementation](../../packages/microservices/src/transports/rabbitmq-transport.ts) - [RabbitMQ Completion and Shutdown Tests](../../packages/microservices/src/transports/rabbitmq-transport.test.ts)
-- [Redis Pub/Sub Implementation](../../packages/microservices/src/transports/redis-transport.ts) - [Pub/Sub Tests](../../packages/microservices/src/transports/redis-transport.test.ts)
-- [Redis Streams Recovery and Retention Implementation](../../packages/microservices/src/transports/redis-streams-transport.ts)
-- [NATS Implementation](../../packages/microservices/src/transports/nats-transport.ts) - [Kafka Implementation](../../packages/microservices/src/transports/kafka-transport.ts)
-- [MQTT Implementation](../../packages/microservices/src/transports/mqtt-transport.ts) - [gRPC Implementation](../../packages/microservices/src/transports/grpc-transport.ts)
-- [Microservice Lifecycle Regression Tests](../../packages/microservices/src/lifecycle-regression.test.ts)
+- [Transport Capability, Completion, and Ownership Matrix](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/README.md)
+- [Public Facade and Transport Types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/types.ts)
+- [TCP Implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/tcp-transport.ts) - [Tests Supporting the TCP Experiment](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/tcp-transport.test.ts)
+- [RabbitMQ Implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/rabbitmq-transport.ts) - [RabbitMQ Completion and Shutdown Tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/rabbitmq-transport.test.ts)
+- [Redis Pub/Sub Implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/redis-transport.ts) - [Pub/Sub Tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/redis-transport.test.ts)
+- [Redis Streams Recovery and Retention Implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/redis-streams-transport.ts)
+- [NATS Implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/nats-transport.ts) - [Kafka Implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/kafka-transport.ts)
+- [MQTT Implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/mqtt-transport.ts) - [gRPC Implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/grpc-transport.ts)
+- [Microservice Lifecycle Regression Tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/lifecycle-regression.test.ts)
 
 [Previous Chapter](./ch23-extract-fulfillment.md) - [Volume 2 Contents](./toc.md) - [Next Chapter](./ch25-drizzle-lab.md)

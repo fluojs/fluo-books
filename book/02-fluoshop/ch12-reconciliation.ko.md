@@ -358,10 +358,10 @@ FROM "RefundRequest" WHERE "state" = 'review' ORDER BY "createdAt", "id";
 
 ## 근거와 확인 범위
 
-- [Cron README](../../packages/cron/README.ko.md), [공개 export](../../packages/cron/src/index.ts), [공개 스케줄러 타입](../../packages/cron/src/types.ts): 표현식, 지역 등록, `scheduler`, 종료 옵션과 지원 범위.
-- [Cron 모듈 구현](../../packages/cron/src/module.ts), [스케줄링 수명주기](../../packages/cron/src/service.ts), [작업 호출기](../../packages/cron/src/task-runner.ts): 실행 중 tick 거부, DI 해석, 오류 처리와 종료 경계.
-- [Cron 모듈 테스트](../../packages/cron/src/module.test.ts): 수동 scheduler 주입, 모듈 탐색, 시간대와 no-overlap 옵션, 종료 실험의 소스 근거.
-- [Prisma README](../../packages/prisma/README.ko.md), [종료 drain 테스트](../../packages/prisma/src/shutdown-drain-status.test.ts): 진행 중 DB 작업과 종료의 관계.
+- [Cron README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/src/index.ts), [공개 스케줄러 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/src/types.ts): 표현식, 지역 등록, `scheduler`, 종료 옵션과 지원 범위.
+- [Cron 모듈 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/src/module.ts), [스케줄링 수명주기](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/src/service.ts), [작업 호출기](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/src/task-runner.ts): 실행 중 tick 거부, DI 해석, 오류 처리와 종료 경계.
+- [Cron 모듈 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/src/module.test.ts): 수동 scheduler 주입, 모듈 탐색, 시간대와 no-overlap 옵션, 종료 실험의 소스 근거.
+- [Prisma README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md), [종료 drain 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/shutdown-drain-status.test.ts): 진행 중 DB 작업과 종료의 관계.
 - [웹훅 반영 경계](./ch10-payment-webhooks.ko.md), [환불 실행 경계](./ch11-refunds-and-compensation.ko.md): 대사가 재사용하는 애플리케이션 코드.
 
 스케줄러의 공개 계약과 구현을 대조했다. 이 장의 배치 서비스, PostgreSQL 중단 실험, 실제 결제사 조회 및 다중 프로세스 동작을 실행 검증했다고 주장하지 않는다. 스케줄러의 tick 보호와 돈의 멱등성은 서로 다른 보장이다.

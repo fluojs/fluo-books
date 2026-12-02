@@ -215,10 +215,10 @@ The blog now has products. But as the public `CatalogReader` gains methods, othe
 
 ## Implementation References
 
-- [`@fluojs/core` README](../../packages/core/README.md): Class-level `@Inject`, module metadata, and the standard-decorator contract.
-- [core public exports](../../packages/core/src/index.ts), [module metadata tests](../../packages/core/src/module-defaults.test.ts): The actual public paths for `Module` and `getModuleMetadata`, and observations of their declarations.
-- [`@fluojs/prisma` README](../../packages/prisma/README.md): Registration, `current()`, transactions, and shutdown ownership.
-- [Prisma registration implementation](../../packages/prisma/src/module.ts), [registration option types](../../packages/prisma/src/types.ts), [registration tests](../../packages/prisma/src/module.test.ts): Evidence for non-global registration by default, service tokens, and `strictTransactions`.
+- [`@fluojs/core` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.md): Class-level `@Inject`, module metadata, and the standard-decorator contract.
+- [core public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts), [module metadata tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/module-defaults.test.ts): The actual public paths for `Module` and `getModuleMetadata`, and observations of their declarations.
+- [`@fluojs/prisma` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md): Registration, `current()`, transactions, and shutdown ownership.
+- [Prisma registration implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.ts), [registration option types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts), [registration tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.test.ts): Evidence for non-global registration by default, service tokens, and `strictTransactions`.
 - [Shared editorial and data contracts](../EDITORIAL.md), [finalized series contents](../series.json): Continuity of the same blog and the execution environment.
 
 [Previous: Volume 1 - The First Release and Operations Retrospective](../01-fluoblog/ch24-first-release.md) - [Volume 2 Contents](./toc.md) - [Next: Separating Content, Catalog, and Order Boundaries](./ch02-domain-boundaries.md)

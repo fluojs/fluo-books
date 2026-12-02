@@ -380,9 +380,9 @@ it('keeps the charge identity after a lost reply', async () => {
 
 ## 근거와 확인 범위
 
-- [DI README](../../packages/di/README.ko.md), [공개 export](../../packages/di/src/index.ts): 토큰, `register`, `override`, 비동기 `resolve`, `dispose` 계약.
-- [설정 README](../../packages/config/README.ko.md), [공개 export](../../packages/config/src/index.ts), [ConfigService 구현](../../packages/config/src/service.ts): 동기 등록과 단일 키 접근, 분리된 설정 스냅샷.
-- [설정 로드 테스트](../../packages/config/src/load.test.ts): 명시적 환경 입력, 우선순위, 동기 Standard Schema 검증의 근거.
+- [DI README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/index.ts): 토큰, `register`, `override`, 비동기 `resolve`, `dispose` 계약.
+- [설정 README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/index.ts), [ConfigService 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/service.ts): 동기 등록과 단일 키 접근, 분리된 설정 스냅샷.
+- [설정 로드 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/load.test.ts): 명시적 환경 입력, 우선순위, 동기 Standard Schema 검증의 근거.
 - [편집 계약](../EDITORIAL.ko.md), [확정 목차](../series.json): 같은 블로그의 확장, 주문·통화 이름과 런타임 기준.
 
 패키지 계약과 공개 소스를 대조했다. 결제사별 키 보존 기간, 조회 일관성, 실청구 동작은 검증하지 않았다. 로컬 어댑터의 메모리 기록을 운영용 결제 저장소로 사용해서는 안 된다.

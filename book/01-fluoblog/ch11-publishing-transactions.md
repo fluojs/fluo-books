@@ -16,8 +16,8 @@ This does not mean wrapping every HTTP request in a transaction. There is no rea
 
 `@fluojs/prisma` owns native transaction execution in this chapter. The canonical
 import for shared boundary types and errors is `@fluojs/persistence`; existing core/ORM imports remain valid.
-Read the [shared transaction owner](../../docs/architecture/transactions.md) and
-[persistence API](../../packages/persistence/README.md) together.
+Read the [shared transaction owner](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.md) and
+[persistence API](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/persistence/README.md) together.
 Extracting common primitives changes neither the requirement for both repositories to use the same native owner
 nor application publication policy. Portable primitives do not establish new Prisma driver host support.
 
@@ -183,9 +183,9 @@ Generate the new timestamp once and write it to both rows. Do not call `new Date
 
 If `record()` fails, the error propagates out of the transaction callback. The earlier post update is then rolled back as well. This implementation has no return-value predicate, so catching the error inside and returning `{ success: false }` could commit the first update. Do not do that in this chapter's exception-based implementation. Only after this service's returned Promise succeeds does the caller receive a result for a committed publication.
 
-An alternative for expected publication rejection modeled as a consumer-defined `Result` is `shouldRollback` in the separate Fluo boundary. Supply a synchronous predicate in `TransactionBoundaryOptions<Result<T>>`, as in the [typed Prisma example](../../packages/prisma/README.md#choosing-rollback-from-a-result). A root failure returns the same value after native rollback and required cleanup succeed, so this alternative requires inspecting the Result rather than treating a fulfilled Promise as publication success. It does not convert native errors into domain rejections.
+An alternative for expected publication rejection modeled as a consumer-defined `Result` is `shouldRollback` in the separate Fluo boundary. Supply a synchronous predicate in `TransactionBoundaryOptions<Result<T>>`, as in the [typed Prisma example](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md#choosing-rollback-from-a-result). A root failure returns the same value after native rollback and required cleanup succeed, so this alternative requires inspecting the Result rather than treating a fulfilled Promise as publication success. It does not convert native errors into domain rejections.
 
-An opted-in nested failure returns its original value to the inner caller while marking the shared owner sticky rollback-only. If the root also rejects its own result, it returns that root failure; otherwise it ends with `TransactionRollbackOnlyError` carrying the first nested failure. An ordinary caught nested exception does not set this marker. Rollback discards all hooks, and native callback retries use fresh owners. The [shared-owner contract](../../docs/architecture/transactions.md#result-based-rollback) defines capability rejection before callbacks, native versus post-commit errors, and savepoint and durability limits. The HTTP contract and example code below retain their exception-based choice.
+An opted-in nested failure returns its original value to the inner caller while marking the shared owner sticky rollback-only. If the root also rejects its own result, it returns that root failure; otherwise it ends with `TransactionRollbackOnlyError` carrying the first nested failure. An ordinary caught nested exception does not set this marker. Rollback discards all hooks, and native callback retries use fresh owners. The [shared-owner contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.md#result-based-rollback) defines capability rejection before callbacks, native versus post-commit errors, and savepoint and durability limits. The HTTP contract and example code below retain their exception-based choice.
 
 Result rollback also requires a registered `rollbackObserver` backed by native evidence. A sentinel or local session state is not proof of rollback. Missing capability rejects before the callback; missing or failed confirmation rejects with a native error or `TransactionRollbackUnconfirmedError`, never a normal Result. The shared contract above specifies registration helpers and supported configurations.
 
@@ -339,7 +339,7 @@ For a boundary that requires this capability, pass `{ requireAfterCommit: true }
 
 When hooks run, the old transaction scope is closed and execution is outside its ended ALS context. A fresh `current()` read does not return the old transaction handle, and a new transaction gets a fresh queue. Late registration into the closed queue is rejected. If the first hook fails, the remaining hooks still run in order. Any failure causes the outer call to reject with `AfterCommitError`, which extends `AggregateError`, but the database is already committed. Distinguish `readonly committed = true`, `results: readonly PromiseSettledResult<void>[]` containing every success and failure in FIFO order, and `errors` containing every failure. Do not label this a database rollback or retry the entire publication transaction. These errors, `AfterCommitCallback`, and `TransactionBoundaryOptions` are root exports of `@fluojs/prisma`; the latter exposes `readonly requireAfterCommit?: boolean`.
 
-This guarantee is limited to a successful in-process invocation of the owning boundary. It does not observe transactions opened directly by raw clients or commits in other wrappers or connections. It provides no crash recovery, network exactly-once delivery, distributed transaction, or outbox. Chapter 19's delivery ledger remains necessary, and Chapter 20 applies the hook to the limited use of cache invalidation. [Transaction Context](../../docs/architecture/transactions.md) owns the shared semantics, while the [package README](../../packages/prisma/README.md) owns the Prisma API.
+This guarantee is limited to a successful in-process invocation of the owning boundary. It does not observe transactions opened directly by raw clients or commits in other wrappers or connections. It provides no crash recovery, network exactly-once delivery, distributed transaction, or outbox. Chapter 19's delivery ledger remains necessary, and Chapter 20 applies the hook to the limited use of cache invalidation. [Transaction Context](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.md) owns the shared semantics, while the [package README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md) owns the Prisma API.
 
 ## Checking That It Remains One Operation Under Failure
 
@@ -522,15 +522,15 @@ We can now explain a publication result through a record consistent with the pos
 
 ## Supporting Implementations and Contracts
 
-- [Service boundary, nested call, shutdown, and status contracts](../../packages/prisma/README.md)
-- [Public exports](../../packages/prisma/src/index.ts)
-- [`Transaction` option and accessor resolution and standard decorator implementation](../../packages/prisma/src/transaction.ts)
-- [Asynchronous context, `current()`, and outer-boundary tracking implementation](../../packages/prisma/src/service.ts)
-- [Strict transactions and registration types](../../packages/prisma/src/types.ts)
-- [Integration tests for service, repository, and response ordering](../../packages/prisma/src/vertical-slice.test.ts)
-- [Decorator and nested-option rejection contract tests](../../packages/prisma/src/transaction-decorator.red.test.ts)
-- [Tests for active boundaries and disconnection order during shutdown](../../packages/prisma/src/shutdown-drain-status.test.ts)
-- [After-commit regression verification target](../../packages/prisma/src/after-commit.test.ts), [shared behavioral matrix verification target](../../tooling/governance/after-commit-contract.test.ts)
-- [Native Prisma verification fixture](../../packages/prisma/fixtures/after-commit/): consult a separate verification receipt for its environment and actual results. This chapter is not a record of that fixture passing.
+- [Service boundary, nested call, shutdown, and status contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md)
+- [Public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts)
+- [`Transaction` option and accessor resolution and standard decorator implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/transaction.ts)
+- [Asynchronous context, `current()`, and outer-boundary tracking implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts)
+- [Strict transactions and registration types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts)
+- [Integration tests for service, repository, and response ordering](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/vertical-slice.test.ts)
+- [Decorator and nested-option rejection contract tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/transaction-decorator.red.test.ts)
+- [Tests for active boundaries and disconnection order during shutdown](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/shutdown-drain-status.test.ts)
+- [After-commit regression verification target](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/after-commit.test.ts), [shared behavioral matrix verification target](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/tooling/governance/after-commit-contract.test.ts)
+- [Native Prisma verification fixture](https://github.com/fluojs/fluo/tree/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/fixtures/after-commit): consult a separate verification receipt for its environment and actual results. This chapter is not a record of that fixture passing.
 
 [Previous: Moving Posts from Memory to the Database](./ch10-prisma-persistence.md) - [Volume 1 Contents](./toc.md) - [Next: Keeping the List Fast as Posts Accumulate](./ch12-efficient-queries.md)

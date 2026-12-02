@@ -213,13 +213,13 @@ node --test .book-experiments/provider-normalization.test.js
 
 ## 근거 소스
 
-- [DI README: provider 형태와 공개 계약](../../packages/di/README.ko.md)
-- [DI 공개 export](../../packages/di/src/index.ts), [Provider와 NormalizedProvider 타입](../../packages/di/src/types.ts)
-- [정규화·토큰·전략·주입 검증 구현](../../packages/di/src/provider-normalization.ts)
-- [등록·교체·관찰 스냅샷 구현](../../packages/di/src/container.ts)
-- [잘못된 provider 입력 회귀 테스트](../../packages/di/src/provider-validation.test.ts)
-- [래퍼 불변성과 별칭·다중 등록 테스트](../../packages/di/src/container.test.ts)
-- [교체 호출의 원자성 회귀 테스트](../../packages/di/src/container-override-atomicity-regression.test.ts)
-- [core의 명시적 주입 데코레이터 계약](../../packages/core/README.ko.md), [구현](../../packages/core/src/decorators.ts)
+- [DI README: provider 형태와 공개 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/README.ko.md)
+- [DI 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/index.ts), [Provider와 NormalizedProvider 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/types.ts)
+- [정규화·토큰·전략·주입 검증 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/provider-normalization.ts)
+- [등록·교체·관찰 스냅샷 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.ts)
+- [잘못된 provider 입력 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/provider-validation.test.ts)
+- [래퍼 불변성과 별칭·다중 등록 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.test.ts)
+- [교체 호출의 원자성 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-override-atomicity-regression.test.ts)
+- [core의 명시적 주입 데코레이터 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md), [구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/decorators.ts)
 
 [이전 장](./ch04-custom-decorators.ko.md) · [3권 목차](./toc.ko.md) · [다음 장](./ch06-resolution-algorithms.ko.md)

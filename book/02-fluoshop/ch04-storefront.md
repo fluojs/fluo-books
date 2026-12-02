@@ -21,7 +21,7 @@ The first implementation uses server rendering, ordinary links, and a GET form. 
 Run the native GET selection exercise below unchanged. Later independent row
 work and search use background on the same `useForm`, not another route matcher
 or query cache. Try two searches and queue rows at `/catalog/background` in the
-executable [Vite example](../../examples/react-vite-ssr/README.md). This does not
+executable [Vite example](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/react-vite-ssr/README.md). This does not
 add cart persistence or payment to this chapter; queue/persistence rules remain app-owned.
 
 ```tsx
@@ -37,7 +37,7 @@ native form. GET/POST acknowledgements do not change URL/history; confirmed writ
 obtain a separate fresh HTTP approval of the current page. Never automatically
 replay a cancelled POST or infer failed persistence. The actual listener's
 started/release/cleaned barriers drive `tests/background-interactions.spec.ts`;
-the [form contract](../../docs/contracts/react-progressive-forms.md) owns lifecycle and native fallback.
+the [form contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-progressive-forms.md) owns lifecycle and native fallback.
 
 `@Router` and `@Path` from `@fluojs/react` express page intent on top of existing Fluo HTTP metadata. They do not generate routes automatically from filenames. You must explicitly register the class that owns `/products` and the module containing it. Existing middleware, guards, request scope, and conflict checks follow the HTTP runtime path as well.
 
@@ -537,11 +537,11 @@ Readers can now discover merchandise in their familiar blog, choose their size a
 
 ## Implementation References
 
-- [`@fluojs/react` README](../../packages/react/README.md), [public exports](../../packages/react/src/index.ts): HTTP-first pages, explicit server entries, and the boundary between rendering and hydration.
-- [React module implementation](../../packages/react/src/module.ts), [server entry options and implementation](../../packages/react/src/server-entry.ts), [rendering context and status handling](../../packages/react/src/render.ts): imports/providers/exports, status, and HTML response ownership.
-- [SSR dispatcher tests](../../packages/react/src/dispatcher-ssr.test.ts), [stream lifecycle tests](../../packages/react/src/render-stream-lifecycle.test.ts): Package evidence for actual HTTP paths and stream disposal.
-- [`@fluojs/react/vite` public exports](../../packages/react/src/vite.ts), [manifest tests](../../packages/react/src/vite.test.ts): Explicitly supplied asset manifests and diagnostics.
-- [`@fluojs/vite` README](../../packages/vite/README.md), [public exports](../../packages/vite/src/index.ts), [decorator plugin implementation](../../packages/vite/src/decorators-plugin.ts): `.ts` transformation, the Babel peer dependency, and the Vite/Vitest boundary.
+- [`@fluojs/react` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/README.md), [public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/index.ts): HTTP-first pages, explicit server entries, and the boundary between rendering and hydration.
+- [React module implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/module.ts), [server entry options and implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/server-entry.ts), [rendering context and status handling](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/render.ts): imports/providers/exports, status, and HTML response ownership.
+- [SSR dispatcher tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/dispatcher-ssr.test.ts), [stream lifecycle tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/render-stream-lifecycle.test.ts): Package evidence for actual HTTP paths and stream disposal.
+- [`@fluojs/react/vite` public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/vite.ts), [manifest tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/vite.test.ts): Explicitly supplied asset manifests and diagnostics.
+- [`@fluojs/vite` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/README.md), [public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/index.ts), [decorator plugin implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/decorators-plugin.ts): `.ts` transformation, the Babel peer dependency, and the Vite/Vitest boundary.
 - [Product and money implementation](./ch03-catalog-and-money.md), [shared editorial contracts](../EDITORIAL.md): Server authority over pricing and the current implementation stage.
 
 [Previous: Modeling a T-shirt as a Product](./ch03-catalog-and-money.md) - [Volume 2 Contents](./toc.md) - [Next: Why You Cannot Trust Cart Prices](./ch05-cart-and-pricing.md)
@@ -561,12 +561,12 @@ speculation cannot revoke a credentialed customer or supply protected content.
 Initial SSR fallback is also suppressed after explicit revocation. App-owned
 channel/player cleanup follows the existing session-aware React subtree, with real
 connection acknowledgement and close evidence rather than counters alone.
-Follow [session migration](../../docs/getting-started/migrate-react-session-composition.md).
+Follow [session migration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-react-session-composition.md).
 These scoped journeys do not claim the later product/soak acceptance of #3879/#3886.
 
 ## Progressive native HTTP forms
 
-The [progressive form contract](../../docs/contracts/react-progressive-forms.md) connects `useForm` in the existing
+The [progressive form contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-progressive-forms.md) connects `useForm` in the existing
 provider with root `ReactModule.formResult` through one native HTTP path. HTTP
 still owns DTO/guard/interceptor, request scope, status and errors; native
 POST/303/GET remains. Distinguish confirmed `saved` from a failed follow-up read,
@@ -635,7 +635,7 @@ When later adopting soft pages, connect the default component's JSON props to th
 generated registry and initial/soft decoders while retaining the build importer
 allowlist. Ordinary typecheck/build must run the existing `--check` first rather
 than hide stale output with automatic regeneration. The
-[type contract](../../docs/contracts/react-end-to-end-types.md) owns supported
+[type contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-end-to-end-types.md) owns supported
 limits. This is an option alongside the native GET exercise, not evidence of an
 executed journey or a saved cart.
 
@@ -648,5 +648,5 @@ Permission precedes destination HTTP and navigation form cancellation; only the
 current intent's stay/proceed controls have authority. Session revocation and
 native document-exit boundaries take priority over protection UI. See the
 [Volume 1 editor](../01-fluoblog/ch17-react-reading-and-writing.md#protect-unsaved-input-after-hydration)
-and [owning navigation contract](../../docs/contracts/react-navigation-payload.md#navigation-permission).
+and [owning navigation contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-navigation-payload.md#navigation-permission).
 Browsing is not being converted into a save-and-confirm application.

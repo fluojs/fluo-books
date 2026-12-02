@@ -4,7 +4,7 @@
 # Chapter 6. Request Data and DTO Validation
 
 <!-- fluo:docs-navigation:start -->
-> **Previous edition — foundations and application reference.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](../../docs/reference/package-surface.md) and [toolchain contract](../../docs/reference/toolchain-contract-matrix.md).
+> **Previous edition — foundations and application reference.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.md) and [toolchain contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.md).
 >
 > [This volume's topic index](./toc.md) · [Book hub](../README.md)
 
@@ -210,7 +210,7 @@ This is a meaningful upgrade for FluoBlog. The create route now has explicit rul
 
 At first, it is easy to write similar DTOs by hand, and that works in the beginning. But it quickly becomes repetitive and prone to mistakes. Helpers such as `PartialType`, `PickType`, and `OmitType` reduce duplication while preserving field-level validation metadata, so derived contracts can stay tied to one base DTO safely. Class-level validators are not copied onto subset or partial DTOs because they may depend on fields that were intentionally omitted or made optional.
 
-When migrating these DTOs from NestJS, review the explicit import rewrites and the different class-level rule semantics for subset, partial, and intersection helpers in the [NestJS migration map](../../docs/getting-started/migrate-from-nestjs.md#nested-dto-and-mapped-type-rewrites).
+When migrating these DTOs from NestJS, review the explicit import rewrites and the different class-level rule semantics for subset, partial, and intersection helpers in the [NestJS migration map](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-from-nestjs.md#nested-dto-and-mapped-type-rewrites).
 
 ### Creating Specific DTO Variations
 

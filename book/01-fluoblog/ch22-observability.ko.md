@@ -524,10 +524,10 @@ sum by (path) (rate(http_requests_total{method="GET",path=~"/posts/:id(/read)?"}
 
 ## 구현 근거
 
-- [Metrics 등록·Registry 소유권·endpoint 보호 계약](../../packages/metrics/README.ko.md)
-- [HTTP collector의 라벨·오류·측정 구간 구현](../../packages/metrics/src/http-metrics-middleware.ts)
-- [사용자 정의 collector 생성 API](../../packages/metrics/src/metrics-service.ts)
-- [실제 요청을 통한 scrape와 접근 실패 테스트](../../packages/metrics/src/metrics-module.request.test.ts)
-- [HTTP 관측과 correlation 계약](../../packages/http/README.ko.md)
-- [AccessLogEvent와 observer 구현](../../packages/http/src/access-log-observer.ts)
-- [상관관계·종료 결과·sink 대기 테스트](../../packages/http/src/access-log-observer.test.ts)
+- [Metrics 등록·Registry 소유권·endpoint 보호 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/metrics/README.ko.md)
+- [HTTP collector의 라벨·오류·측정 구간 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/metrics/src/http-metrics-middleware.ts)
+- [사용자 정의 collector 생성 API](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/metrics/src/metrics-service.ts)
+- [실제 요청을 통한 scrape와 접근 실패 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/metrics/src/metrics-module.request.test.ts)
+- [HTTP 관측과 correlation 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.ko.md)
+- [AccessLogEvent와 observer 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/access-log-observer.ts)
+- [상관관계·종료 결과·sink 대기 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/access-log-observer.test.ts)

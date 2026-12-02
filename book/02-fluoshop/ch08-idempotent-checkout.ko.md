@@ -492,11 +492,11 @@ export async function probeCheckout(
 
 ## 근거와 이어 읽기
 
-- [HTTP 공개 API와 헤더 형태 보존](../../packages/http/README.ko.md)
-- [HTTP 공개 export](../../packages/http/src/index.portable.ts), [Principal과 RequestContext 타입](../../packages/http/src/types.ts)
-- [HTTP 오류 생성자와 직렬화](../../packages/http/src/exceptions.ts), [헤더 helper 계약 테스트](../../packages/http/src/header-helpers.test.ts)
-- [Prisma facade, strict 모드, 트랜잭션 옵션](../../packages/prisma/README.ko.md)
-- [트랜잭션 구현](../../packages/prisma/src/service.ts), [모듈·트랜잭션 계약 테스트](../../packages/prisma/src/module.test.ts)
+- [HTTP 공개 API와 헤더 형태 보존](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.ko.md)
+- [HTTP 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/index.portable.ts), [Principal과 RequestContext 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/types.ts)
+- [HTTP 오류 생성자와 직렬화](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts), [헤더 helper 계약 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/header-helpers.test.ts)
+- [Prisma facade, strict 모드, 트랜잭션 옵션](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)
+- [트랜잭션 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts), [모듈·트랜잭션 계약 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.test.ts)
 - [가격 견적과 지문](./ch05-cart-and-pricing.ko.md), [재고 예약과 롤백](./ch07-inventory-concurrency.ko.md)
 
 [이전: 마지막 티셔츠를 두 사람이 구매한다면](./ch07-inventory-concurrency.ko.md) · [2권 목차](./toc.ko.md) · [다음: 결제사를 애플리케이션 밖에 두기](./ch09-payment-boundary.ko.md)

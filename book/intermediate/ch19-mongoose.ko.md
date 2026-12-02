@@ -5,7 +5,7 @@
 # Chapter 19. MongoDB and Mongoose
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -197,9 +197,9 @@ await this.conn.transaction(async () => {
 
 ## 19.6 FluoShop Context: Product Catalog Persistence
 
-반환값 기반 거절은 [Mongoose의 타입 지정 예제](../../packages/mongoose/README.ko.md#반환값으로-롤백-선택)처럼 기존 Fluo boundary의 `shouldRollback`으로 opt-in합니다. 전역 Result 형태나 새 native 옵션은 없습니다. 루트 실패는 native rollback·cleanup 성공 뒤 같은 값을 반환합니다. 중첩 실패는 원래 값을 반환하되 owner를 sticky rollback-only로 만들고, 루트도 자기 결과를 거부하지 않으면 첫 중첩 실패값을 담은 `TransactionRollbackOnlyError`로 끝납니다. 미지원 경계의 `TransactionRollbackCapabilityError`는 callback 전에 발생하며 native 오류를 가리지 않습니다.
+반환값 기반 거절은 [Mongoose의 타입 지정 예제](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/mongoose/README.ko.md#반환값으로-롤백-선택)처럼 기존 Fluo boundary의 `shouldRollback`으로 opt-in합니다. 전역 Result 형태나 새 native 옵션은 없습니다. 루트 실패는 native rollback·cleanup 성공 뒤 같은 값을 반환합니다. 중첩 실패는 원래 값을 반환하되 owner를 sticky rollback-only로 만들고, 루트도 자기 결과를 거부하지 않으면 첫 중첩 실패값을 담은 `TransactionRollbackOnlyError`로 끝납니다. 미지원 경계의 `TransactionRollbackCapabilityError`는 callback 전에 발생하며 native 오류를 가리지 않습니다.
 
-잡힌 일반 중첩 예외는 기존 commit/hook 동작을 유지하지만 opt-in rollback은 모든 hook을 버립니다. native callback retry는 새 owner로 시작하므로 이전 실패값·rollback-only를 넘기지 않습니다. post-commit 오류와의 구분 및 raw 외부 transaction·Redis `MULTI/EXEC`·savepoint·durability 한계는 [공유 owner 계약](../../docs/architecture/transactions.ko.md#반환값-기반-롤백)을 따릅니다.
+잡힌 일반 중첩 예외는 기존 commit/hook 동작을 유지하지만 opt-in rollback은 모든 hook을 버립니다. native callback retry는 새 owner로 시작하므로 이전 실패값·rollback-only를 넘기지 않습니다. post-commit 오류와의 구분 및 raw 외부 transaction·Redis `MULTI/EXEC`·savepoint·durability 한계는 [공유 owner 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md#반환값-기반-롤백)을 따릅니다.
 
 Result rollback에는 native 증거에 기반한 `rollbackObserver` 등록도 필요합니다. Sentinel이나 local session 상태는 rollback 성공 증거가 아닙니다. Capability가 없으면 callback 전에 거부하고, 확인이 누락되거나 실패하면 native 오류 또는 `TransactionRollbackUnconfirmedError`를 던지며 정상 Result로 바꾸지 않습니다. 구체적인 등록 helper와 지원 범위는 위 공유 계약을 따릅니다.
 
@@ -212,7 +212,7 @@ Result rollback에는 native 증거에 기반한 `rollbackObserver` 등록도 �
 
 수동 세션 경로의 hook이 등록되었거나 `requireAfterCommit: true`로 opt-in한 소유 경계(중첩 `requestTransaction`에서 요구한 경우 포함)에서 커밋이 확인된 뒤 `endSession()`이 실패하면 종료된 ALS 밖에서 모든 훅을 시도한 뒤 루트 export인 `AfterCommitCleanupError`로 보고합니다. `AggregateError`를 직접 확장하며 `AfterCommitError`의 하위 클래스가 아니므로 `instanceof AfterCommitError`와 별도 분기로 처리해야 합니다. `committed`는 `true`, `cause`는 정리 실패, `results`는 훅 결과만 담은 FIFO 배열입니다. `errors`에는 정리 실패가 먼저, 실패한 훅의 이유들이 등록 순서대로 뒤따릅니다. 정리 실패도 이미 커밋된 DB 쓰기의 재시도나 rollback·abort 사유가 아닙니다. Hook도 없고 `requireAfterCommit`도 요구하지 않은 기존 경계는 원래 cleanup 오류 identity와 no-hook request cancellation 계약을 보존합니다.
 
-위 설명은 [공통 트랜잭션 계약](../../docs/architecture/transactions.ko.md)과 [Mongoose API](../../packages/mongoose/README.ko.md)에서 파생됩니다. [after-commit 테스트](../../packages/mongoose/src/after-commit.test.ts)는 검증 대상이며 이 장의 예제 실행 결과가 아닙니다. 현재 제품 적용은 [리뷰 비교 실습](../02-fluoshop/ch26-mongoose-lab.ko.md)을 참고하세요.
+위 설명은 [공통 트랜잭션 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md)과 [Mongoose API](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/mongoose/README.ko.md)에서 파생됩니다. [after-commit 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/mongoose/src/after-commit.test.ts)는 검증 대상이며 이 장의 예제 실행 결과가 아닙니다. 현재 제품 적용은 [리뷰 비교 실습](../02-fluoshop/ch26-mongoose-lab.ko.md)을 참고하세요.
 
 FluoShop에서는 제품 유형에 따라 속성이 크게 달라질 수 있는 카탈로그 데이터에 MongoDB를 사용합니다. 전자제품, 의류, 디지털 상품처럼 서로 다른 형태의 문서를 같은 도메인 안에서 다뤄야 하기 때문입니다.
 

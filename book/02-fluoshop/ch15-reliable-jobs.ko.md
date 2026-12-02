@@ -324,12 +324,12 @@ expect(second.body).toBe(first.body);
 
 ## 구현 근거
 
-- [Queue 등록·producer·재시도·데드 레터 계약](../../packages/queue/README.ko.md)
-- [Queue 공개 export](../../packages/queue/src/index.ts), [worker와 enqueue 옵션](../../packages/queue/src/types.ts)
-- [JSON 직렬화·job ID·worker 실행 구현](../../packages/queue/src/service.ts)
-- [발견·재시도 옵션·중복 키 계약 테스트](../../packages/queue/src/module.test.ts)
-- [데드 레터 읽기와 보존 구현](../../packages/queue/src/dead-letter-manager.ts), [조회 테스트](../../packages/queue/src/dead-letter-manager.test.ts)
-- [Redis 등록과 연결 소유권](../../packages/redis/README.ko.md), [공개 export](../../packages/redis/src/index.ts)
-- [Outbox에서 Inbox·요청으로 넘기는 트랜잭션](./ch14-outbox-and-inbox.ko.md), [Cron의 발견과 종료 계약](../../packages/cron/README.ko.md)
+- [Queue 등록·producer·재시도·데드 레터 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/README.ko.md)
+- [Queue 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/index.ts), [worker와 enqueue 옵션](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/types.ts)
+- [JSON 직렬화·job ID·worker 실행 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/service.ts)
+- [발견·재시도 옵션·중복 키 계약 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/module.test.ts)
+- [데드 레터 읽기와 보존 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/dead-letter-manager.ts), [조회 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/dead-letter-manager.test.ts)
+- [Redis 등록과 연결 소유권](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/src/index.ts)
+- [Outbox에서 Inbox·요청으로 넘기는 트랜잭션](./ch14-outbox-and-inbox.ko.md), [Cron의 발견과 종료 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cron/README.ko.md)
 
 [이전: 저장은 됐는데 이벤트가 사라졌다면](./ch14-outbox-and-inbox.ko.md) · [2권 목차](./toc.ko.md) · [다음: 쓰기 모델과 조회 모델의 요구가 달라지다](./ch16-cqrs-projections.ko.md)

@@ -295,14 +295,14 @@ NATS를 검토한다면 현재 adapter가 request/reply와 publish를 연결할 
 
 세 실험은 각각 실제 loopback TCP, RabbitMQ 협력자 대역, Redis Pub/Sub client 대역을 사용한다. 후자의 두 실험은 외부 브로커를 띄우지 않는다. Kafka·NATS·Redis Streams·MQTT·gRPC의 실제 연결·장애 복구·처리량은 이 원고에서 실행했다고 주장하지 않는다.
 
-- [transport 기능·완료·소유권 매트릭스](../../packages/microservices/README.ko.md)
-- [공개 facade와 transport 타입](../../packages/microservices/src/types.ts)
-- [TCP 구현](../../packages/microservices/src/transports/tcp-transport.ts) · [TCP 실험 근거 테스트](../../packages/microservices/src/transports/tcp-transport.test.ts)
-- [RabbitMQ 구현](../../packages/microservices/src/transports/rabbitmq-transport.ts) · [RabbitMQ 완료·종료 테스트](../../packages/microservices/src/transports/rabbitmq-transport.test.ts)
-- [Redis Pub/Sub 구현](../../packages/microservices/src/transports/redis-transport.ts) · [Pub/Sub 테스트](../../packages/microservices/src/transports/redis-transport.test.ts)
-- [Redis Streams 복구·retention 구현](../../packages/microservices/src/transports/redis-streams-transport.ts)
-- [NATS 구현](../../packages/microservices/src/transports/nats-transport.ts) · [Kafka 구현](../../packages/microservices/src/transports/kafka-transport.ts)
-- [MQTT 구현](../../packages/microservices/src/transports/mqtt-transport.ts) · [gRPC 구현](../../packages/microservices/src/transports/grpc-transport.ts)
-- [microservice lifecycle 회귀 테스트](../../packages/microservices/src/lifecycle-regression.test.ts)
+- [transport 기능·완료·소유권 매트릭스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/README.ko.md)
+- [공개 facade와 transport 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/types.ts)
+- [TCP 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/tcp-transport.ts) · [TCP 실험 근거 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/tcp-transport.test.ts)
+- [RabbitMQ 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/rabbitmq-transport.ts) · [RabbitMQ 완료·종료 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/rabbitmq-transport.test.ts)
+- [Redis Pub/Sub 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/redis-transport.ts) · [Pub/Sub 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/redis-transport.test.ts)
+- [Redis Streams 복구·retention 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/redis-streams-transport.ts)
+- [NATS 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/nats-transport.ts) · [Kafka 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/kafka-transport.ts)
+- [MQTT 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/mqtt-transport.ts) · [gRPC 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/grpc-transport.ts)
+- [microservice lifecycle 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/lifecycle-regression.test.ts)
 
 [이전 장](./ch23-extract-fulfillment.ko.md) · [2권 목차](./toc.ko.md) · [다음 장](./ch25-drizzle-lab.ko.md)

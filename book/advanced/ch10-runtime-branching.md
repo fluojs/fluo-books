@@ -4,7 +4,7 @@
 # Chapter 10. Runtime Branching: Node vs Web vs Edge
 
 <!-- fluo:docs-navigation:start -->
-> **Previous edition — framework and contributor internals.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](../../docs/reference/package-surface.md) and [toolchain contract](../../docs/reference/toolchain-contract-matrix.md).
+> **Previous edition — framework and contributor internals.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.md) and [toolchain contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.md).
 >
 > [This volume's topic index](./toc.md) · [Book hub](../README.md)
 
@@ -177,7 +177,7 @@ export { APPLICATION_LOGGER, PLATFORM_SHELL } from './tokens.js';
 export * from './types.js';
 ```
 
-The root barrel deliberately omits `renderRuntimeDiagnosticsMermaid()`: it remains an internal implementation detail in `path:packages/runtime/src/health/diagnostics.ts`. Consumers that need Mermaid graph rendering should use the public [`@fluojs/studio` diagnostics contract](../../packages/studio/README.md), not a root runtime import.
+The root barrel deliberately omits `renderRuntimeDiagnosticsMermaid()`: it remains an internal implementation detail in `path:packages/runtime/src/health/diagnostics.ts`. Consumers that need Mermaid graph rendering should use the public [`@fluojs/studio` diagnostics contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/studio/README.md), not a root runtime import.
 
 The shared `UploadedFile` contract keeps multipart payload bytes runtime-neutral as `Uint8Array`. Web adapters therefore do not need the Node.js `Buffer` global; Node-only application code that needs Buffer-specific APIs should convert explicitly with `Buffer.from(file.buffer)` at that boundary.
 
@@ -540,7 +540,7 @@ const app = await FluoFactory.create(AppModule, {
 await app.listen();
 ```
 
-The first excerpt is the static creation method on the existing class. It owns port/body defaults and validation, compression/multipart forwarding, and the actual constructor call rather than calling another creation factory. The following is the current recommended application recipe. `shutdownTimeoutMs: 10_000` is the Node adapter's request-drain bound, while `createNodeShutdownSignalRegistration()` has a separate 30-second host force-exit bound by default. The public constructor and instance lifecycle remain, preserving DI tokens and `instanceof`. The [migration guide](../../docs/getting-started/migrate-node-adapter-create.md) explains removed imports and option migration.
+The first excerpt is the static creation method on the existing class. It owns port/body defaults and validation, compression/multipart forwarding, and the actual constructor call rather than calling another creation factory. The following is the current recommended application recipe. `shutdownTimeoutMs: 10_000` is the Node adapter's request-drain bound, while `createNodeShutdownSignalRegistration()` has a separate 30-second host force-exit bound by default. The public constructor and instance lifecycle remain, preserving DI tokens and `instanceof`. The [migration guide](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-node-adapter-create.md) explains removed imports and option migration.
 
 The tests explain the intended public contract. `path:packages/platform-nodejs/src/node/node.test.ts:16-32` shows that the adapter's default port is `3000`, not `process.env.PORT`. This is also an explicitness choice. It prevents Node-specific convenience from silently pulling in ambient process configuration.
 

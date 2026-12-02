@@ -287,14 +287,14 @@ The product's assembly boundary now has a readable structure. While retaining th
 
 ## Source References
 
-- [Core README: modules, globals, and explicit injection](../../packages/core/README.md), [public exports](../../packages/core/src/index.ts)
-- [Decorators that record module metadata](../../packages/core/src/decorators.ts)
-- [Runtime README: compilation, cache, and context contracts](../../packages/runtime/README.md), [public exports](../../packages/runtime/src/index.ts)
-- [Module traversal, visibility, export validation, and cache implementation](../../packages/runtime/src/module-graph.ts)
-- [Bootstrap and effective provider selection](../../packages/runtime/src/bootstrap.ts), [module and compilation result types](../../packages/runtime/src/types.ts)
-- [Visibility regression tests for hidden alias targets](../../packages/runtime/src/module-graph-alias-visibility.test.ts)
-- [Tests for provider validation before compilation](../../packages/runtime/src/module-graph-provider-validation.test.ts)
-- [Tests for compilation caching, isolation, and metadata changes](../../packages/runtime/src/module-graph.test.ts)
-- [Shared provider normalization implementation](../../packages/di/src/provider-normalization.ts)
+- [Core README: modules, globals, and explicit injection](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.md), [public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts)
+- [Decorators that record module metadata](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/decorators.ts)
+- [Runtime README: compilation, cache, and context contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.md), [public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/index.ts)
+- [Module traversal, visibility, export validation, and cache implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/module-graph.ts)
+- [Bootstrap and effective provider selection](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/bootstrap.ts), [module and compilation result types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/types.ts)
+- [Visibility regression tests for hidden alias targets](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/module-graph-alias-visibility.test.ts)
+- [Tests for provider validation before compilation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/module-graph-provider-validation.test.ts)
+- [Tests for compilation caching, isolation, and metadata changes](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/module-graph.test.ts)
+- [Shared provider normalization implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/provider-normalization.ts)
 
 [Previous Chapter](./ch07-scopes-and-disposal.md) | [Volume 3 Contents](./toc.md) | [Next Chapter](./ch09-bootstrap-and-rollback.md)

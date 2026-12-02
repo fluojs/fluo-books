@@ -87,7 +87,7 @@ export class ProductCards {
 }
 ```
 
-Here, reads and writes are separate rather than using `remember()`. Direct `get`/`set` and `remember` with its default `'throw'` policy propagate store failures. Catching the entire `remember()` call and querying the DB again can misclassify an original DB error as a cache failure, or query the DB twice when the query succeeded and only the cache write failed. [Opt-in `rememberCacheErrors: 'bypass'`](../../packages/cache-manager/README.md#remember-store-error-policy) bypasses only store failures while retaining same-instance loader coalescing and invalidation. The code above proceeds to the source when only the cache fails, while propagating source query failures unchanged. The application contract for `CacheFailures.record()` is a local counter update that does not throw. Instrumentation must not become a new dependency whose failure breaks the query.
+Here, reads and writes are separate rather than using `remember()`. Direct `get`/`set` and `remember` with its default `'throw'` policy propagate store failures. Catching the entire `remember()` call and querying the DB again can misclassify an original DB error as a cache failure, or query the DB twice when the query succeeded and only the cache write failed. [Opt-in `rememberCacheErrors: 'bypass'`](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/README.md#remember-store-error-policy) bypasses only store failures while retaining same-instance loader coalescing and invalidation. The code above proceeds to the source when only the cache fails, while propagating source query failures unchanged. The application contract for `CacheFailures.record()` is a local counter update that does not throw. Instrumentation must not become a new dependency whose failure breaks the query.
 
 A cache miss is `undefined`, while a product absent from the source is `null`. This first implementation does not cache missing products. To use caching against attacks involving nonexistent SKUs, decide on a separate short-lived negative-cache policy and a limit on the number of inputs. This implementation also does not coalesce concurrent misses. Within one process, `remember()` coalesces in-flight loaders for the same key, but it is not a distributed lock that combines loaders across instances. Measure DB load first, and add coalescing if needed while retaining the distinction between failures.
 
@@ -224,7 +224,7 @@ If even product descriptions must update immediately, you can combine immutable 
 
 ## Decide Inventory Through an Atomic Write
 
-[`CacheService.update`](../../packages/cache-manager/README.md#atomic-updates) atomically mutates one cache value with a pure reducer, replacing an application's key queue. However, do not move the product-card query's database I/O into that reducer. A reducer that can rerun on conflict owns neither origin loading nor order side effects, and does not combine a PostgreSQL commit with a cache commit. Explicit Redis atomic opt-in does not make `remember` a distributed loader or automatically fence the late `set` above. [Volume 1's queue-free experiment](../01-fluoblog/ch20-caching.md#updating-one-cache-value-without-a-key-queue) is cache-only arithmetic; inventory reservation in this chapter remains the responsibility of the database transaction below.
+[`CacheService.update`](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/README.md#atomic-updates) atomically mutates one cache value with a pure reducer, replacing an application's key queue. However, do not move the product-card query's database I/O into that reducer. A reducer that can rerun on conflict owns neither origin loading nor order side effects, and does not combine a PostgreSQL commit with a cache commit. Explicit Redis atomic opt-in does not make `remember` a distributed loader or automatically fence the late `set` above. [Volume 1's queue-free experiment](../01-fluoblog/ch20-caching.md#updating-one-cache-value-without-a-key-queue) is cache-only arithmetic; inventory reservation in this chapter remains the responsibility of the database transaction below.
 
 Even when a product page says "in stock," that is guidance. The conditional update in the existing `InventoryModule` grants the final right to purchase. The following SQL is the **core statement of a PostgreSQL transaction using the existing Stock model**. `Stock.available` is the quantity available for reservation; we do not introduce a separate `reserved` total column or a second inventory table. `$1` is the validated positive integer quantity, and `$2` is the SKU confirmed by the server.
 
@@ -254,13 +254,13 @@ FluoShop now serves product guidance quickly while leaving decisions about money
 
 The files in this chapter are implementations and experiments for readers to apply to `fluo-blog`. They do not imply that the repository's `examples/fluo-blog` contains a complete shop and inventory DB. Redis connectivity, concurrent PostgreSQL reservations, and the full HTTP purchase flow must be run separately in the required environments. Do not read the manuscript's expected results as records of successful live integration.
 
-- [Cache README: TTL, Keys, Ownership, and Observation Contracts](../../packages/cache-manager/README.md)
-- [CacheService: In-Flight Loaders, Deletion, and Shutdown Implementation](../../packages/cache-manager/src/service.ts)
-- [Cache Store Concurrency Tests](../../packages/cache-manager/src/cache-service.concurrency.test.ts)
-- [RedisStore: JSON, Expiration, and Namespace Implementation](../../packages/cache-manager/src/stores/redis-store.ts)
-- [Redis README: Named Registration and Lifecycle](../../packages/redis/README.md)
-- [RedisService: Codecs and TTL in Seconds](../../packages/redis/src/redis-service.ts)
-- [Redis Module Registration Tests](../../packages/redis/src/module.test.ts)
-- [Shared contract for post-commit work](../../docs/architecture/transactions.md), [Prisma API](../../packages/prisma/README.md), [after-commit regression verification target](../../packages/prisma/src/after-commit.test.ts)
+- [Cache README: TTL, Keys, Ownership, and Observation Contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/README.md)
+- [CacheService: In-Flight Loaders, Deletion, and Shutdown Implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/service.ts)
+- [Cache Store Concurrency Tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/cache-service.concurrency.test.ts)
+- [RedisStore: JSON, Expiration, and Namespace Implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/stores/redis-store.ts)
+- [Redis README: Named Registration and Lifecycle](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/README.md)
+- [RedisService: Codecs and TTL in Seconds](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/src/redis-service.ts)
+- [Redis Module Registration Tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/src/module.test.ts)
+- [Shared contract for post-commit work](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.md), [Prisma API](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md), [after-commit regression verification target](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/after-commit.test.ts)
 
 [Previous Chapter](./ch20-graphql-dashboard.md) - [Volume 2 Contents](./toc.md) - [Next Chapter](./ch22-international-commerce.md)

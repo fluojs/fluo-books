@@ -315,12 +315,12 @@ SSE처럼 종료 시점이 정해지지 않은 요청이 있으면 host shutdown
 
 ## 소스와 확인 근거
 
-- [HTTP README의 SSE·취소 계약](../../packages/http/README.ko.md), [공통 stream·request 타입](../../packages/http/src/types.ts)
-- [SseResponse와 frame encoder](../../packages/http/src/context/sse.ts), [managed SSE dispatcher](../../packages/http/src/dispatch/dispatcher.ts)
-- [backpressure 취소 회귀 테스트](../../packages/http/src/dispatch/dispatcher-sse-backpressure-cancellation.test.ts), [일반 요청 취소 테스트](../../packages/http/src/dispatch/dispatcher-cancellation.test.ts)
-- [수동 SSE lifecycle 테스트](../../packages/http/src/dispatch/dispatcher-manual-sse-lifecycle.test.ts)
-- [runtime README](../../packages/runtime/README.ko.md), [abort helper](../../packages/runtime/src/abort.ts), [abort 테스트](../../packages/runtime/src/abort.test.ts)
-- [active request 추적](../../packages/runtime/src/request-transaction.ts), [Web response와 completion 경계](../../packages/runtime/src/web.ts)
-- [multipart 구현](../../packages/runtime/src/multipart.ts), [HTTP runtime 계약](../../docs/architecture/http-runtime.ko.md)
+- [HTTP README의 SSE·취소 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.ko.md), [공통 stream·request 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/types.ts)
+- [SseResponse와 frame encoder](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/context/sse.ts), [managed SSE dispatcher](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher.ts)
+- [backpressure 취소 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher-sse-backpressure-cancellation.test.ts), [일반 요청 취소 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher-cancellation.test.ts)
+- [수동 SSE lifecycle 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher-manual-sse-lifecycle.test.ts)
+- [runtime README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.ko.md), [abort helper](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/abort.ts), [abort 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/abort.test.ts)
+- [active request 추적](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/request-transaction.ts), [Web response와 completion 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/web.ts)
+- [multipart 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/multipart.ts), [HTTP runtime 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/http-runtime.ko.md)
 
 확인 근거는 현재 소스와 관련 테스트다. 본문 fixture 실행, 실제 네트워크 단절, 프록시 동작, host별 drain, 업로드 저장소 cleanup은 이 원고 작업에서 통과했다고 주장하는 범위가 아니다.

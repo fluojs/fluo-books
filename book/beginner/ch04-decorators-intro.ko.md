@@ -4,7 +4,7 @@
 # Chapter 4. Introduction to TC39 Stage 3 Decorators
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -28,7 +28,7 @@ Part 0는 모듈과 프로바이더보다 한 층 더 아래로 내려가며 마
 
 빈 괄호는 factory 호출이며 bare decorator 문법이 아닙니다. `Module()`의 기본값은 `{}`지만
 `Inject()`는 계속 명시적 빈 token override이고 `Scope(scope)`의 lifetime은 필수입니다.
-[165개 API 기본값 조사](../../docs/reference/decorator-defaults.ko.md)는 새 편의 15개와
+[165개 API 기본값 조사](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/decorator-defaults.ko.md)는 새 편의 15개와
 `UseAuth(strategyName)` 등 계약을 유지한 150개를 구분합니다.
 
 시작은 가장 단순한 질문에서 출발하는 편이 좋습니다. 처음에는 데코레이터를 클래스나 클래스 멤버에 동작 또는 메타데이터 관련 의도를 부여하는 함수 기반 메커니즘으로 이해하면 됩니다. 여기에서 가장 중요한 단어는 **의도(intent)**이며, 데코레이터는 코드가 애플리케이션 안에서 어떤 역할을 하는지 가까운 위치에 드러내 줍니다.

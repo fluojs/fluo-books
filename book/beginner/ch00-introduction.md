@@ -4,7 +4,7 @@
 # Chapter 0. Welcome to fluo: The Standard-First Framework
 
 <!-- fluo:docs-navigation:start -->
-> **Previous edition — foundations and application reference.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](../../docs/reference/package-surface.md) and [toolchain contract](../../docs/reference/toolchain-contract-matrix.md).
+> **Previous edition — foundations and application reference.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.md) and [toolchain contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.md).
 >
 > [This volume's topic index](./toc.md) · [Book hub](../README.md)
 
@@ -28,13 +28,13 @@ As a result, the framework can be summarized like this.
 
 ## Why This Book?
 
-The [current tutorial](../../apps/docs/content/docs/tutorial/index.mdx) connects app creation, a first route, dependency injection, validation/errors, and testing into one course. The Book supplements that course with concepts and design **reasoning** rather than competing with it. You do not need to install or implement every feature in chapter order.
+The [current tutorial](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/index.mdx) connects app creation, a first route, dependency injection, validation/errors, and testing into one course. The Book supplements that course with concepts and design **reasoning** rather than competing with it. You do not need to install or implement every feature in chapter order.
 
 ## The FluoBlog Project
 
 **FluoBlog** in the older chapters illustrates modules, HTTP, persistence, authentication, caching, and observability. Its version labels do not map to the new tutorial's checkpoints. Reading the entire Book does not guarantee a completed production app.
 
-Use [`examples/fluo-blog`](../../examples/fluo-blog) and the current tutorial for the runnable beginner example. Choose extensions such as Prisma, JWT, and Redis according to your application needs after reading the relevant chapter and current package contract.
+Use [`examples/fluo-blog`](https://github.com/fluojs/fluo/tree/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/fluo-blog) and the current tutorial for the runnable beginner example. Choose extensions such as Prisma, JWT, and Redis according to your application needs after reading the relevant chapter and current package contract.
 
 ## Prerequisites
 
@@ -72,7 +72,7 @@ fluo avoids the "lock-in" effect that comes from frameworks that invent propriet
 
 ### Your Journey Starts Here
 
-Start your first run with [Create an app](../../apps/docs/content/docs/tutorial/create-app.mdx). Use the topic groups below when you want more conceptual detail.
+Start your first run with [Create an app](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/create-app.mdx). Use the topic groups below when you want more conceptual detail.
 
 ## How to Read This Book
 
@@ -80,11 +80,11 @@ The six existing parts and chapter URLs remain available as foundations and opti
 
 ### Part 0. Getting Started
 
-**Foundations**: Chapters 1–4 explain design philosophy, CLI structure, modules/providers, and Standard Decorators. Follow [Create an app](../../apps/docs/content/docs/tutorial/create-app.mdx) for current project creation instructions.
+**Foundations**: Chapters 1–4 explain design philosophy, CLI structure, modules/providers, and Standard Decorators. Follow [Create an app](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/create-app.mdx) for current project creation instructions.
 
 ### Part 1. Building the HTTP API
 
-**HTTP reference**: Chapters 5–10 cover routing, validation, serialization, exceptions, guards/interceptors, and OpenAPI. Practice the [first route](../../apps/docs/content/docs/tutorial/first-route.mdx) and [validation/errors](../../apps/docs/content/docs/tutorial/validation-errors.mdx) first, then consult the explanations you need.
+**HTTP reference**: Chapters 5–10 cover routing, validation, serialization, exceptions, guards/interceptors, and OpenAPI. Practice the [first route](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/first-route.mdx) and [validation/errors](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/validation-errors.mdx) first, then consult the explanations you need.
 
 ### Part 2. Configuration and Data
 
@@ -100,14 +100,14 @@ The six existing parts and chapter URLs remain available as foundations and opti
 
 ### Part 5. Testing and Completion
 
-**Testing and deployment reference**: Chapters 20–21 supplement tests and operational checks. Do not postpone testing until the end; verify checkpoints in the current tutorial's [testing step](../../apps/docs/content/docs/tutorial/testing.mdx).
+**Testing and deployment reference**: Chapters 20–21 supplement tests and operational checks. Do not postpone testing until the end; verify checkpoints in the current tutorial's [testing step](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/testing.mdx).
 
 ## Using the Code Examples
 
 Book snippets are excerpts that explain a topic. Do not assume that code across different chapters has been verified cumulatively as one application.
 
-- **Beginner practice**: Use the current tutorial and checkpoints in [`examples/fluo-blog`](../../examples/fluo-blog).
-- **Other examples**: Check each example's runnable scope in the [example catalog](../../examples/README.md). `examples/` is not a collection of completed stages for every Book chapter.
+- **Beginner practice**: Use the current tutorial and checkpoints in [`examples/fluo-blog`](https://github.com/fluojs/fluo/tree/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/fluo-blog).
+- **Other examples**: Check each example's runnable scope in the [example catalog](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/README.md). `examples/` is not a collection of completed stages for every Book chapter.
 - **Applying a feature**: Read its package README and behavioral contract, then test it in your app. Chapter `packages` and `project-state` metadata remain intact, but are not execution certifications.
 
 ## Community and Support
@@ -148,7 +148,7 @@ node --version
 
 ## Let's Begin
 
-Go to the [current tutorial](../../apps/docs/content/docs/tutorial/index.mdx) for practice, or the [topic index](./toc.md) for conceptual reading.
+Go to the [current tutorial](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/index.mdx) for practice, or the [topic index](./toc.md) for conceptual reading.
 
 ### A Note on the "Standard-First" Approach
 When we say "Standard-First," it is also a standard for long-term technical choices. As you learn fluo, you also learn the official JavaScript Decorator API. Even if you later move to another tool or language, the patterns you learn here, including Dependency Injection, modularization, and explicit configuration, apply broadly.
@@ -162,8 +162,8 @@ fluo chooses a different path. It follows the principle that **explicit is bette
 
 ### Preparing Your Workspace
 
-Follow the Node.js 24, Fastify, and pnpm setup in [Create an app](../../apps/docs/content/docs/tutorial/create-app.mdx). You do not need a second FluoBlog project for the Book.
+Follow the Node.js 24, Fastify, and pnpm setup in [Create an app](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/create-app.mdx). You do not need a second FluoBlog project for the Book.
 
 ### Roadmap for the First 5 Chapters
 
-Chapters 1–5 are foundation references for philosophy, CLI, modules, decorators, and controllers. Select a chapter while working through the current [dependency injection](../../apps/docs/content/docs/tutorial/dependency-injection.mdx) or [first route](../../apps/docs/content/docs/tutorial/first-route.mdx) step.
+Chapters 1–5 are foundation references for philosophy, CLI, modules, decorators, and controllers. Select a chapter while working through the current [dependency injection](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/dependency-injection.mdx) or [first route](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/first-route.mdx) step.

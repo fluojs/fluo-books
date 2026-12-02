@@ -664,9 +664,9 @@ Saga 안에서 같은 provider가 담당하는 다른 사건을 발행하면 이
 ## 근거와 더 확인할 실험
 
 - [공유 구현 경계](../EDITORIAL.ko.md): `BlogDatabaseModule`, 결제 원장, 예약 소비, 주문 전이 감사와 버전의 연속성.
-- [CQRS 사용 및 Saga 계약](../../packages/cqrs/README.ko.md): singleton 탐색, 사건 복사, 파이프라인 순서, 종료 계약.
-- [공개 export](../../packages/cqrs/src/index.ts)와 [메시지·문맥 타입](../../packages/cqrs/src/types.ts): 이 장의 등록 및 주입 표면.
-- [CQRS event bus 구현](../../packages/cqrs/src/buses/event-bus.ts): 발행 순서와 진행 중 작업 추적.
-- [Saga FIFO 회귀 테스트](../../packages/cqrs/src/saga-fifo-contract.test.ts): 외부 발행과 중첩 후속 실행의 순서.
-- [토폴로지 회귀 테스트](../../packages/cqrs/src/dispatch-topology-contract.test.ts): 순환 감지와 opaque 문맥.
-- [종료 제한 시간 테스트](../../packages/cqrs/src/shutdown-deadline-contract.test.ts): 종료 대기의 실제 범위. 이 테스트들을 이번 집필에서 재실행한 것은 아니다.
+- [CQRS 사용 및 Saga 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/README.ko.md): singleton 탐색, 사건 복사, 파이프라인 순서, 종료 계약.
+- [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/index.ts)와 [메시지·문맥 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/types.ts): 이 장의 등록 및 주입 표면.
+- [CQRS event bus 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/buses/event-bus.ts): 발행 순서와 진행 중 작업 추적.
+- [Saga FIFO 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/saga-fifo-contract.test.ts): 외부 발행과 중첩 후속 실행의 순서.
+- [토폴로지 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/dispatch-topology-contract.test.ts): 순환 감지와 opaque 문맥.
+- [종료 제한 시간 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/shutdown-deadline-contract.test.ts): 종료 대기의 실제 범위. 이 테스트들을 이번 집필에서 재실행한 것은 아니다.

@@ -87,7 +87,7 @@ export class ProductCards {
 }
 ```
 
-여기서는 `remember()` 대신 읽기와 쓰기를 분리했다. 직접 `get`/`set`과 기본 `'throw'` 정책의 `remember`는 저장소 실패를 호출자에게 전달한다. `remember()` 전체를 `catch`하고 다시 DB를 호출하면 원본 DB 오류까지 캐시 장애로 오해하거나, DB 조회가 성공한 뒤 캐시 쓰기만 실패했는데 조회를 두 번 할 수 있다. [선택적 `rememberCacheErrors: 'bypass'`](../../packages/cache-manager/README.ko.md#remember-저장소-오류-정책)는 store 실패만 우회하면서 같은 인스턴스의 loader 병합·무효화를 유지한다. 위 코드는 캐시만 실패했을 때 원본으로 진행하고, 원본 조회 실패는 그대로 위로 전달한다. `CacheFailures.record()`의 애플리케이션 계약은 예외를 던지지 않는 로컬 계수 기록이다. 계측기가 실패해서 조회가 실패하는 새 의존성을 만들지 않는다.
+여기서는 `remember()` 대신 읽기와 쓰기를 분리했다. 직접 `get`/`set`과 기본 `'throw'` 정책의 `remember`는 저장소 실패를 호출자에게 전달한다. `remember()` 전체를 `catch`하고 다시 DB를 호출하면 원본 DB 오류까지 캐시 장애로 오해하거나, DB 조회가 성공한 뒤 캐시 쓰기만 실패했는데 조회를 두 번 할 수 있다. [선택적 `rememberCacheErrors: 'bypass'`](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/README.ko.md#remember-저장소-오류-정책)는 store 실패만 우회하면서 같은 인스턴스의 loader 병합·무효화를 유지한다. 위 코드는 캐시만 실패했을 때 원본으로 진행하고, 원본 조회 실패는 그대로 위로 전달한다. `CacheFailures.record()`의 애플리케이션 계약은 예외를 던지지 않는 로컬 계수 기록이다. 계측기가 실패해서 조회가 실패하는 새 의존성을 만들지 않는다.
 
 캐시 미스는 `undefined`이고 원본에 없는 상품은 `null`이다. 첫 구현은 없는 상품을 저장하지 않는다. 존재하지 않는 SKU 공격까지 캐시로 막으려면 짧은 음수 캐시 정책과 입력 수 제한을 별도로 결정해야 한다. 또한 이 구현에는 동시 미스 합치기가 없다. 한 프로세스의 `remember()`는 같은 키의 진행 중 로더를 합치지만, 여러 인스턴스의 로더를 하나로 합치는 분산 락은 아니다. 우선 DB 부하를 측정하고, 필요할 때 실패 구분을 유지한 채 합치기를 추가한다.
 
@@ -224,7 +224,7 @@ export async function cacheRaceExperiment(): Promise<void> {
 
 ## 재고는 원자적 쓰기에서 결정한다
 
-[`CacheService.update`](../../packages/cache-manager/README.ko.md#원자-갱신)는 캐시 값 하나를 순수 reducer로 원자 갱신하므로 앱의 key queue를 대체할 수 있다. 그러나 상품 카드 조회의 DB I/O를 reducer 안으로 옮기면 안 된다. 경합 시 재실행되는 reducer는 원본 조회나 주문 부수 효과를 소유하지 않으며 PostgreSQL 커밋과 캐시 commit을 하나로 묶지도 않는다. Redis의 명시적 atomic opt-in은 `remember`를 분산 loader로 바꾸거나 위의 늦은 `set`을 자동 차단하지 않는다. [1권의 queue 없는 실험](../01-fluoblog/ch20-caching.ko.md#key-queue-없이-캐시-값-하나를-갱신하기)은 cache-only 산술이고, 이 장의 재고 예약은 계속 아래 DB 트랜잭션의 책임이다.
+[`CacheService.update`](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/README.ko.md#원자-갱신)는 캐시 값 하나를 순수 reducer로 원자 갱신하므로 앱의 key queue를 대체할 수 있다. 그러나 상품 카드 조회의 DB I/O를 reducer 안으로 옮기면 안 된다. 경합 시 재실행되는 reducer는 원본 조회나 주문 부수 효과를 소유하지 않으며 PostgreSQL 커밋과 캐시 commit을 하나로 묶지도 않는다. Redis의 명시적 atomic opt-in은 `remember`를 분산 loader로 바꾸거나 위의 늦은 `set`을 자동 차단하지 않는다. [1권의 queue 없는 실험](../01-fluoblog/ch20-caching.ko.md#key-queue-없이-캐시-값-하나를-갱신하기)은 cache-only 산술이고, 이 장의 재고 예약은 계속 아래 DB 트랜잭션의 책임이다.
 
 상품 화면에 “재고 있음”을 표시하더라도 그것은 안내다. 마지막 구매 권한은 기존 `InventoryModule`의 조건부 갱신이 결정한다. 다음 SQL은 **기존 Stock 모델을 사용하는 PostgreSQL 트랜잭션의 핵심 문장**이다. `Stock.available`은 예약 가능한 수량이고, 별도의 `reserved` 합계 열이나 두 번째 재고 테이블을 만들지 않는다. `$1`은 검증한 양의 정수 수량, `$2`는 서버가 확정한 SKU다.
 
@@ -254,13 +254,13 @@ RETURNING "sku", "available";
 
 이 장의 파일들은 독자가 `fluo-blog`에 적용할 구현과 실험이다. 저장소의 `examples/fluo-blog`에 완성된 상점·재고 DB가 있다는 뜻은 아니다. Redis 접속, PostgreSQL 동시 예약, 전체 HTTP 구매 흐름은 해당 환경에서 별도로 실행해야 하며, 원고의 예상 결과를 실연동 통과 기록으로 읽지 않는다.
 
-- [캐시 README: TTL·키·소유권·관찰 계약](../../packages/cache-manager/README.ko.md)
-- [CacheService: 진행 중 로더와 삭제·종료 구현](../../packages/cache-manager/src/service.ts)
-- [캐시 저장소 동시성 테스트](../../packages/cache-manager/src/cache-service.concurrency.test.ts)
-- [RedisStore: JSON·만료·namespace 구현](../../packages/cache-manager/src/stores/redis-store.ts)
-- [Redis README: named 등록과 lifecycle](../../packages/redis/README.ko.md)
-- [RedisService: 코덱과 초 단위 TTL](../../packages/redis/src/redis-service.ts)
-- [Redis 모듈 등록 테스트](../../packages/redis/src/module.test.ts)
-- [커밋 후 작업의 공통 계약](../../docs/architecture/transactions.ko.md), [Prisma API](../../packages/prisma/README.ko.md), [after-commit 회귀 검증 대상](../../packages/prisma/src/after-commit.test.ts)
+- [캐시 README: TTL·키·소유권·관찰 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/README.ko.md)
+- [CacheService: 진행 중 로더와 삭제·종료 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/service.ts)
+- [캐시 저장소 동시성 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/cache-service.concurrency.test.ts)
+- [RedisStore: JSON·만료·namespace 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/stores/redis-store.ts)
+- [Redis README: named 등록과 lifecycle](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/README.ko.md)
+- [RedisService: 코덱과 초 단위 TTL](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/src/redis-service.ts)
+- [Redis 모듈 등록 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/src/module.test.ts)
+- [커밋 후 작업의 공통 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md), [Prisma API](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md), [after-commit 회귀 검증 대상](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/after-commit.test.ts)
 
 [이전 장](./ch20-graphql-dashboard.ko.md) · [2권 목차](./toc.ko.md) · [다음 장](./ch22-international-commerce.ko.md)

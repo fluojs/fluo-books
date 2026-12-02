@@ -4,7 +4,7 @@
 # Chapter 6. Request Data and DTO Validation
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -209,7 +209,7 @@ export class PostsController {
 
 처음에는 비슷한 DTO를 손으로 반복해서 작성하기 쉽고, 실제로 초반에는 그 방법도 동작합니다. 하지만 빠르게 반복적이고 실수하기 쉬운 코드가 됩니다. `PartialType`, `PickType`, `OmitType` 같은 helper는 중복을 줄이면서도 field-level validation metadata를 보존하므로, 하나의 기준 DTO에서 파생된 계약을 안전하게 만들 수 있습니다. Class-level validator는 의도적으로 제외되었거나 optional이 된 필드에 의존할 수 있으므로 subset 또는 partial DTO로 복사되지 않습니다.
 
-이 DTO를 NestJS에서 마이그레이션할 때는 [NestJS migration map](../../docs/getting-started/migrate-from-nestjs.ko.md#nested-dto-and-mapped-type-rewrites)에서 명시적인 import 재작성과 subset, partial, intersection helper의 서로 다른 class-level rule 의미를 확인하세요.
+이 DTO를 NestJS에서 마이그레이션할 때는 [NestJS migration map](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-from-nestjs.ko.md#nested-dto-and-mapped-type-rewrites)에서 명시적인 import 재작성과 subset, partial, intersection helper의 서로 다른 class-level rule 의미를 확인하세요.
 
 ### Creating Specific DTO Variations
 

@@ -3,10 +3,10 @@
 
 # Chapter 16. Email Systems
 
-종료된 Deno adapter를 사용하는 애플리케이션은 [Deno 이전 가이드](../../docs/getting-started/migrate-from-deno.ko.md)에 따라 application host를 이전하세요. 대체 host를 고를 때 Email 패키지의 transport별 runtime 요구 사항도 확인하세요.
+종료된 Deno adapter를 사용하는 애플리케이션은 [Deno 이전 가이드](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-from-deno.ko.md)에 따라 application host를 이전하세요. 대체 host를 고를 때 Email 패키지의 transport별 runtime 요구 사항도 확인하세요.
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -193,7 +193,7 @@ export class AppModule {}
 
 루프 안에서 이메일 1,000개를 직접 보내면 이벤트 루프를 오래 점유하거나 공급자 속도 제한에 걸리기 쉽습니다. 대량 발송은 `@fluojs/email/queue` 서브패스로 백그라운드 작업에 넘기는 편이 안전합니다.
 
-아래 예제를 사용하려면 부트스트랩 시 `QueueModule.forRoot()`에서 이름 없는 기본 Redis 클라이언트에 접근할 수 있어야 하며, Redis 서버에도 연결할 수 있어야 합니다. 앱에 이름 없는 기본 `RedisModule.forRoot(...)` 등록이 이미 있다면 그 등록을 재사용합니다. `global: false`처럼 등록 범위가 제한되어 Queue에서 보이지 않는다면, 모듈의 `imports`와 `exports`를 통해 같은 등록에 접근할 수 있게 합니다. 앱에 이름 없는 기본 Redis 등록이 없을 때만 [Queue 빠른 시작](../../packages/queue/README.ko.md#빠른-시작)에 따라 새로 등록합니다.
+아래 예제를 사용하려면 부트스트랩 시 `QueueModule.forRoot()`에서 이름 없는 기본 Redis 클라이언트에 접근할 수 있어야 하며, Redis 서버에도 연결할 수 있어야 합니다. 앱에 이름 없는 기본 `RedisModule.forRoot(...)` 등록이 이미 있다면 그 등록을 재사용합니다. `global: false`처럼 등록 범위가 제한되어 Queue에서 보이지 않는다면, 모듈의 `imports`와 `exports`를 통해 같은 등록에 접근할 수 있게 합니다. 앱에 이름 없는 기본 Redis 등록이 없을 때만 [Queue 빠른 시작](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/README.ko.md#빠른-시작)에 따라 새로 등록합니다.
 
 ```typescript
 import { Module } from '@fluojs/core';

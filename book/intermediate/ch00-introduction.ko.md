@@ -5,14 +5,14 @@
 # Introduction: Scaling Beyond the Monolith
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
 <!-- fluo:docs-navigation:end -->
 중수편은 튜토리얼 이후 필요한 기능과 아키텍처를 선택해 읽는 심화 자료입니다. 마이크로서비스 전환이나 모든 기능의 도입을 권장하는 필수 과정이 아닙니다.
 
-첫 앱은 [현재 FluoBlog 튜토리얼](../../apps/docs/content/docs/tutorial/index.mdx)에서 만드세요. 모듈, 명시적 DI, 기본 HTTP 흐름을 이해하면 필요한 장으로 바로 이동할 수 있습니다. 초보편 전체를 완료하거나 기존 FluoShop 앱을 준비할 필요는 없습니다.
+첫 앱은 [현재 FluoBlog 튜토리얼](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/index.mdx)에서 만드세요. 모듈, 명시적 DI, 기본 HTTP 흐름을 이해하면 필요한 장으로 바로 이동할 수 있습니다. 초보편 전체를 완료하거나 기존 FluoShop 앱을 준비할 필요는 없습니다.
 
 중급편의 초점은 웹 서버 기초를 넘어 시스템 설계의 비용과 책임을 다루는 데 있습니다. 데이터 로컬리티(Data Locality), 네트워크 파티션, 서비스 디스커버리(Service Discovery)는 더 이상 부수적인 주제가 아닙니다. 모놀리스에서는 단일 데이터베이스와 로컬 트랜잭션이 일관성을 상당 부분 보장하지만, 분산 시스템에서는 로컬 함수 호출을 네트워크 메시지로 바꿔 생각해야 하며 최종 일관성(Eventual Consistency)을 명시적인 설계 조건으로 받아들여야 합니다.
 
@@ -50,7 +50,7 @@ fluo에서 모든 것은 명시적인 프로바이더입니다. 의존성 그래
 
 ## How to Navigate This Book
 
-[주제별 목차](./toc.ko.md)에서 현재 해결하려는 문제를 선택하세요. 트랜스포트 선택은 [capability chooser](./ch01-microservices-intro.ko.md#123-transport-capability-chooser)와 [패키지 기능 매트릭스](../../packages/microservices/README.ko.md#트랜스포트-기능-매트릭스)부터 확인합니다. 파트와 장 번호는 기존 링크를 유지하는 분류이며 필수 진행 순서가 아닙니다.
+[주제별 목차](./toc.ko.md)에서 현재 해결하려는 문제를 선택하세요. 트랜스포트 선택은 [capability chooser](./ch01-microservices-intro.ko.md#123-transport-capability-chooser)와 [패키지 기능 매트릭스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/README.ko.md#트랜스포트-기능-매트릭스)부터 확인합니다. 파트와 장 번호는 기존 링크를 유지하는 분류이며 필수 진행 순서가 아닙니다.
 
 - **통신 경계·트랜스포트 선택 (Part 0–1, 1–8장)**: 분리가 필요한지 판단하고 TCP, Redis, RabbitMQ, Kafka, NATS, MQTT, gRPC 중 적합한 선택지를 비교합니다.
 - **이벤트·백그라운드 작업 (Part 2, 9–12장)**: 이벤트 버스, CQRS·Saga, 큐, 스케줄링·분산 락 중 필요한 모델을 읽습니다.
@@ -61,7 +61,7 @@ fluo에서 모든 것은 명시적인 프로바이더입니다. 의존성 그래
 
 ## Setting Expectations
 
-기존 버전과 `project-state` 표시는 서술상의 구분입니다. `examples/`가 모든 장의 완성 스냅샷을 제공한다고 가정하지 말고 [예제 목록](../../examples/README.ko.md)에서 각 예제의 범위를 확인하세요. 패키지 README와 행동 계약이 지원 기능과 제한의 기준입니다.
+기존 버전과 `project-state` 표시는 서술상의 구분입니다. `examples/`가 모든 장의 완성 스냅샷을 제공한다고 가정하지 말고 [예제 목록](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/README.ko.md)에서 각 예제의 범위를 확인하세요. 패키지 README와 행동 계약이 지원 기능과 제한의 기준입니다.
 
 마이크로서비스는 만병통치약이 아닙니다. 네트워크 지연, 부분적 실패, 데이터 일관성, 운영 오버헤드 같은 비용을 새로 가져옵니다. 이 책은 그 비용을 숨기지 않습니다. 마이크로서비스를 사용하지 *말아야* 할 때, "분산된 모놀리스(Distributed Monolith)"의 함정, 아키텍처가 의도적인 트레이드오프의 연속이라는 사실을 함께 다룹니다.
 
@@ -109,4 +109,4 @@ CQRS와 이벤트 모델은 검색, 분석, 대시보드 경험을 더 유연하
 
 트랜스포트, 이벤트, 큐, 실시간 연결을 하나의 시스템을 이루는 요소로 읽게 될 것입니다. FluoShop의 다음 변화가 왜 필요한지 설명할 수 있게 됩니다. 어려운 개념을 한 번에 모두 이해하지 못해도 괜찮습니다. 중요한 것은 각 장에서 시스템 사고의 폭을 조금씩 넓히는 일입니다. 질문이 생기면 함께 논의할 커뮤니티와 실험할 코드, 다시 읽을 예제가 있습니다. 현재 튜토리얼에서 익힌 기초를 바탕으로 필요한 설계 공간을 탐색할 수 있습니다. 분산 시스템은 어렵지만 배울 수 있으며, fluo는 그 학습을 돕도록 설계되었습니다.
 
-이제 [주제별 목차](./toc.ko.md)에서 필요한 기능을 고르거나 [현재 튜토리얼의 다음 단계](../../apps/docs/content/docs/tutorial/next-steps.mdx)로 돌아가세요.
+이제 [주제별 목차](./toc.ko.md)에서 필요한 기능을 고르거나 [현재 튜토리얼의 다음 단계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/next-steps.mdx)로 돌아가세요.

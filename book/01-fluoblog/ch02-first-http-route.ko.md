@@ -267,9 +267,9 @@ node scripts/check-posts.mjs
 
 ## 근거와 더 읽기
 
-- [HTTP 데코레이터·DTO·라우트 경로 계약](../../packages/http/README.ko.md), [공개 portable export](../../packages/http/src/index.portable.ts)
-- [데코레이터 구현](../../packages/http/src/decorators.ts), [경로 매핑과 매개변수 테스트](../../packages/http/src/mapping.test.ts)
-- [HTTP 예외와 오류 응답 타입](../../packages/http/src/exceptions.ts), [요청 dispatcher 테스트](../../packages/http/src/dispatch/dispatcher.test.ts)
-- [보존한 CLI starter의 루트 모듈과 greeting 구성](../../packages/cli/src/new/scaffold.ts)
+- [HTTP 데코레이터·DTO·라우트 경로 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.ko.md), [공개 portable export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/index.portable.ts)
+- [데코레이터 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/decorators.ts), [경로 매핑과 매개변수 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/mapping.test.ts)
+- [HTTP 예외와 오류 응답 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts), [요청 dispatcher 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher.test.ts)
+- [보존한 CLI starter의 루트 모듈과 greeting 구성](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cli/src/new/scaffold.ts)
 
 [이전: FluoBlog의 첫 실행 경로 만들기](./ch01-first-app.ko.md) · [1권 목차](./toc.ko.md) · [다음: 컨트롤러에서 로직 꺼내기](./ch03-modules-and-di.ko.md)

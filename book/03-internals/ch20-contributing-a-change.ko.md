@@ -229,10 +229,10 @@ FluoBlog와 FluoShop은 끝까지 같은 제품이었다. 주문 기능을 붙�
 
 ## 소스 근거와 검증 범위
 
-- [core README](../../packages/core/README.ko.md), [공개 export](../../packages/core/src/index.ts), [Module 구현](../../packages/core/src/decorators.ts): 이미 지원되는 기본값과 public contract.
-- [metadata 저장 구현](../../packages/core/src/metadata/module.ts), [빈 Module 회귀 테스트](../../packages/core/src/module-defaults.test.ts), [빌드 산출물 테스트](../../packages/core/src/build-output.test.ts): 병합, 동결, 버전, 배포 entry의 근거.
-- [빈 모듈 runtime 테스트](../../packages/runtime/src/empty-module-default.test.ts): adapterless bootstrap과 반복 close.
-- [testing README](../../packages/testing/README.ko.md), [모듈 구현](../../packages/testing/src/module.ts), [compile 실패 정리 테스트](../../packages/testing/src/module.compile-failure.test.ts): 성공·실패 시 container 소유권.
-- [테스트 계약](../../docs/contracts/testing-guide.ko.md), [동작 계약 정책](../../docs/contracts/behavioral-contract-policy.ko.md), [릴리스 계약](../../docs/contracts/release-governance.ko.md), [릴리스 workflow](../../.github/workflows/release.yml): 검증 범위와 Changesets 게시 경계.
+- [core README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts), [Module 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/decorators.ts): 이미 지원되는 기본값과 public contract.
+- [metadata 저장 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/metadata/module.ts), [빈 Module 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/module-defaults.test.ts), [빌드 산출물 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/build-output.test.ts): 병합, 동결, 버전, 배포 entry의 근거.
+- [빈 모듈 runtime 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/empty-module-default.test.ts): adapterless bootstrap과 반복 close.
+- [testing README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/README.ko.md), [모듈 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/module.ts), [compile 실패 정리 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/module.compile-failure.test.ts): 성공·실패 시 container 소유권.
+- [테스트 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/testing-guide.ko.md), [동작 계약 정책](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/behavioral-contract-policy.ko.md), [릴리스 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/release-governance.ko.md), [릴리스 workflow](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/.github/workflows/release.yml): 검증 범위와 Changesets 게시 경계.
 
 예제 테스트와 결함 주입은 재현 절차로 제시했으며 이 원고에서 실행한 통과 증거가 아니다. 현재 소스와 근거 테스트를 읽어 설명을 대조했고, 실제 코드 변경·전체 검증·배포를 완료했다고 주장하지 않는다.

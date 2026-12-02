@@ -4,7 +4,7 @@
 # Chapter 2. Creating Your First Project with the CLI
 
 <!-- fluo:docs-navigation:start -->
-> **Previous edition — foundations and application reference.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](../../docs/reference/package-surface.md) and [toolchain contract](../../docs/reference/toolchain-contract-matrix.md).
+> **Previous edition — foundations and application reference.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.md) and [toolchain contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.md).
 >
 > [This volume's topic index](./toc.md) · [Book hub](../README.md)
 
@@ -27,7 +27,7 @@ In Chapter 1, you saw the ideas behind fluo. Now it is time to turn that philoso
 - Completion of Chapter 1.
 - A terminal session you can keep open throughout the exercises.
 
-For an existing project moving to the upcoming coordinated release, start with the [Node 24 migration](../../docs/getting-started/migrate-node24.md). Upgrade Node in every environment, then packages and imports, before adopting Vite 8.2.2/Vitest 4.1.11 and Rolldown configs. A CLI upgrade does not rewrite existing projects; actual release and document publication belong to the maintainer.
+For an existing project moving to the upcoming coordinated release, start with the [Node 24 migration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-node24.md). Upgrade Node in every environment, then packages and imports, before adopting Vite 8.2.2/Vitest 4.1.11 and Rolldown configs. A CLI upgrade does not rewrite existing projects; actual release and document publication belong to the maintainer.
 
 ## 2.1 Installing @fluojs/cli
 

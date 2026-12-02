@@ -4,7 +4,7 @@
 # Chapter 12. Database Integration with Prisma
 
 <!-- fluo:docs-navigation:start -->
-> **Previous edition — foundations and application reference.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](../../docs/reference/package-surface.md) and [toolchain contract](../../docs/reference/toolchain-contract-matrix.md).
+> **Previous edition — foundations and application reference.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.md) and [toolchain contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.md).
 >
 > [This volume's topic index](./toc.md) · [Book hub](../README.md)
 
@@ -188,7 +188,7 @@ In high-traffic environments, managing database connections efficiently is impor
 ### Global vs. Scoped Registration
 Keep one unnamed default registration in `AppModule`. When multiple features use the same client, share the registration module instead of registering it again. Set `global: true` if the default registration needs to be visible globally; named registrations remain scoped. For a separate analytics database, use a name that stays unique after trimming, as in `PrismaModule.forRoot({ name: 'analytics', client })`, then inject the matching service with `@Inject(getPrismaServiceToken('analytics'))`.
 
-If two separate registrations in one app use the same identity, bootstrap fails before calling the Prisma factories or connection and disconnection methods. Using the same name in independent apps is not a conflict. To upgrade an existing app, see [Migrate Prisma Registration](../../docs/getting-started/migrate-prisma-registration.md#resolve-duplicate-registrations).
+If two separate registrations in one app use the same identity, bootstrap fails before calling the Prisma factories or connection and disconnection methods. Using the same name in independent apps is not a conflict. To upgrade an existing app, see [Migrate Prisma Registration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-prisma-registration.md#resolve-duplicate-registrations).
 
 ## 12.6 Using PrismaService
 
@@ -196,7 +196,7 @@ After registration, you need to decide how application code will talk to the dat
 
 `afterCommit(callback: () => void | Promise<void>): void` is not a connection-start or disconnect hook. It registers work after a successful outer native commit of an active transaction owned by the same service. Registration is rejected outside a boundary, in a closed boundary, or on a direct-execution path without native support. Passing `{ requireAfterCommit: true }` as the final argument to `transaction(fn, nativeOptions?, boundary?)` or `requestTransaction(fn, signal?, nativeOptions?, boundary?)` requires commit observation before invoking the callback. Existing options and default fail-open behavior remain unchanged.
 
-Follow the [transaction chapter](./ch13-transactions.md) for details and [Transaction Context](../../docs/architecture/transactions.md) and the [Prisma README](../../packages/prisma/README.md) for the authoritative contracts. A hook failure has `AfterCommitError.committed` set to `true`; do not retry the entire write as if it were an ordinary database failure. This feature can order cache deletion but provides no outbox or exactly-once behavior across crashes and networks. The [after-commit test](../../packages/prisma/src/after-commit.test.ts) is a verification target, not a passing result established by this chapter's CRUD examples.
+Follow the [transaction chapter](./ch13-transactions.md) for details and [Transaction Context](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.md) and the [Prisma README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md) for the authoritative contracts. A hook failure has `AfterCommitError.committed` set to `true`; do not retry the entire write as if it were an ordinary database failure. This feature can order cache deletion but provides no outbox or exactly-once behavior across crashes and networks. The [after-commit test](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/after-commit.test.ts) is a verification target, not a passing result established by this chapter's CRUD examples.
 
 ### Data Access Object (DAO) Pattern
 It is best to separate database logic from business logic. Let's create `PostsRepository`.

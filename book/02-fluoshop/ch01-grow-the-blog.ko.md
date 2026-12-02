@@ -215,10 +215,10 @@ export async function seedCatalog(db: PrismaService<PrismaClient>) {
 
 ## 구현 근거
 
-- [`@fluojs/core` README](../../packages/core/README.ko.md): 클래스 수준 `@Inject`, 모듈 메타데이터, 표준 데코레이터 계약.
-- [core 공개 export](../../packages/core/src/index.ts), [모듈 메타데이터 테스트](../../packages/core/src/module-defaults.test.ts): `Module`, `getModuleMetadata`의 실제 공개 경로와 선언 관찰.
-- [`@fluojs/prisma` README](../../packages/prisma/README.ko.md): 등록, `current()`, 트랜잭션과 종료 소유권.
-- [Prisma 등록 구현](../../packages/prisma/src/module.ts), [등록 옵션 타입](../../packages/prisma/src/types.ts), [등록 테스트](../../packages/prisma/src/module.test.ts): 기본 비전역 등록, 서비스 토큰, `strictTransactions` 근거.
+- [`@fluojs/core` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md): 클래스 수준 `@Inject`, 모듈 메타데이터, 표준 데코레이터 계약.
+- [core 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts), [모듈 메타데이터 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/module-defaults.test.ts): `Module`, `getModuleMetadata`의 실제 공개 경로와 선언 관찰.
+- [`@fluojs/prisma` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md): 등록, `current()`, 트랜잭션과 종료 소유권.
+- [Prisma 등록 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.ts), [등록 옵션 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts), [등록 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.test.ts): 기본 비전역 등록, 서비스 토큰, `strictTransactions` 근거.
 - [공통 집필·데이터 계약](../EDITORIAL.ko.md), [확정 시리즈 목차](../series.json): 같은 블로그의 연속성과 실행 환경.
 
 [이전: 1권 · 첫 출시와 첫 운영 회고](../01-fluoblog/ch24-first-release.ko.md) · [2권 목차](./toc.ko.md) · [다음: 콘텐츠·상품·주문의 경계 나누기](./ch02-domain-boundaries.ko.md)

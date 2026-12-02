@@ -4,14 +4,14 @@
 # Introduction: Peering into the Engine Room
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 프레임워크·기여자 내부 구조 참고 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 프레임워크·기여자 내부 구조 참고 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
 <!-- fluo:docs-navigation:end -->
 fluo 시리즈의 세 번째 권은 프레임워크를 사용하는 단계를 넘어, 프레임워크가 *왜* 그렇게 작동하는지 확인하는 책입니다. 성능이 어디서 나오고, 의존성 주입과 런타임 추상이 소스 코드 안에서 어떤 형태로 드러나는지 직접 추적합니다.
 
-고수편은 프레임워크와 기여자 관점의 심화 자료입니다. 첫 애플리케이션 실습은 [현재 튜토리얼](../../apps/docs/content/docs/tutorial/index.mdx)을 따르고, 여기서는 필요한 내부 구성 요소를 선택해 소스와 계약을 함께 읽습니다. 초보편·중수편을 모두 이수할 필요는 없습니다.
+고수편은 프레임워크와 기여자 관점의 심화 자료입니다. 첫 애플리케이션 실습은 [현재 튜토리얼](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/index.mdx)을 따르고, 여기서는 필요한 내부 구성 요소를 선택해 소스와 계약을 함께 읽습니다. 초보편·중수편을 모두 이수할 필요는 없습니다.
 
 ## The Source-Analysis Posture
 
@@ -163,7 +163,7 @@ fluo 개발의 가이드 원칙은 **행동 계약(Behavioral Contract)**입니�
 
 ## A Note on Versions
 
-`advanced-v0`와 `project-state`는 기존 서술을 식별하는 표시이지 릴리스나 검증된 checkout을 뜻하지 않습니다. 소스 발췌와 KSR은 근거를 찾는 출발점으로 보존합니다. 현재 동작은 패키지 README, [행동 계약](../../docs/contracts/behavioral-contract-policy.ko.md), 해당 소스와 테스트를 함께 확인하세요.
+`advanced-v0`와 `project-state`는 기존 서술을 식별하는 표시이지 릴리스나 검증된 checkout을 뜻하지 않습니다. 소스 발췌와 KSR은 근거를 찾는 출발점으로 보존합니다. 현재 동작은 패키지 README, [행동 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/behavioral-contract-policy.ko.md), 해당 소스와 테스트를 함께 확인하세요.
 
 ## Ready to Begin?
 

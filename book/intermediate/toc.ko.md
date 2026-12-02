@@ -6,7 +6,7 @@
 
 **필요한 주제 선택**
 
-트랜스포트는 [capability chooser](./ch01-microservices-intro.ko.md#123-transport-capability-chooser)와 [패키지 기능 매트릭스](../../packages/microservices/README.ko.md#트랜스포트-기능-매트릭스)에서 먼저 비교하세요.
+트랜스포트는 [capability chooser](./ch01-microservices-intro.ko.md#123-transport-capability-chooser)와 [패키지 기능 매트릭스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/README.ko.md#트랜스포트-기능-매트릭스)에서 먼저 비교하세요.
 
 - [마이크로서비스 준비](ch01-microservices-intro.ko.md) — 아래 분류에서 필요한 장을 선택합니다.
 - [메시지 브로커](ch04-rabbitmq.ko.md) — 아래 분류에서 필요한 장을 선택합니다.
@@ -285,7 +285,7 @@
   - [22.9 이식 과정 요약](ch22-bun.ko.md#229-summary-of-the-porting-process)
   - [22.10 핵심 정리](ch22-bun.ko.md#2210-key-takeaways)
   - [22.11 흔한 Bun 문제 해결하기](ch22-bun.ko.md#2211-troubleshooting-common-bun-issues)
-- [23. Deno로 이식하기](ch23-deno.ko.md) — 제거/아카이브 장; [Deno 이전 가이드](../../docs/getting-started/migrate-from-deno.ko.md).
+- [23. Deno로 이식하기](ch23-deno.ko.md) — 제거/아카이브 장; [Deno 이전 가이드](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-from-deno.ko.md).
   - [23.1 왜 fluo에 Deno를 사용할까?](ch23-deno.ko.md#231-why-deno-for-fluo)
   - [23.2 Deno 어댑터](ch23-deno.ko.md#232-the-deno-adapter)
   - [23.3 웹 표준과 요청 디스패칭](ch23-deno.ko.md#233-web-standards-and-request-dispatching)

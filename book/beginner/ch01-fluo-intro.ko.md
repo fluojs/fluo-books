@@ -4,7 +4,7 @@
 # Chapter 1. Introduction to fluo and Design Philosophy
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -398,4 +398,4 @@ fluo는 설계상 모듈형입니다. 하나의 거대한 모놀리식 패키지
 이 장이 끝났을 때 모든 API를 외울 필요는 없습니다. 대신 fluo가 어떤 종류의 프레임워크인지, 왜 명시적인 스타일이 중요한지, FluoBlog가 그 아이디어를 어떤 순서로 보여 줄 것인지 이해하면 충분합니다.
 
 ## Next Chapter Preview
-첫 실행은 현재 튜토리얼의 [프로젝트 생성](../../apps/docs/content/docs/tutorial/create-app.mdx)으로 이어가세요. 기존 [CLI 장](./ch02-cli-setup.ko.md)은 생성 구조와 도구를 더 자세히 살펴보는 보충 자료입니다.
+첫 실행은 현재 튜토리얼의 [프로젝트 생성](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/create-app.mdx)으로 이어가세요. 기존 [CLI 장](./ch02-cli-setup.ko.md)은 생성 구조와 도구를 더 자세히 살펴보는 보충 자료입니다.

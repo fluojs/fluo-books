@@ -354,11 +354,11 @@ A에서 `COMMIT;`을 실행하면 B의 갱신은 반환 행 0개로 끝나야 �
 
 ## 근거와 이어 읽기
 
-- [Prisma 모듈 등록, facade, 수동 트랜잭션](../../packages/prisma/README.ko.md)
-- [서비스 트랜잭션 실행과 종료 경계](../../packages/prisma/src/service.ts)
-- [트랜잭션 옵션과 클라이언트 추론 타입](../../packages/prisma/src/types.ts)
-- [모듈·중첩 트랜잭션·strict 모드 테스트](../../packages/prisma/src/module.test.ts)
-- [활성 트랜잭션 재사용과 예외 기반 롤백 계약](../../docs/architecture/transactions.ko.md)
+- [Prisma 모듈 등록, facade, 수동 트랜잭션](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)
+- [서비스 트랜잭션 실행과 종료 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts)
+- [트랜잭션 옵션과 클라이언트 추론 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts)
+- [모듈·중첩 트랜잭션·strict 모드 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.test.ts)
+- [활성 트랜잭션 재사용과 예외 기반 롤백 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md)
 - [주문 상태와 버전 제어의 앞 장 구현](./ch06-order-state-machine.ko.md)
 
 [이전: 주문을 상태 머신으로 설계하기](./ch06-order-state-machine.ko.md) · [2권 목차](./toc.ko.md) · [다음: 구매 버튼을 두 번 눌러도 주문은 한 번만](./ch08-idempotent-checkout.ko.md)

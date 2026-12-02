@@ -355,13 +355,13 @@ In a small service where every reaction is a short DB update like order persiste
 
 ## Implementation References
 
-- [Prisma registration, transaction, and lifecycle contracts](../../packages/prisma/README.md)
-- [Prisma public exports](../../packages/prisma/src/index.ts), [transaction handle types](../../packages/prisma/src/types.ts)
-- [ALS context and current implementation](../../packages/prisma/src/service.ts)
-- [Prisma module and transaction tests](../../packages/prisma/src/module.test.ts)
-- [Boundary between after-commit work and durable delivery](../../docs/architecture/transactions.md), [after-commit regression verification target](../../packages/prisma/src/after-commit.test.ts)
-- [The meaning and limits of event-bus success](../../packages/event-bus/README.md)
-- [Listener failure isolation implementation](../../packages/event-bus/src/service.ts), [related tests](../../packages/event-bus/src/module.test.ts)
+- [Prisma registration, transaction, and lifecycle contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md)
+- [Prisma public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts), [transaction handle types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts)
+- [ALS context and current implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts)
+- [Prisma module and transaction tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.test.ts)
+- [Boundary between after-commit work and durable delivery](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.md), [after-commit regression verification target](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/after-commit.test.ts)
+- [The meaning and limits of event-bus success](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/README.md)
+- [Listener failure isolation implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/service.ts), [related tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/module.test.ts)
 - [The payment ledger and idempotent receipt](./ch10-payment-webhooks.md), [inventory consumption boundary](./ch07-inventory-concurrency.md), [audit transition schema](./ch06-order-state-machine.md)
 
 [Previous: Notifying Other Features That an Order Has Been Paid](./ch13-domain-events.md) | [Volume 2 Contents](./toc.md) | [Next: Running Failed Jobs Again](./ch15-reliable-jobs.md)

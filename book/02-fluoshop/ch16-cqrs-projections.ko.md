@@ -686,14 +686,14 @@ CQRS를 도입해도 모든 화면에 projection이 필요한 것은 아니다. 
 
 ## 구현 근거
 
-- [CQRS 사용법·조회 모델·발행 순서 계약](../../packages/cqrs/README.ko.md)
-- [공개 export](../../packages/cqrs/src/index.ts), [command/query/event 타입](../../packages/cqrs/src/types.ts)
-- [위임 event-bus 등록 구현](../../packages/cqrs/src/module.ts)
-- [이벤트 파이프라인](../../packages/cqrs/src/buses/event-bus.ts), [query dispatch 구현](../../packages/cqrs/src/buses/query-bus.ts)
-- [단일 handler·실패·탐색 계약 테스트](../../packages/cqrs/src/module.test.ts)
-- [이벤트 fan-out과 순서 테스트](../../packages/cqrs/src/event-fanout-contract.test.ts)
-- [Prisma 트랜잭션과 current 계약](../../packages/prisma/README.ko.md)
-- [HTTP DTO·라우팅 공개 API](../../packages/http/src/index.portable.ts), [인증 실패와 인프라 오류 구분](../../packages/passport/src/guard.ts)
-- [실제 dispatcher를 사용하는 request 테스트](../../packages/testing/README.ko.md)
+- [CQRS 사용법·조회 모델·발행 순서 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/README.ko.md)
+- [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/index.ts), [command/query/event 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/types.ts)
+- [위임 event-bus 등록 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/module.ts)
+- [이벤트 파이프라인](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/buses/event-bus.ts), [query dispatch 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/buses/query-bus.ts)
+- [단일 handler·실패·탐색 계약 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/module.test.ts)
+- [이벤트 fan-out과 순서 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/event-fanout-contract.test.ts)
+- [Prisma 트랜잭션과 current 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)
+- [HTTP DTO·라우팅 공개 API](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/index.portable.ts), [인증 실패와 인프라 오류 구분](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/guard.ts)
+- [실제 dispatcher를 사용하는 request 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/README.ko.md)
 
 [이전: 실패한 작업을 다시 실행하기](./ch15-reliable-jobs.ko.md) · [2권 목차](./toc.ko.md) · [다음: 여러 단계의 주문 처리를 조율하기](./ch17-order-sagas.ko.md)

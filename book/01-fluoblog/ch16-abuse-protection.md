@@ -244,12 +244,12 @@ FluoBlog now evaluates users, login state, post ownership, and request budgets a
 
 ## Evidence and Further Source Reading
 
-- [Throttler registration, units, proxies, and migration limitations](../../packages/throttler/README.md)
-- [Throttler public exports](../../packages/throttler/src/index.ts), [store input and output types](../../packages/throttler/src/types.ts)
-- [Guard key construction, consumption, and 429 handling](../../packages/throttler/src/guard.ts)
-- [In-memory window implementation](../../packages/throttler/src/store.ts), [Redis atomic consumption implementation](../../packages/throttler/src/redis-store.ts)
-- [HTTP integration, visibility, and store-failure tests](../../packages/throttler/src/module.test.ts), [Redis time-contract tests](../../packages/throttler/src/redis-store.test.ts)
-- [HTTP connection trust and guard contracts](../../packages/http/README.md), [connection identity implementation](../../packages/http/src/connection.ts)
-- [The HTTP middleware's separate storage contract](../../packages/http/src/middleware/rate-limit.ts)
+- [Throttler registration, units, proxies, and migration limitations](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/README.md)
+- [Throttler public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/src/index.ts), [store input and output types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/src/types.ts)
+- [Guard key construction, consumption, and 429 handling](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/src/guard.ts)
+- [In-memory window implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/src/store.ts), [Redis atomic consumption implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/src/redis-store.ts)
+- [HTTP integration, visibility, and store-failure tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/src/module.test.ts), [Redis time-contract tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/src/redis-store.test.ts)
+- [HTTP connection trust and guard contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.md), [connection identity implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/connection.ts)
+- [The HTTP middleware's separate storage contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/middleware/rate-limit.ts)
 
 [Previous Chapter](./ch15-authorization.md) | [Volume 1 Contents](./toc.md) | [Next Chapter](./ch17-react-reading-and-writing.md)

@@ -5,7 +5,7 @@
 [이전: 사용자와 자격 증명 모델링하기](./ch13-accounts-and-credentials.ko.md) · [1권 목차](./toc.ko.md) · [다음: 누가 이 글을 수정할 수 있는가](./ch15-authorization.ko.md)
 
 보호 route를 문서화할 때 `@ApiBearerAuth()`를 유지하고 라이브 문서는 `OpenApiModule`로 등록하세요.
-object-only decorator는 [OpenAPI 3 마이그레이션 가이드](../../docs/architecture/openapi-migration.ko.md)를 따르세요.
+object-only decorator는 [OpenAPI 3 마이그레이션 가이드](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/openapi-migration.ko.md)를 따르세요.
 
 ## 비밀번호를 맞혔다는 사실을 요청 사이에 전달하기
 
@@ -468,12 +468,12 @@ HTTP 통합 실험에는 마이그레이션한 개발 PostgreSQL, 설정된 `JWT
 
 ## 근거와 더 읽을 소스
 
-- [JWT 등록·키·클레임·런타임 계약](../../packages/jwt/README.ko.md)
-- [JWT 공개 export와 타입](../../packages/jwt/src/index.ts), [검증 옵션](../../packages/jwt/src/types.ts)
-- [서명 구현](../../packages/jwt/src/signing/signer.ts), [시간·발행자·대상 검증](../../packages/jwt/src/signing/verifier.ts)
-- [Passport 등록·전략·오류 매핑 계약](../../packages/passport/README.ko.md)
-- [Passport 공개 export](../../packages/passport/src/index.ts), [bearer 전략](../../packages/passport/src/bearer/bearer-jwt.ts)
-- [인증과 scope 검사 구현](../../packages/passport/src/guard.ts), [실패 응답 테스트](../../packages/passport/src/guard.test.ts)
-- [HTTP 예외의 상태 코드와 응답 형태](../../packages/http/src/exceptions.ts)
+- [JWT 등록·키·클레임·런타임 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/jwt/README.ko.md)
+- [JWT 공개 export와 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/jwt/src/index.ts), [검증 옵션](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/jwt/src/types.ts)
+- [서명 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/jwt/src/signing/signer.ts), [시간·발행자·대상 검증](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/jwt/src/signing/verifier.ts)
+- [Passport 등록·전략·오류 매핑 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/README.ko.md)
+- [Passport 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/index.ts), [bearer 전략](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/bearer/bearer-jwt.ts)
+- [인증과 scope 검사 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/guard.ts), [실패 응답 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/guard.test.ts)
+- [HTTP 예외의 상태 코드와 응답 형태](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts)
 
 [이전 장](./ch13-accounts-and-credentials.ko.md) · [1권 목차](./toc.ko.md) · [다음 장](./ch15-authorization.ko.md)

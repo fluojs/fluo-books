@@ -664,9 +664,9 @@ Orders can now request packing after confirmed payment, determine the next actio
 ## Evidence and Further Experiments
 
 - [Shared implementation boundaries](../EDITORIAL.md): continuity of `BlogDatabaseModule`, the payment ledger, reservation consumption, order transition audits, and versions.
-- [CQRS usage and Saga contracts](../../packages/cqrs/README.md): singleton discovery, event copying, pipeline order, and shutdown contracts.
-- [Public exports](../../packages/cqrs/src/index.ts) and [message and context types](../../packages/cqrs/src/types.ts): the registration and injection surface used in this chapter.
-- [CQRS event bus implementation](../../packages/cqrs/src/buses/event-bus.ts): publication order and in-flight work tracking.
-- [Saga FIFO regression tests](../../packages/cqrs/src/saga-fifo-contract.test.ts): ordering of external publication and nested follow-up execution.
-- [Topology regression tests](../../packages/cqrs/src/dispatch-topology-contract.test.ts): cycle detection and opaque context.
-- [Shutdown deadline tests](../../packages/cqrs/src/shutdown-deadline-contract.test.ts): the actual scope of shutdown waiting. These tests were not rerun while writing this chapter.
+- [CQRS usage and Saga contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/README.md): singleton discovery, event copying, pipeline order, and shutdown contracts.
+- [Public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/index.ts) and [message and context types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/types.ts): the registration and injection surface used in this chapter.
+- [CQRS event bus implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/buses/event-bus.ts): publication order and in-flight work tracking.
+- [Saga FIFO regression tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/saga-fifo-contract.test.ts): ordering of external publication and nested follow-up execution.
+- [Topology regression tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/dispatch-topology-contract.test.ts): cycle detection and opaque context.
+- [Shutdown deadline tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cqrs/src/shutdown-deadline-contract.test.ts): the actual scope of shutdown waiting. These tests were not rerun while writing this chapter.

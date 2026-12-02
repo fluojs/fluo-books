@@ -359,9 +359,9 @@ console.log('Response boundary checks passed.');
 
 ## 근거와 이어 읽기
 
-- [`@fluojs/serialization` README](../../packages/serialization/README.ko.md), [공개 export](../../packages/serialization/src/index.ts): 허용 목록, 메타데이터 사전 설치, 동기 값 변환의 계약이다.
-- [직렬화 엔진](../../packages/serialization/src/serialize.ts), [직렬화 테스트](../../packages/serialization/src/serialize.test.ts), [상속 테스트](../../packages/serialization/src/metadata-inheritance.test.ts): 중첩·상속·일반 객체·비JSON 값의 동작을 확인할 수 있다.
-- [SerializerInterceptor 구현](../../packages/serialization/src/serializer-interceptor.ts), [응답 소유권 테스트](../../packages/serialization/src/serializer-interceptor.test.ts): commit 이후에는 직렬화를 건너뛴다는 근거다.
-- [HTTP 인터셉터 해석](../../packages/http/src/interceptors.ts), [`@fluojs/core` README](../../packages/core/README.ko.md): 클래스 토큰의 DI 등록과 사전 로드 순서를 뒷받침한다.
+- [`@fluojs/serialization` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/serialization/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/serialization/src/index.ts): 허용 목록, 메타데이터 사전 설치, 동기 값 변환의 계약이다.
+- [직렬화 엔진](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/serialization/src/serialize.ts), [직렬화 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/serialization/src/serialize.test.ts), [상속 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/serialization/src/metadata-inheritance.test.ts): 중첩·상속·일반 객체·비JSON 값의 동작을 확인할 수 있다.
+- [SerializerInterceptor 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/serialization/src/serializer-interceptor.ts), [응답 소유권 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/serialization/src/serializer-interceptor.test.ts): commit 이후에는 직렬화를 건너뛴다는 근거다.
+- [HTTP 인터셉터 해석](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/interceptors.ts), [`@fluojs/core` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md): 클래스 토큰의 DI 등록과 사전 로드 순서를 뒷받침한다.
 
 [이전: 외부 입력을 내부 데이터로 바꾸기](./ch06-request-boundaries.ko.md) · [1권 목차](./toc.ko.md) · [다음: 사용자가 이해할 수 있는 API 계약 만들기](./ch08-api-contracts.ko.md)

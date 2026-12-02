@@ -314,7 +314,7 @@ The array follows discovery order for matching effective local handlers, not com
 
 Failed outcomes carry `reason: 'handler' | 'transport' | 'not-callable'`; `timed-out` carries `timeoutMs`, and `cancelled` carries the `started` flag. Lifecycle `stopping`/`stopped`/`failed` states become a `rejected` reason, while discovery/preparation errors still reject. There is no API that automatically aggregates results into rejection. Awaited timeout/cancellation ends only observation; started work remains shutdown-tracked. `waitForHandlers: false` returns `background` with `completion: Promise<EventPublishSettlement>`, ignoring timeout and post-start cancellation while awaiting actual work. An already-aborted signal skips work that has not started. Completion can remain pending after bounded shutdown and be lost on process exit, so it cannot replace a persistent outbox.
 
-The [consumer examples in the messaging guide](../../apps/docs/content/docs/guides/messaging-workflows.mdx) compare best-effort `publish` for last-used bookkeeping after authentication has already succeeded, carrying only a token record ID, with checking reaction results before choosing the next step. They put no raw credential in the event and do not turn bookkeeping failure into authentication failure. Payment in this chapter is also an established fact, so a failed observation is not a payment rollback.
+The [consumer examples in the messaging guide](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/guides/messaging-workflows.mdx) compare best-effort `publish` for last-used bookkeeping after authentication has already succeeded, carrying only a token record ID, with checking reaction results before choosing the next step. They put no raw credential in the event and do not turn bookkeeping failure into authentication failure. Payment in this chapter is also an established fact, so a failed observation is not a payment rollback.
 
 Run the following command in your `fluo-blog`. This application test was not run during manuscript preparation; the results described here are expected results.
 
@@ -336,13 +336,13 @@ By the end of this chapter, we have a shared language in `OrderPaidEvent`, expli
 
 ## Implementation References
 
-- [event-bus usage and failure isolation contract](../../packages/event-bus/README.md)
-- [Public exports](../../packages/event-bus/src/index.ts), [publication option types](../../packages/event-bus/src/types.ts)
-- [Cloning, invocation, and failure logging implementation](../../packages/event-bus/src/service.ts)
-- [Discovery, duplicate publication, and failure isolation tests](../../packages/event-bus/src/module.test.ts)
-- [Shutdown tracking tests for background work](../../packages/event-bus/src/shutdown-contract.test.ts)
-- [Executable result-aware publication example](../../packages/event-bus/examples/publish-results.ts), [result types](../../packages/event-bus/src/publish-result.ts)
-- [Result tests](../../packages/event-bus/src/publish-result.test.ts), [bound tests](../../packages/event-bus/src/publish-result-bounds.test.ts), [lifecycle tests](../../packages/event-bus/src/publish-result-lifecycle.test.ts)
+- [event-bus usage and failure isolation contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/README.md)
+- [Public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/index.ts), [publication option types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/types.ts)
+- [Cloning, invocation, and failure logging implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/service.ts)
+- [Discovery, duplicate publication, and failure isolation tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/module.test.ts)
+- [Shutdown tracking tests for background work](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/shutdown-contract.test.ts)
+- [Executable result-aware publication example](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/examples/publish-results.ts), [result types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/publish-result.ts)
+- [Result tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/publish-result.test.ts), [bound tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/publish-result-bounds.test.ts), [lifecycle tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/publish-result-lifecycle.test.ts)
 - [The original payment ledger's receiving boundary](./ch10-payment-webhooks.md), [the existing service that confirms inventory together with the order](./ch07-inventory-concurrency.md), [transition audit records](./ch06-order-state-machine.md)
 
 Package owners verify this evidence from the repository root with `pnpm --dir packages/event-bus test` and `pnpm --filter '@fluojs/event-bus...' build`. This does not replace tests in the reader's application or verification of the latest registry release.

@@ -241,17 +241,17 @@ The state after this first run is small. `src/main.ts` contains only the executi
 
 This chapter applies the following Docs to FluoBlog's execution and failures. Strict ports and the loopback address are application choices; the source and tests below provide additional evidence for checking the contracts.
 
-- [Documentation authority and the Book's role](../../docs/contracts/documentation-authority.md)
-- [Default execution, explicit composition, and host-specific bootstrap paths](../../docs/getting-started/bootstrap-paths.md)
-- [Initialization completion and signal and shutdown ownership](../../docs/architecture/lifecycle-and-shutdown.md)
-- [Standard decorators and metadata preparation](../../docs/architecture/decorators-and-metadata.md)
+- [Documentation authority and the Book's role](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/documentation-authority.md)
+- [Default execution, explicit composition, and host-specific bootstrap paths](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/bootstrap-paths.md)
+- [Initialization completion and signal and shutdown ownership](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/lifecycle-and-shutdown.md)
+- [Standard decorators and metadata preparation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/decorators-and-metadata.md)
 
 ## Evidence and Further Reading
 
-- [CLI generation, development, and build contracts](../../packages/cli/README.md), [Actual starter generation source](../../packages/cli/src/new/scaffold.ts), [Generated-code regression tests](../../packages/cli/src/new/scaffold.test.ts)
-- [Standard decorators and explicit injection in core](../../packages/core/README.md), [Public exports](../../packages/core/src/index.ts)
-- [Apps and standalone contexts in runtime](../../packages/runtime/README.md), [Bootstrap source](../../packages/runtime/src/bootstrap.ts)
-- [Fastify startup, shutdown, and options](../../packages/platform-fastify/README.md), [Adapter implementation](../../packages/platform-fastify/src/adapter.ts), [Adapter tests](../../packages/platform-fastify/src/adapter.test.ts)
-- [Vite transformation boundary](../../packages/vite/README.md), [Public plugin exports](../../packages/vite/src/index.ts)
+- [CLI generation, development, and build contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cli/README.md), [Actual starter generation source](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cli/src/new/scaffold.ts), [Generated-code regression tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cli/src/new/scaffold.test.ts)
+- [Standard decorators and explicit injection in core](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.md), [Public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts)
+- [Apps and standalone contexts in runtime](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.md), [Bootstrap source](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/bootstrap.ts)
+- [Fastify startup, shutdown, and options](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/README.md), [Adapter implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/src/adapter.ts), [Adapter tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/src/adapter.test.ts)
+- [Vite transformation boundary](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/README.md), [Public plugin exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/index.ts)
 
 [Previous: Series guide](../README.md) | [Volume 1 contents](./toc.md) | [Next: Serving the First Post over HTTP](./ch02-first-http-route.md)

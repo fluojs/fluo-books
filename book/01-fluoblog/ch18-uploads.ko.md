@@ -555,9 +555,9 @@ FluoBlog는 이제 파일이 붙은 초안을 저장하고, 발행 후 독자에
 
 ## 구현 근거
 
-- [HTTP README: multipart DTO](../../packages/http/README.ko.md), [공개 export](../../packages/http/src/index.portable.ts)
-- [파일·요청·응답 타입](../../packages/http/src/types.ts), [배열 바인딩과 누락 구분 테스트](../../packages/http/src/adapters/binding.test.ts)
-- [다운로드 파일 이름 헤더 구현](../../packages/http/src/header-helpers.ts), [헤더 helper 테스트](../../packages/http/src/header-helpers.test.ts)
-- [Fastify README: buffered/stream multipart](../../packages/platform-fastify/README.ko.md), [크기 제한·어댑터 구현](../../packages/platform-fastify/src/adapter.ts)
-- [Fastify multipart 회귀 테스트](../../packages/platform-fastify/src/adapter.test.ts)
-- [Prisma 트랜잭션·전역 등록 계약](../../packages/prisma/README.ko.md), [Passport 선택적 인증과 scope 검사](../../packages/passport/src/guard.ts)
+- [HTTP README: multipart DTO](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/index.portable.ts)
+- [파일·요청·응답 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/types.ts), [배열 바인딩과 누락 구분 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/adapters/binding.test.ts)
+- [다운로드 파일 이름 헤더 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/header-helpers.ts), [헤더 helper 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/header-helpers.test.ts)
+- [Fastify README: buffered/stream multipart](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/README.ko.md), [크기 제한·어댑터 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/src/adapter.ts)
+- [Fastify multipart 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/src/adapter.test.ts)
+- [Prisma 트랜잭션·전역 등록 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md), [Passport 선택적 인증과 scope 검사](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/guard.ts)

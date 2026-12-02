@@ -484,12 +484,12 @@ DB 통합 시험은 다른 사실을 확인한다. 개발 전용 PostgreSQL에 �
 
 ## 근거와 이어 읽기
 
-- [Prisma 공개 사용법과 strict transaction 계약](../../packages/prisma/README.ko.md)
-- [Prisma 공개 export](../../packages/prisma/src/index.ts), [facade와 활성 트랜잭션 선택 구현](../../packages/prisma/src/service.ts)
-- [모듈 등록과 클라이언트 소유권 구현](../../packages/prisma/src/module.ts), [모듈·타입 계약 테스트](../../packages/prisma/src/module.test.ts)
-- [기존 계정·JWT 인증과 AuthModule](../01-fluoblog/ch14-authentication.ko.md), [UseAuth와 전략 가시성](../../packages/passport/README.ko.md)
-- [HTTP 요청·응답과 오류 코드](../../packages/http/README.ko.md)
-- [class-level Inject와 모듈 경계](../../packages/core/README.ko.md)
-- [트랜잭션 문맥 계약](../../docs/architecture/transactions.ko.md)
+- [Prisma 공개 사용법과 strict transaction 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)
+- [Prisma 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts), [facade와 활성 트랜잭션 선택 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts)
+- [모듈 등록과 클라이언트 소유권 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.ts), [모듈·타입 계약 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.test.ts)
+- [기존 계정·JWT 인증과 AuthModule](../01-fluoblog/ch14-authentication.ko.md), [UseAuth와 전략 가시성](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/README.ko.md)
+- [HTTP 요청·응답과 오류 코드](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.ko.md)
+- [class-level Inject와 모듈 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md)
+- [트랜잭션 문맥 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md)
 
 [이전: 블로그에서 구매로 이어지는 경험 만들기](./ch04-storefront.ko.md) · [2권 목차](./toc.ko.md) · [다음: 주문을 상태 머신으로 설계하기](./ch06-order-state-machine.ko.md)

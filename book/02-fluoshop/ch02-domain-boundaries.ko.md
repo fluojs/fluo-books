@@ -303,11 +303,11 @@ it('rejects a real cycle even when token lookup is deferred', async () => {
 
 ## 구현 근거
 
-- [`@fluojs/core` README](../../packages/core/README.ko.md), [공개 export](../../packages/core/src/index.ts): 클래스 수준 주입과 모듈 선언 계약.
-- [`@fluojs/di` README](../../packages/di/README.ko.md), [DI 공개 export](../../packages/di/src/index.ts): `Container`, `useExisting`, `override`, request scope와 정리.
-- [컨테이너 테스트](../../packages/di/src/container.test.ts): 실제 등록·해석·별칭·교체·수명주기 동작의 근거.
-- [DI 오류 구현](../../packages/di/src/errors.ts), [순환 오류 테스트](../../packages/di/src/circular-dependency-error.test.ts): 토큰 지연과 실제 순환 거부의 구별.
-- [모듈 메타데이터 테스트](../../packages/core/src/module-defaults.test.ts): 선언 검사로 확인할 수 있는 범위.
+- [`@fluojs/core` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts): 클래스 수준 주입과 모듈 선언 계약.
+- [`@fluojs/di` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/README.ko.md), [DI 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/index.ts): `Container`, `useExisting`, `override`, request scope와 정리.
+- [컨테이너 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.test.ts): 실제 등록·해석·별칭·교체·수명주기 동작의 근거.
+- [DI 오류 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/errors.ts), [순환 오류 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/circular-dependency-error.test.ts): 토큰 지연과 실제 순환 거부의 구별.
+- [모듈 메타데이터 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/module-defaults.test.ts): 선언 검사로 확인할 수 있는 범위.
 - [공통 데이터 계약](../EDITORIAL.ko.md): 사용자 식별자, 주문 상태, 스냅샷 소유권.
 
 [이전: 기존 블로그에 상점을 붙이기](./ch01-grow-the-blog.ko.md) · [2권 목차](./toc.ko.md) · [다음: 티셔츠 한 장을 상품으로 표현하기](./ch03-catalog-and-money.ko.md)

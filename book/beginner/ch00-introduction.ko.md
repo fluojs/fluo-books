@@ -4,7 +4,7 @@
 # Chapter 0. Welcome to fluo: The Standard-First Framework
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -28,13 +28,13 @@ fluo는 완전히 **TC39 Stage 3 Decorator** 사양을 기반으로 구축되었
 
 ## Why This Book?
 
-[현재 튜토리얼](../../apps/docs/content/docs/tutorial/index.mdx)은 앱 생성, 첫 라우트, 의존성 주입, 검증·오류, 테스트를 하나의 과정으로 연결합니다. 이 Book은 그 과정과 경쟁하지 않고 설계의 **이유**와 개념을 보충합니다. 장 번호대로 모든 기능을 설치하거나 구현할 필요는 없습니다.
+[현재 튜토리얼](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/index.mdx)은 앱 생성, 첫 라우트, 의존성 주입, 검증·오류, 테스트를 하나의 과정으로 연결합니다. 이 Book은 그 과정과 경쟁하지 않고 설계의 **이유**와 개념을 보충합니다. 장 번호대로 모든 기능을 설치하거나 구현할 필요는 없습니다.
 
 ## The FluoBlog Project
 
 기존 장의 **FluoBlog**는 모듈, HTTP, 영속성, 인증, 캐싱, 관측 가능성을 설명하는 사례입니다. 기존 장의 버전 표시는 새 튜토리얼의 체크포인트와 대응하지 않습니다. Book 전체를 따라 하면 프로덕션 앱이 완성된다는 보장은 없습니다.
 
-실행할 입문 예제는 [`examples/fluo-blog`](../../examples/fluo-blog)와 현재 튜토리얼에서 확인하세요. Prisma, JWT, Redis 같은 확장은 각 장의 개념 설명과 현재 패키지 계약을 확인한 뒤 앱 요구에 맞게 선택합니다.
+실행할 입문 예제는 [`examples/fluo-blog`](https://github.com/fluojs/fluo/tree/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/fluo-blog)와 현재 튜토리얼에서 확인하세요. Prisma, JWT, Redis 같은 확장은 각 장의 개념 설명과 현재 패키지 계약을 확인한 뒤 앱 요구에 맞게 선택합니다.
 
 ## Prerequisites
 
@@ -72,7 +72,7 @@ fluo는 독자적인 문법을 발명하는 프레임워크에서 생기는 "락
 
 ### Your Journey Starts Here
 
-첫 실행은 [프로젝트 생성](../../apps/docs/content/docs/tutorial/create-app.mdx)에서 시작하세요. 개념을 더 알고 싶을 때 아래 주제별 구성을 참고합니다.
+첫 실행은 [프로젝트 생성](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/create-app.mdx)에서 시작하세요. 개념을 더 알고 싶을 때 아래 주제별 구성을 참고합니다.
 
 ## How to Read This Book
 
@@ -80,11 +80,11 @@ fluo는 독자적인 문법을 발명하는 프레임워크에서 생기는 "락
 
 ### Part 0. Getting Started
 
-**기초 개념**: 1–4장의 설계 철학, CLI 구조, 모듈·프로바이더, 표준 데코레이터를 참고합니다. 최신 생성 절차는 튜토리얼의 [프로젝트 생성](../../apps/docs/content/docs/tutorial/create-app.mdx)을 따릅니다.
+**기초 개념**: 1–4장의 설계 철학, CLI 구조, 모듈·프로바이더, 표준 데코레이터를 참고합니다. 최신 생성 절차는 튜토리얼의 [프로젝트 생성](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/create-app.mdx)을 따릅니다.
 
 ### Part 1. Building the HTTP API
 
-**HTTP 레퍼런스**: 5–10장은 라우팅, 검증, 직렬화, 예외, 가드·인터셉터, OpenAPI를 다룹니다. 먼저 [첫 라우트](../../apps/docs/content/docs/tutorial/first-route.mdx)와 [검증·오류](../../apps/docs/content/docs/tutorial/validation-errors.mdx)를 실습한 뒤 필요한 설명을 찾아보세요.
+**HTTP 레퍼런스**: 5–10장은 라우팅, 검증, 직렬화, 예외, 가드·인터셉터, OpenAPI를 다룹니다. 먼저 [첫 라우트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/first-route.mdx)와 [검증·오류](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/validation-errors.mdx)를 실습한 뒤 필요한 설명을 찾아보세요.
 
 ### Part 2. Configuration and Data
 
@@ -100,14 +100,14 @@ fluo는 독자적인 문법을 발명하는 프레임워크에서 생기는 "락
 
 ### Part 5. Testing and Completion
 
-**테스트·배포 레퍼런스**: 20–21장은 테스트와 운영 점검을 보충합니다. 테스트를 마지막까지 미루지 말고 현재 튜토리얼의 [테스트](../../apps/docs/content/docs/tutorial/testing.mdx)에서 체크포인트를 확인하세요.
+**테스트·배포 레퍼런스**: 20–21장은 테스트와 운영 점검을 보충합니다. 테스트를 마지막까지 미루지 말고 현재 튜토리얼의 [테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/testing.mdx)에서 체크포인트를 확인하세요.
 
 ## Using the Code Examples
 
 Book 스니펫은 주제를 설명하기 위한 발췌입니다. 서로 다른 장의 코드가 하나의 앱으로 누적 검증되었다고 가정하지 마세요.
 
-- **입문 실습**: 현재 튜토리얼과 [`examples/fluo-blog`](../../examples/fluo-blog)의 체크포인트를 사용합니다.
-- **다른 예제**: [예제 목록](../../examples/README.ko.md)에서 각 예제의 실행 범위를 확인합니다. `examples/`는 모든 Book 장의 단계별 완성 코드 모음이 아닙니다.
+- **입문 실습**: 현재 튜토리얼과 [`examples/fluo-blog`](https://github.com/fluojs/fluo/tree/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/fluo-blog)의 체크포인트를 사용합니다.
+- **다른 예제**: [예제 목록](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/README.ko.md)에서 각 예제의 실행 범위를 확인합니다. `examples/`는 모든 Book 장의 단계별 완성 코드 모음이 아닙니다.
 - **기능 적용**: 해당 패키지 README와 행동 계약을 읽고 자신의 앱에서 테스트합니다. 장의 `packages`·`project-state` 메타데이터는 유지하지만 실행 검증 인증으로 해석하지 않습니다.
 
 ## Community and Support
@@ -148,7 +148,7 @@ node --version
 
 ## Let's Begin
 
-실습은 [현재 튜토리얼](../../apps/docs/content/docs/tutorial/index.mdx)로, 개념 탐색은 [주제별 목차](./toc.ko.md)로 이동하세요.
+실습은 [현재 튜토리얼](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/index.mdx)로, 개념 탐색은 [주제별 목차](./toc.ko.md)로 이동하세요.
 
 ### A Note on the "Standard-First" Approach
 우리가 "표준 우선"이라고 말할 때, 그것은 장기적인 기술 선택에 대한 기준이기도 합니다. fluo를 배우면서 공식 JavaScript Decorator API를 함께 익히게 됩니다. 나중에 다른 도구나 다른 언어로 옮겨가더라도, 여기서 배우는 의존성 주입, 모듈화, 명시적 설정 패턴은 보편적으로 적용됩니다.
@@ -162,8 +162,8 @@ fluo는 다른 길을 선택합니다. **명시적인 것이 암시적인 것보
 
 ### Preparing Your Workspace
 
-[프로젝트 생성](../../apps/docs/content/docs/tutorial/create-app.mdx)의 Node.js 24·Fastify·pnpm 절차를 따르세요. Book을 위해 별도의 두 번째 FluoBlog 프로젝트를 만들 필요는 없습니다.
+[프로젝트 생성](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/create-app.mdx)의 Node.js 24·Fastify·pnpm 절차를 따르세요. Book을 위해 별도의 두 번째 FluoBlog 프로젝트를 만들 필요는 없습니다.
 
 ### Roadmap for the First 5 Chapters
 
-1–5장은 설계 철학, CLI, 모듈, 데코레이터, 컨트롤러를 찾아보는 기초 자료입니다. 현재 실습의 [의존성 주입](../../apps/docs/content/docs/tutorial/dependency-injection.mdx)이나 [첫 라우트](../../apps/docs/content/docs/tutorial/first-route.mdx)를 진행하며 필요한 장을 선택하세요.
+1–5장은 설계 철학, CLI, 모듈, 데코레이터, 컨트롤러를 찾아보는 기초 자료입니다. 현재 실습의 [의존성 주입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/dependency-injection.mdx)이나 [첫 라우트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/first-route.mdx)를 진행하며 필요한 장을 선택하세요.

@@ -426,12 +426,12 @@ Completing the first release does not mean implementing future commerce in advan
 
 During the manuscript's integration review, the code and public APIs were cross-checked, and six narrow request, Cron, and lifecycle tests passed after code blocks were transformed in memory and connected to existing package artifacts. Global async Prisma registration and the Terminus access boundary were also checked with a driver test double. Strict TypeScript checking of the operational code and narrow tests produced no diagnostics across 17 virtual files, with four external application connection points represented by declaration-only doubles. This was not a typecheck of the complete application including generated Prisma models. The `test/release-app.spec.ts` above and actual PostgreSQL, Redis, SMTP, browser, and SIGTERM tests were not run. The Korean book structure check, `pnpm book:check:ko`, passed all 72 chapters; the full governance and package build suite was not rerun. In the reader application, use `pnpm exec vitest run src/operations/release-boundary.spec.ts test/release-app.spec.ts --maxWorkers=1` to verify both the narrow gate test and the actual assembled-app fixture, supplementing them with separate browser, email, and signal experiments. The fictional release and retrospective in this chapter are not execution results.
 
-- [Official testing tools and request-level test boundaries](../../packages/testing/README.md)
-- [Test.createApp bootstrap, dispatch, and close implementation](../../packages/testing/src/module.ts)
-- [Public types for test apps and provider overrides](../../packages/testing/src/types.ts)
-- [Test layers and lifecycle disposal contracts](../../docs/contracts/testing-guide.md)
-- [Metrics HTTP, Registry, and platform telemetry contracts](../../packages/metrics/README.md)
-- [Request tests for scraping and access denial](../../packages/metrics/src/metrics-module.request.test.ts)
-- [Terminus diagnostics and readiness participation contracts](../../packages/terminus/README.md)
-- [Indicator results and diagnostic aggregation tests](../../packages/terminus/src/health-check.test.ts)
-- [Startup and shutdown order and host ownership](../../docs/architecture/lifecycle-and-shutdown.md)
+- [Official testing tools and request-level test boundaries](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/README.md)
+- [Test.createApp bootstrap, dispatch, and close implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/module.ts)
+- [Public types for test apps and provider overrides](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/types.ts)
+- [Test layers and lifecycle disposal contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/testing-guide.md)
+- [Metrics HTTP, Registry, and platform telemetry contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/metrics/README.md)
+- [Request tests for scraping and access denial](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/metrics/src/metrics-module.request.test.ts)
+- [Terminus diagnostics and readiness participation contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/terminus/README.md)
+- [Indicator results and diagnostic aggregation tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/terminus/src/health-check.test.ts)
+- [Startup and shutdown order and host ownership](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/lifecycle-and-shutdown.md)

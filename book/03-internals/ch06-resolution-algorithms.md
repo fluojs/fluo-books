@@ -257,12 +257,12 @@ Successfully resolving a product reader does not yet determine who closes it aft
 
 ## Source References
 
-- [DI README: cycle, optional, and scope contracts](../../packages/di/README.md), [public exports](../../packages/di/src/index.ts)
-- [Resolution, Promise cache, wait relationship, and plan invalidation implementation](../../packages/di/src/container.ts)
-- [Cycle errors and structured error context](../../packages/di/src/errors.ts)
-- [Tests for diamonds, aliases, multi providers, and plan caches](../../packages/di/src/container.test.ts)
-- [Regression tests for cycles in pending singleton and request resolutions](../../packages/di/src/container-lifecycle-regression.test.ts)
-- [Injection wrapper compatibility tests](../../packages/di/src/inject-wrapper-compatibility.test.ts)
-- [Tests for scope prevalidation of multi dependencies](../../packages/di/src/container-multi-provider-scope-validation-regression.test.ts)
+- [DI README: cycle, optional, and scope contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/README.md), [public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/index.ts)
+- [Resolution, Promise cache, wait relationship, and plan invalidation implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.ts)
+- [Cycle errors and structured error context](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/errors.ts)
+- [Tests for diamonds, aliases, multi providers, and plan caches](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.test.ts)
+- [Regression tests for cycles in pending singleton and request resolutions](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-lifecycle-regression.test.ts)
+- [Injection wrapper compatibility tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/inject-wrapper-compatibility.test.ts)
+- [Tests for scope prevalidation of multi dependencies](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-multi-provider-scope-validation-regression.test.ts)
 
 [Previous Chapter](./ch05-provider-normalization.md) | [Volume 3 Contents](./toc.md) | [Next Chapter](./ch07-scopes-and-disposal.md)

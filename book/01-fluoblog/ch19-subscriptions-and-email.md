@@ -560,8 +560,8 @@ The operator can now explain publishing-request success separately from email de
 
 ## Implementation References
 
-- [Queue README: Producers, Retries, Batches, and Shutdown](../../packages/queue/README.md), [Public Exports](../../packages/queue/src/index.ts)
-- [Job Serialization and Deduplication Key Implementation](../../packages/queue/src/service.ts), [Worker, Batch, and Shutdown Regression Tests](../../packages/queue/src/module.test.ts)
-- [Email README: Transports and Acceptance Results](../../packages/email/README.md), [Public Email Types](../../packages/email/src/types.ts)
-- [Partial Acceptance, Abort, and Shutdown Tests](../../packages/email/src/module.test.ts), [Email Public Exports](../../packages/email/src/index.ts)
-- [Redis README: Named Connections and Ownership](../../packages/redis/README.md), [Redis Public Exports](../../packages/redis/src/index.ts)
+- [Queue README: Producers, Retries, Batches, and Shutdown](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/README.md), [Public Exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/index.ts)
+- [Job Serialization and Deduplication Key Implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/service.ts), [Worker, Batch, and Shutdown Regression Tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/src/module.test.ts)
+- [Email README: Transports and Acceptance Results](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/email/README.md), [Public Email Types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/email/src/types.ts)
+- [Partial Acceptance, Abort, and Shutdown Tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/email/src/module.test.ts), [Email Public Exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/email/src/index.ts)
+- [Redis README: Named Connections and Ownership](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/README.md), [Redis Public Exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/src/index.ts)

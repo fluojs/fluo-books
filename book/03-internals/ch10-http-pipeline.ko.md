@@ -285,11 +285,11 @@ finish observer가 실패하는 경우에도 뒤의 정리가 중단되지 않�
 
 ## 소스와 확인 근거
 
-- [HTTP README](../../packages/http/README.ko.md), [HTTP 공개 export](../../packages/http/src/index.portable.ts)
-- [core README의 DI·scope·module 계약](../../packages/core/README.ko.md), [공개 export](../../packages/core/src/index.ts)
-- [handler mapping](../../packages/http/src/mapping.ts), [dispatcher](../../packages/http/src/dispatch/dispatcher.ts)
-- [guard 실행](../../packages/http/src/guards.ts), [interceptor chain](../../packages/http/src/interceptors.ts), [controller 호출과 DTO 경계](../../packages/http/src/dispatch/dispatch-handler-policy.ts)
-- [lifecycle 순서 테스트](../../packages/http/src/dispatch/dispatcher-lifecycle-ordering.test.ts), [취소 경로 테스트](../../packages/http/src/dispatch/dispatcher-cancellation.test.ts)
-- [HTTP runtime 계약](../../docs/architecture/http-runtime.ko.md)
+- [HTTP README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.ko.md), [HTTP 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/index.portable.ts)
+- [core README의 DI·scope·module 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts)
+- [handler mapping](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/mapping.ts), [dispatcher](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher.ts)
+- [guard 실행](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/guards.ts), [interceptor chain](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/interceptors.ts), [controller 호출과 DTO 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatch-handler-policy.ts)
+- [lifecycle 순서 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher-lifecycle-ordering.test.ts), [취소 경로 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher-cancellation.test.ts)
+- [HTTP runtime 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/http-runtime.ko.md)
 
 이 장의 실험은 dispatcher 내부 표면을 대상으로 설계했다. 실제 Fastify listener, 프록시, TLS 연결에서의 전송 결과나 지연 시간은 이 실험만으로 검증되지 않는다.

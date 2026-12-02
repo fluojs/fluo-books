@@ -529,9 +529,9 @@ Cancellation now runs only in eligible states, and a refund is an operation with
 
 ## Sources and Verification Scope
 
-- [Prisma README](../../packages/prisma/README.md), [public exports](../../packages/prisma/src/index.ts), [transaction types](../../packages/prisma/src/types.ts): `transaction()` and `current()`, nested boundary reuse, and strict mode.
-- [Prisma service implementation](../../packages/prisma/src/service.ts), [service integration tests](../../packages/prisma/src/vertical-slice.test.ts), [shutdown drain tests](../../packages/prisma/src/shutdown-drain-status.test.ts): evidence for transactions and client lifecycle.
-- [HTTP exception implementation](../../packages/http/src/exceptions.ts): 403, 404, and 409 mappings.
+- [Prisma README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md), [public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts), [transaction types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts): `transaction()` and `current()`, nested boundary reuse, and strict mode.
+- [Prisma service implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts), [service integration tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/vertical-slice.test.ts), [shutdown drain tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/shutdown-drain-status.test.ts): evidence for transactions and client lifecycle.
+- [HTTP exception implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts): 403, 404, and 409 mappings.
 - [The previous chapter's receipt records](./ch10-payment-webhooks.md), [editorial contract](../EDITORIAL.md): assumptions about the same order, amounts, and reservation lifecycle.
 
 This chapter's refund store and stock compensation are application-owned code. Fluo registration does not provide atomic external refunds or restart recovery. No real payments, refunds, or infrastructure changes were executed.

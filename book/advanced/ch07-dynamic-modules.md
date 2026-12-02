@@ -4,7 +4,7 @@
 # Chapter 7. Dynamic Modules and Factory Providers
 
 <!-- fluo:docs-navigation:start -->
-> **Previous edition — framework and contributor internals.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](../../docs/reference/package-surface.md) and [toolchain contract](../../docs/reference/toolchain-contract-matrix.md).
+> **Previous edition — framework and contributor internals.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.md) and [toolchain contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.md).
 >
 > [This volume's topic index](./toc.md) · [Book hub](../README.md)
 
@@ -195,7 +195,7 @@ class PrismaModule {
 
 This code shows that `forRoot()` itself first creates an options Provider, then binds the runtime Provider array containing that Provider to a new Module class. The unnamed registration exports `PrismaService` and default tokens, while named registrations export only their matching tokens and remain scoped. One static call therefore describes the whole registration surface.
 
-When several import paths reach the same registration class, the app counts it once. If separate calls to `forRoot(...)` or `forRootAsync(...)` produce the same identity, that app refuses to boot even with `duplicateProviderPolicy: 'warn'` or `'ignore'`. Independent apps can use the same name or registration class. To update an existing configuration, see [Migrate Prisma Registration](../../docs/getting-started/migrate-prisma-registration.md#resolve-duplicate-registrations).
+When several import paths reach the same registration class, the app counts it once. If separate calls to `forRoot(...)` or `forRootAsync(...)` produce the same identity, that app refuses to boot even with `duplicateProviderPolicy: 'warn'` or `'ignore'`. Independent apps can use the same name or registration class. To update an existing configuration, see [Migrate Prisma Registration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-prisma-registration.md#resolve-duplicate-registrations).
 
 This separation between "option production" and "service production" is an important Fluo design trait. When normalized options are registered as an actual Provider, Module configuration becomes observable to the package's own Provider factories. Consumer code should inject only the public facade Tokens exported by `@fluojs/prisma`, such as `PrismaService`, `PRISMA_CLIENT`, `PRISMA_OPTIONS`, or the named-token helpers. The normalized-options Token also carries internal registration identity and visibility metadata, so it intentionally remains an implementation detail.
 

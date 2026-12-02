@@ -465,11 +465,11 @@ pnpm exec vitest run src/accounts/password-hasher.test.ts
 
 ## 근거와 더 읽을 소스
 
-- [Prisma 등록·트랜잭션·수명주기 계약](../../packages/prisma/README.ko.md)
-- [Prisma 공개 export](../../packages/prisma/src/index.ts)
-- [모듈 등록과 전역 가시성 구현](../../packages/prisma/src/module.ts)
-- [현재 트랜잭션과 클라이언트 수명주기 구현](../../packages/prisma/src/service.ts)
-- [서비스 트랜잭션 경계 테스트](../../packages/prisma/src/vertical-slice.test.ts)
-- [종료와 활성 트랜잭션 경합 테스트](../../packages/prisma/src/lifecycle-race.test.ts)
+- [Prisma 등록·트랜잭션·수명주기 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)
+- [Prisma 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts)
+- [모듈 등록과 전역 가시성 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.ts)
+- [현재 트랜잭션과 클라이언트 수명주기 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts)
+- [서비스 트랜잭션 경계 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/vertical-slice.test.ts)
+- [종료와 활성 트랜잭션 경합 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/lifecycle-race.test.ts)
 
 [이전 장](./ch12-efficient-queries.ko.md) · [1권 목차](./toc.ko.md) · [다음 장](./ch14-authentication.ko.md)

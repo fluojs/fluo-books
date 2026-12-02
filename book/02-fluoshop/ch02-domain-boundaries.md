@@ -303,11 +303,11 @@ By the end of this chapter, public catalog reads and composition of post present
 
 ## Implementation References
 
-- [`@fluojs/core` README](../../packages/core/README.md), [public exports](../../packages/core/src/index.ts): Contracts for class-level injection and module declarations.
-- [`@fluojs/di` README](../../packages/di/README.md), [DI public exports](../../packages/di/src/index.ts): `Container`, `useExisting`, `override`, request scope, and disposal.
-- [Container tests](../../packages/di/src/container.test.ts): Evidence for actual registration, resolution, aliasing, replacement, and lifecycle behavior.
-- [DI error implementation](../../packages/di/src/errors.ts), [circular dependency error tests](../../packages/di/src/circular-dependency-error.test.ts): The distinction between deferred token lookup and rejection of an actual cycle.
-- [Module metadata tests](../../packages/core/src/module-defaults.test.ts): The scope a declaration check can verify.
+- [`@fluojs/core` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.md), [public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts): Contracts for class-level injection and module declarations.
+- [`@fluojs/di` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/README.md), [DI public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/index.ts): `Container`, `useExisting`, `override`, request scope, and disposal.
+- [Container tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.test.ts): Evidence for actual registration, resolution, aliasing, replacement, and lifecycle behavior.
+- [DI error implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/errors.ts), [circular dependency error tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/circular-dependency-error.test.ts): The distinction between deferred token lookup and rejection of an actual cycle.
+- [Module metadata tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/module-defaults.test.ts): The scope a declaration check can verify.
 - [Shared data contracts](../EDITORIAL.md): User identifiers, order states, and snapshot ownership.
 
 [Previous: Adding a Shop to the Existing Blog](./ch01-grow-the-blog.md) - [Volume 2 Contents](./toc.md) - [Next: Modeling a T-shirt as a Product](./ch03-catalog-and-money.md)

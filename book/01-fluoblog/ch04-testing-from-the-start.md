@@ -343,9 +343,9 @@ In the next chapter, the operator wants to save a post that is not finished yet.
 
 ## Evidence and Further Reading
 
-- [The official testing path and TDD layers](../../packages/testing/README.md), [Public exports](../../packages/testing/src/index.ts), [Testing requirements contract](../../docs/contracts/testing-guide.md)
-- [Virtual app implementation](../../packages/testing/src/module.ts), [Request builder and response types](../../packages/testing/src/http.ts), [Public app and module types](../../packages/testing/src/types.ts)
-- [Module builder implementation](../../packages/testing/src/module.ts), [Compilation failure and disposal regression tests](../../packages/testing/src/module.compile-failure.test.ts)
-- [Vite decorator transform boundary](../../packages/vite/README.md#decorator-transform-boundary), [Decorator transform implementation](../../packages/vite/src/decorators-plugin.ts)
+- [The official testing path and TDD layers](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/README.md), [Public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/index.ts), [Testing requirements contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/testing-guide.md)
+- [Virtual app implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/module.ts), [Request builder and response types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/http.ts), [Public app and module types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/types.ts)
+- [Module builder implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/module.ts), [Compilation failure and disposal regression tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/module.compile-failure.test.ts)
+- [Vite decorator transform boundary](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/README.md#decorator-transform-boundary), [Decorator transform implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/decorators-plugin.ts)
 
 [Previous: Moving Logic Out of the Controller](./ch03-modules-and-di.md) | [Volume 1 contents](./toc.md) | [Next: What Makes a Draft Different from a Published Post?](./ch05-post-domain.md)

@@ -267,9 +267,9 @@ By the end of this chapter, readers can read the first post through a list and a
 
 ## Evidence and Further Reading
 
-- [HTTP decorator, DTO, and route-path contracts](../../packages/http/README.md), [Public portable exports](../../packages/http/src/index.portable.ts)
-- [Decorator implementation](../../packages/http/src/decorators.ts), [Path mapping and parameter tests](../../packages/http/src/mapping.test.ts)
-- [HTTP exceptions and error response types](../../packages/http/src/exceptions.ts), [Request dispatcher tests](../../packages/http/src/dispatch/dispatcher.test.ts)
-- [The preserved CLI starter's root module and greeting configuration](../../packages/cli/src/new/scaffold.ts)
+- [HTTP decorator, DTO, and route-path contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.md), [Public portable exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/index.portable.ts)
+- [Decorator implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/decorators.ts), [Path mapping and parameter tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/mapping.test.ts)
+- [HTTP exceptions and error response types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts), [Request dispatcher tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher.test.ts)
+- [The preserved CLI starter's root module and greeting configuration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cli/src/new/scaffold.ts)
 
 [Previous: Building FluoBlog's First Execution Path](./ch01-first-app.md) | [Volume 1 contents](./toc.md) | [Next: Moving Logic Out of the Controller](./ch03-modules-and-di.md)

@@ -24,7 +24,7 @@
 
 ## 패키지를 넓게 쓰되 한 앱에 모두 넣지는 않는다
 
-현재 공개 패키지 43개를 본문과 비교 실습에 배치했다. 기본 구조와 HTTP, 인증, 저장소, 알림, 메시징, 운영, React와 런타임 어댑터를 제품의 요구에 맞춰 도입한다. [확정 목차 데이터](./series.json)는 장별 패키지 연결을 기록한다. 실제 지원 범위는 [패키지 표면](../docs/reference/package-surface.ko.md)과 담당 README를 확인한다.
+현재 공개 패키지 43개를 본문과 비교 실습에 배치했다. 기본 구조와 HTTP, 인증, 저장소, 알림, 메시징, 운영, React와 런타임 어댑터를 제품의 요구에 맞춰 도입한다. [확정 목차 데이터](./series.json)는 장별 패키지 연결을 기록한다. 실제 지원 범위는 [패키지 표면](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)과 담당 README를 확인한다.
 
 본문은 Node.js 24, pnpm 10, Fastify, PostgreSQL과 Prisma를 일관된 기준으로 삼는다. Node.js 리스너 패키지의 지원 범위는 `>=24.0.0 <27`이며, 책의 기본 실습은 24.x로 진행한다. 2권의 전송·Drizzle·Mongoose 장과 3권의 런타임 장은 같은 요구를 다른 구현으로 비교하는 실습이다. 여러 ORM이나 브로커를 배우기 위해 운영 앱에 모두 동시에 설치하도록 요구하지 않는다.
 
@@ -32,9 +32,9 @@
 
 새 본문은 book/01-fluoblog, book/02-fluoshop, book/03-internals에 있다. 독자가 작성하는 애플리케이션 파일, 설명용 부분 구현, 실제 저장소의 구현 근거를 구분한다. 본문이 모든 장의 완성 애플리케이션을 저장소에 이미 제공한다고 가정하지 않는다. 외부 데이터베이스·메일·브로커·결제사 실험에는 필요한 환경과 재현 절차가 있다.
 
-[짧은 FluoBlog HTTP 실습](../apps/docs/content/docs/tutorial/index.mdx)과 [초기 실행 체크포인트](../examples/fluo-blog/README.ko.md)는 첫 라우트·DI·검증 경로를 확인하는 보조 자료다. 책 전체를 대체하거나 뒤의 데이터베이스·인증·상거래 기능까지 구현한 완성본은 아니다. [공식 예제 목록](../examples/README.ko.md)은 각 예제의 검증 범위를 설명한다.
+[짧은 FluoBlog HTTP 실습](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/index.mdx)과 [초기 실행 체크포인트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/fluo-blog/README.ko.md)는 첫 라우트·DI·검증 경로를 확인하는 보조 자료다. 책 전체를 대체하거나 뒤의 데이터베이스·인증·상거래 기능까지 구현한 완성본은 아니다. [공식 예제 목록](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/README.ko.md)은 각 예제의 검증 범위를 설명한다.
 
-패키지 API와 수명주기는 [행동 계약](../docs/contracts/behavioral-contract-policy.ko.md)과 담당 README가 기준이다. Outbox, 영속 Saga 상태, 결제 대사, 파일 저장소와 같은 애플리케이션 설계를 패키지가 자동 제공하는 기능으로 설명하지 않는다. 프레임워크 계약과 제품의 정책은 서로 다른 책임이다.
+패키지 API와 수명주기는 [행동 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/behavioral-contract-policy.ko.md)과 담당 README가 기준이다. Outbox, 영속 Saga 상태, 결제 대사, 파일 저장소와 같은 애플리케이션 설계를 패키지가 자동 제공하는 기능으로 설명하지 않는다. 프레임워크 계약과 제품의 정책은 서로 다른 책임이다.
 
 ## 이전 판과 안정 링크
 

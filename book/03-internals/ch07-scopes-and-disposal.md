@@ -253,13 +253,13 @@ We can now explain both who injects whom in the order code and how long those re
 
 ## Source References
 
-- [DI README: scopes, disposal, and retry ownership](../../packages/di/README.md), [public Disposable contract](../../packages/di/src/types.ts)
-- [Cache ownership, materialization, and disposal implementation](../../packages/di/src/container.ts)
-- [Tests for the public container construction boundary](../../packages/di/src/container-construction-boundary.test.ts)
-- [Tests for disposal order across single and multi caches](../../packages/di/src/container-disposal-order.test.ts)
-- [Tests for failed hook retention and retries](../../packages/di/src/container-disposal-retry.test.ts)
-- [Tests for direct-call and parent-call ownership](../../packages/di/src/container-disposal-ownership.test.ts)
-- [Tests for scopes, nested children, and replacement disposal](../../packages/di/src/container.test.ts)
-- [The distinction between runtime lifecycle and DI disposal](../../packages/runtime/README.md)
+- [DI README: scopes, disposal, and retry ownership](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/README.md), [public Disposable contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/types.ts)
+- [Cache ownership, materialization, and disposal implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.ts)
+- [Tests for the public container construction boundary](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-construction-boundary.test.ts)
+- [Tests for disposal order across single and multi caches](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-disposal-order.test.ts)
+- [Tests for failed hook retention and retries](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-disposal-retry.test.ts)
+- [Tests for direct-call and parent-call ownership](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-disposal-ownership.test.ts)
+- [Tests for scopes, nested children, and replacement disposal](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.test.ts)
+- [The distinction between runtime lifecycle and DI disposal](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.md)
 
 [Previous Chapter](./ch06-resolution-algorithms.md) | [Volume 3 Contents](./toc.md) | [Next Chapter](./ch08-module-compilation.md)

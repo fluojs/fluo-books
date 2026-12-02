@@ -211,13 +211,13 @@ We can now explain which token the cart and orders use to share the same policy.
 
 ## Source References
 
-- [DI README: provider forms and public contracts](../../packages/di/README.md)
-- [DI public exports](../../packages/di/src/index.ts), [Provider and NormalizedProvider types](../../packages/di/src/types.ts)
-- [Normalization and token, strategy, and injection validation implementation](../../packages/di/src/provider-normalization.ts)
-- [Registration, replacement, and inspection snapshot implementation](../../packages/di/src/container.ts)
-- [Regression tests for invalid provider input](../../packages/di/src/provider-validation.test.ts)
-- [Tests for wrapper immutability, aliases, and multi registration](../../packages/di/src/container.test.ts)
-- [Regression tests for replacement call atomicity](../../packages/di/src/container-override-atomicity-regression.test.ts)
-- [Core's explicit injection decorator contract](../../packages/core/README.md), [implementation](../../packages/core/src/decorators.ts)
+- [DI README: provider forms and public contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/README.md)
+- [DI public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/index.ts), [Provider and NormalizedProvider types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/types.ts)
+- [Normalization and token, strategy, and injection validation implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/provider-normalization.ts)
+- [Registration, replacement, and inspection snapshot implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.ts)
+- [Regression tests for invalid provider input](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/provider-validation.test.ts)
+- [Tests for wrapper immutability, aliases, and multi registration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.test.ts)
+- [Regression tests for replacement call atomicity](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-override-atomicity-regression.test.ts)
+- [Core's explicit injection decorator contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.md), [implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/decorators.ts)
 
 [Previous Chapter](./ch04-custom-decorators.md) | [Volume 3 Contents](./toc.md) | [Next Chapter](./ch06-resolution-algorithms.md)

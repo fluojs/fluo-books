@@ -555,9 +555,9 @@ FluoBlog can now save drafts with files attached and serve those bytes to reader
 
 ## Implementation References
 
-- [HTTP README: Multipart DTOs](../../packages/http/README.md), [Public Exports](../../packages/http/src/index.portable.ts)
-- [File, Request, and Response Types](../../packages/http/src/types.ts), [Tests for Array Binding and Distinguishing Absence](../../packages/http/src/adapters/binding.test.ts)
-- [Download Filename Header Implementation](../../packages/http/src/header-helpers.ts), [Header Helper Tests](../../packages/http/src/header-helpers.test.ts)
-- [Fastify README: Buffered and Stream Multipart](../../packages/platform-fastify/README.md), [Size Limits and Adapter Implementation](../../packages/platform-fastify/src/adapter.ts)
-- [Fastify Multipart Regression Tests](../../packages/platform-fastify/src/adapter.test.ts)
-- [Prisma Transaction and Global Registration Contracts](../../packages/prisma/README.md), [Passport Optional Authentication and Scope Checks](../../packages/passport/src/guard.ts)
+- [HTTP README: Multipart DTOs](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.md), [Public Exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/index.portable.ts)
+- [File, Request, and Response Types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/types.ts), [Tests for Array Binding and Distinguishing Absence](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/adapters/binding.test.ts)
+- [Download Filename Header Implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/header-helpers.ts), [Header Helper Tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/header-helpers.test.ts)
+- [Fastify README: Buffered and Stream Multipart](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/README.md), [Size Limits and Adapter Implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/src/adapter.ts)
+- [Fastify Multipart Regression Tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/src/adapter.test.ts)
+- [Prisma Transaction and Global Registration Contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md), [Passport Optional Authentication and Scope Checks](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/src/guard.ts)

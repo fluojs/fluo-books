@@ -257,12 +257,12 @@ Node24·pnpm10 환경에서 위 명령으로 네 테스트를 실행한다. 기�
 
 ## 근거 소스
 
-- [DI README: 순환·optional·스코프 계약](../../packages/di/README.ko.md), [공개 export](../../packages/di/src/index.ts)
-- [해석·Promise 캐시·대기 관계·계획 무효화 구현](../../packages/di/src/container.ts)
-- [순환 오류와 구조화된 오류 맥락](../../packages/di/src/errors.ts)
-- [다이아몬드·별칭·multi·계획 캐시 테스트](../../packages/di/src/container.test.ts)
-- [진행 중 singleton/request 해석의 순환 회귀 테스트](../../packages/di/src/container-lifecycle-regression.test.ts)
-- [주입 래퍼 호환성 테스트](../../packages/di/src/inject-wrapper-compatibility.test.ts)
-- [multi 의존성의 스코프 사전 검증 테스트](../../packages/di/src/container-multi-provider-scope-validation-regression.test.ts)
+- [DI README: 순환·optional·스코프 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/index.ts)
+- [해석·Promise 캐시·대기 관계·계획 무효화 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.ts)
+- [순환 오류와 구조화된 오류 맥락](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/errors.ts)
+- [다이아몬드·별칭·multi·계획 캐시 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.test.ts)
+- [진행 중 singleton/request 해석의 순환 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-lifecycle-regression.test.ts)
+- [주입 래퍼 호환성 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/inject-wrapper-compatibility.test.ts)
+- [multi 의존성의 스코프 사전 검증 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-multi-provider-scope-validation-regression.test.ts)
 
 [이전 장](./ch05-provider-normalization.ko.md) · [3권 목차](./toc.ko.md) · [다음 장](./ch07-scopes-and-disposal.ko.md)

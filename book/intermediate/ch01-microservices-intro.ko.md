@@ -4,7 +4,7 @@
 # Chapter 1. Microservice Architecture and fluo Strategy
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -90,7 +90,7 @@ fluo의 가치는 비즈니스 핸들러, DTO, DI 구조를 일관되게 유지�
 
 ### 1.2.3 Transport Capability Chooser
 
-첫 선택은 protocol 이름이 아니라 capability 경계를 기준으로 하세요. 아래의 `Streaming`은 fluo의 server/client/bidirectional streaming API를 뜻합니다. Redis Streams는 durable broker 자료구조이지만 해당 RPC streaming API를 노출하지 않습니다. 정식 package 계약과 source evidence index는 [package README matrix](../../packages/microservices/README.ko.md#트랜스포트-기능-매트릭스)에 있습니다.
+첫 선택은 protocol 이름이 아니라 capability 경계를 기준으로 하세요. 아래의 `Streaming`은 fluo의 server/client/bidirectional streaming API를 뜻합니다. Redis Streams는 durable broker 자료구조이지만 해당 RPC streaming API를 노출하지 않습니다. 정식 package 계약과 source evidence index는 [package README matrix](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/README.ko.md#트랜스포트-기능-매트릭스)에 있습니다.
 
 | 트랜스포트 | `send()` | `emit()` | Streaming | Durability | 리소스 소유권 |
 | --- | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ fluo의 가치는 비즈니스 핸들러, DTO, DI 구조를 일관되게 유지�
 | [MQTT](./ch07-mqtt.ko.md) | 지원 — 상관관계가 유지된 reply topic | 지원 — client publish callback | 미지원 | QoS/retain에 의존 — retained value는 history가 아니라 snapshot이며 fluo는 handler-completion 보장을 추가하지 않음 | URL로 생성한 client는 fluo가 닫고, 전달받은 client는 caller-owned로 유지 |
 | [gRPC](./ch08-grpc.ko.md) | 지원 — unary response | 지원 — 원격 unary acknowledgement | Server, client, bidirectional | 없음 — broker persistence/replay가 없는 point-to-point RPC | fluo가 cached outbound client와 직접 생성한 server를 닫고, 전달받은 server는 caller-owned로 유지 |
 
-실행 가능한 `fluo new` preset은 [package chooser](../../docs/reference/package-chooser.ko.md#마이크로서비스-스타터-만들기)에서 확인하세요. Redis Pub/Sub은 지원되는 수동 adapter이지만 event-only이며, 목록에 있는 generated transport preset에는 포함되지 않습니다.
+실행 가능한 `fluo new` preset은 [package chooser](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-chooser.ko.md#마이크로서비스-스타터-만들기)에서 확인하세요. Redis Pub/Sub은 지원되는 수동 adapter이지만 event-only이며, 목록에 있는 generated transport preset에는 포함되지 않습니다.
 
 ## 1.3 Strategic Advantages
 

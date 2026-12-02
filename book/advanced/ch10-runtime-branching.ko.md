@@ -4,7 +4,7 @@
 # Chapter 10. Runtime Branching: Node vs Web vs Edge
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 프레임워크·기여자 내부 구조 참고 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 프레임워크·기여자 내부 구조 참고 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -177,7 +177,7 @@ export { APPLICATION_LOGGER, PLATFORM_SHELL } from './tokens.js';
 export * from './types.js';
 ```
 
-root barrel은 의도적으로 `renderRuntimeDiagnosticsMermaid()`를 생략합니다. 이는 `path:packages/runtime/src/health/diagnostics.ts`에 남아 있는 internal implementation detail입니다. Mermaid graph rendering이 필요한 consumer는 root runtime import 대신 public [`@fluojs/studio` diagnostics contract](../../packages/studio/README.ko.md)를 사용해야 합니다.
+root barrel은 의도적으로 `renderRuntimeDiagnosticsMermaid()`를 생략합니다. 이는 `path:packages/runtime/src/health/diagnostics.ts`에 남아 있는 internal implementation detail입니다. Mermaid graph rendering이 필요한 consumer는 root runtime import 대신 public [`@fluojs/studio` diagnostics contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/studio/README.ko.md)를 사용해야 합니다.
 
 공유 `UploadedFile` 계약은 멀티파트 payload byte를 runtime-neutral `Uint8Array`로 유지합니다. 따라서 Web adapter는 Node.js `Buffer` global이 필요하지 않으며, Buffer 전용 API가 필요한 Node 애플리케이션 코드는 해당 경계에서 `Buffer.from(file.buffer)`로 명시적으로 변환해야 합니다.
 
@@ -537,7 +537,7 @@ const app = await FluoFactory.create(AppModule, {
 await app.listen();
 ```
 
-첫 발췌는 기존 클래스의 static 생성 메서드입니다. Port/body 기본값과 검증, compression/multipart 전달, 실제 constructor 호출을 소유하며 다른 생성 factory를 호출하지 않습니다. 다음은 현재 권장 application recipe다. `shutdownTimeoutMs: 10_000`은 Node adapter의 request drain bound이고, `createNodeShutdownSignalRegistration()`의 host force-exit bound는 별도로 기본 30초다. 공개 constructor와 instance lifecycle은 그대로이므로 DI token과 `instanceof`가 유지됩니다. [마이그레이션](../../docs/getting-started/migrate-node-adapter-create.ko.md)은 제거된 import와 options 이전을 설명합니다.
+첫 발췌는 기존 클래스의 static 생성 메서드입니다. Port/body 기본값과 검증, compression/multipart 전달, 실제 constructor 호출을 소유하며 다른 생성 factory를 호출하지 않습니다. 다음은 현재 권장 application recipe다. `shutdownTimeoutMs: 10_000`은 Node adapter의 request drain bound이고, `createNodeShutdownSignalRegistration()`의 host force-exit bound는 별도로 기본 30초다. 공개 constructor와 instance lifecycle은 그대로이므로 DI token과 `instanceof`가 유지됩니다. [마이그레이션](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-node-adapter-create.ko.md)은 제거된 import와 options 이전을 설명합니다.
 
 테스트는 의도된 public contract를 설명합니다. `path:packages/platform-nodejs/src/node/node.test.ts:16-32`은 adapter 기본 포트가 `process.env.PORT`가 아니라 `3000`임을 보여 줍니다. 이것도 explicitness choice입니다. Node-specific convenience가 ambient process configuration을 묵시적으로 끌고 들어오지 못하게 합니다.
 

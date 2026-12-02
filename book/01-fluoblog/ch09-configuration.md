@@ -324,20 +324,20 @@ FluoBlog has now separated development and production addresses from source code
 
 This chapter explains the Docs configuration and startup order through a single FluoBlog snapshot. Allowed URLs, strict ports, and env file selection are application policy, distinct from the registration API's defaults.
 
-- [Documentation authority and the Book's role](../../docs/contracts/documentation-authority.md)
-- [Configuration loading, precedence, and validation contracts](../../docs/architecture/config-and-environments.md)
-- [Configuration validation, metadata preparation, and bootstrap boundaries](../../docs/getting-started/bootstrap-paths.md)
+- [Documentation authority and the Book's role](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/documentation-authority.md)
+- [Configuration loading, precedence, and validation contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/config-and-environments.md)
+- [Configuration validation, metadata preparation, and bootstrap boundaries](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/bootstrap-paths.md)
 
 ## Supporting Implementations and Contracts
 
-- [Configuration package registration, precedence, and runtime environment contracts](../../packages/config/README.md)
-- [Public exports](../../packages/config/src/index.ts) and [configuration option types](../../packages/config/src/types.ts)
-- [File input, undefined-value removal, merging, and validation implementation](../../packages/config/src/load.ts)
-- [Module registration and snapshot provision](../../packages/config/src/module.ts)
-- [Read and clone implementation](../../packages/config/src/service.ts)
-- [Contract tests for multiple env files, empty lists, and watch](../../packages/config/src/load-env-file-paths.test.ts)
-- [Object and array merge contract tests](../../packages/config/src/load-merge-contract.test.ts)
-- [Startup ordering contract for configuration snapshots and HTTP adapters](../../docs/getting-started/migrate-from-nestjs.md)
-- [Fastify static factory and startup options](../../packages/platform-fastify/src/adapter.ts)
+- [Configuration package registration, precedence, and runtime environment contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/README.md)
+- [Public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/index.ts) and [configuration option types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/types.ts)
+- [File input, undefined-value removal, merging, and validation implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/load.ts)
+- [Module registration and snapshot provision](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/module.ts)
+- [Read and clone implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/service.ts)
+- [Contract tests for multiple env files, empty lists, and watch](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/load-env-file-paths.test.ts)
+- [Object and array merge contract tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/load-merge-contract.test.ts)
+- [Startup ordering contract for configuration snapshots and HTTP adapters](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-from-nestjs.md)
+- [Fastify static factory and startup options](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/src/adapter.ts)
 
 [Previous: Building an API Contract Users Can Understand](./ch08-api-contracts.md) - [Volume 1 Contents](./toc.md) - [Next: Moving Posts from Memory to the Database](./ch10-prisma-persistence.md)

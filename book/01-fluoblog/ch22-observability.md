@@ -524,10 +524,10 @@ FluoBlog is now ready to explain its state after a slowdown or failure. But what
 
 ## Implementation References
 
-- [Metrics registration, Registry ownership, and endpoint protection contracts](../../packages/metrics/README.md)
-- [HTTP collector implementation for labels, errors, and measurement intervals](../../packages/metrics/src/http-metrics-middleware.ts)
-- [Custom collector creation API](../../packages/metrics/src/metrics-service.ts)
-- [Scrape and access-failure tests through actual requests](../../packages/metrics/src/metrics-module.request.test.ts)
-- [HTTP observation and correlation contracts](../../packages/http/README.md)
-- [AccessLogEvent and observer implementation](../../packages/http/src/access-log-observer.ts)
-- [Tests for correlation, end outcomes, and awaiting sinks](../../packages/http/src/access-log-observer.test.ts)
+- [Metrics registration, Registry ownership, and endpoint protection contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/metrics/README.md)
+- [HTTP collector implementation for labels, errors, and measurement intervals](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/metrics/src/http-metrics-middleware.ts)
+- [Custom collector creation API](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/metrics/src/metrics-service.ts)
+- [Scrape and access-failure tests through actual requests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/metrics/src/metrics-module.request.test.ts)
+- [HTTP observation and correlation contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.md)
+- [AccessLogEvent and observer implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/access-log-observer.ts)
+- [Tests for correlation, end outcomes, and awaiting sinks](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/access-log-observer.test.ts)

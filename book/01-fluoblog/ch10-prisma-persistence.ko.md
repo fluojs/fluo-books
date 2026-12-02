@@ -700,13 +700,13 @@ pnpm exec vitest run test/post-storage.integration.test.ts
 
 ## 근거가 되는 구현과 계약
 
-- [Prisma 통합의 등록·수명주기·트랜잭션 계약](../../packages/prisma/README.ko.md)
-- [공개 export](../../packages/prisma/src/index.ts)와 [Prisma peer 의존성 범위](../../packages/prisma/package.json)
-- [동기·비동기 모듈 등록 구현](../../packages/prisma/src/module.ts)
-- [클라이언트 경계와 트랜잭션 타입](../../packages/prisma/src/types.ts)
-- [`current()`와 연결 수명주기 구현](../../packages/prisma/src/service.ts)
-- [컨테이너별 등록·수명주기 테스트](../../packages/prisma/src/module.test.ts)
-- [비동기 전역 등록의 형제 모듈 가시성 테스트](../../packages/prisma/src/module-global-visibility.test.ts)
-- [HTTP·서비스·저장소 연결 실험](../../packages/prisma/src/vertical-slice.test.ts)
+- [Prisma 통합의 등록·수명주기·트랜잭션 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)
+- [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts)와 [Prisma peer 의존성 범위](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/package.json)
+- [동기·비동기 모듈 등록 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.ts)
+- [클라이언트 경계와 트랜잭션 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts)
+- [`current()`와 연결 수명주기 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts)
+- [컨테이너별 등록·수명주기 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.test.ts)
+- [비동기 전역 등록의 형제 모듈 가시성 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module-global-visibility.test.ts)
+- [HTTP·서비스·저장소 연결 실험](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/vertical-slice.test.ts)
 
 [이전: 환경이 달라도 같은 코드 실행하기](./ch09-configuration.ko.md) · [1권 목차](./toc.ko.md) · [다음: 글 발행을 하나의 작업으로 보장하기](./ch11-publishing-transactions.ko.md)

@@ -355,8 +355,8 @@ describe('Post transitions', () => {
 ## 근거와 이어 읽기
 
 - [편집 계약](../EDITORIAL.ko.md)과 [확정 목차 manifest](../series.json): 게시글 필드와 제품 연속성의 기준이다.
-- [`@fluojs/core` README](../../packages/core/README.ko.md), [공개 export](../../packages/core/src/index.ts): 클래스 수준 `@Inject`, 모듈 등록, 기본 singleton 범위의 근거다.
-- [`@fluojs/http` 예외 구현](../../packages/http/src/exceptions.ts): 다음 장에서 도메인 실패를 HTTP 실패로 번역할 경계다.
-- [`@fluojs/validation` 테스트](../../packages/validation/src/validation.test.ts): 입력 검증과 도메인 상태 전이를 혼동하지 않고 나눌 근거다. 이 장의 게시글 규칙 자체는 Fluo 패키지 API가 아니라 본문에서 정의한 애플리케이션 코드다.
+- [`@fluojs/core` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts): 클래스 수준 `@Inject`, 모듈 등록, 기본 singleton 범위의 근거다.
+- [`@fluojs/http` 예외 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts): 다음 장에서 도메인 실패를 HTTP 실패로 번역할 경계다.
+- [`@fluojs/validation` 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/validation/src/validation.test.ts): 입력 검증과 도메인 상태 전이를 혼동하지 않고 나눌 근거다. 이 장의 게시글 규칙 자체는 Fluo 패키지 API가 아니라 본문에서 정의한 애플리케이션 코드다.
 
 [이전: 동작을 증명하면서 개발하기](./ch04-testing-from-the-start.ko.md) · [1권 목차](./toc.ko.md) · [다음: 외부 입력을 내부 데이터로 바꾸기](./ch06-request-boundaries.ko.md)

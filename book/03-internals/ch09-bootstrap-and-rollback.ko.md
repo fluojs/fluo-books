@@ -214,11 +214,11 @@ cleanup 실패 실험에서는 단순히 rejection만 기대하지 않는다. �
 
 ## 소스와 확인 근거
 
-- [runtime README와 공개 API](../../packages/runtime/README.ko.md), [root export](../../packages/runtime/src/index.ts)
-- [bootstrap·lifecycle·application 구현](../../packages/runtime/src/bootstrap.ts)
-- [bootstrap 회귀 테스트](../../packages/runtime/src/bootstrap.test.ts), [application 경합과 종료 테스트](../../packages/runtime/src/application.test.ts)
-- [종료 phase 완료 추적](../../packages/runtime/src/retryable-shutdown.ts), [플랫폼 lifecycle 테스트](../../packages/runtime/src/platform-shell.lifecycle.test.ts)
-- [시작과 종료의 동작 계약](../../docs/architecture/lifecycle-and-shutdown.ko.md)
-- [명시적 DI와 모듈 등록](../../packages/core/README.ko.md)
+- [runtime README와 공개 API](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.ko.md), [root export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/index.ts)
+- [bootstrap·lifecycle·application 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/bootstrap.ts)
+- [bootstrap 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/bootstrap.test.ts), [application 경합과 종료 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/application.test.ts)
+- [종료 phase 완료 추적](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/retryable-shutdown.ts), [플랫폼 lifecycle 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/platform-shell.lifecycle.test.ts)
+- [시작과 종료의 동작 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/lifecycle-and-shutdown.ko.md)
+- [명시적 DI와 모듈 등록](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md)
 
 이 장의 코드와 예상 사건 순서는 현재 소스·계약을 근거로 작성했다. 본문 실험의 Node24 실행, 실제 DB 연결의 종료, OS signal과 listener drain은 여기서 수행한 검증 결과가 아니다.

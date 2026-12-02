@@ -240,7 +240,7 @@ await prisma.transaction(async () => {
 
 ## 동시 miss를 소스 계약으로 실험하기
 
-앞의 fail-soft reader는 의도적으로 `get → DB → set`을 드러냈다. 단점은 cold key로 요청이 동시에 오면 같은 본문 조회를 중복 수행할 수 있다는 것이다. `CacheService.remember()`는 같은 서비스 인스턴스 안에서 동일 key의 동시 miss를 하나의 loader로 합친다. 기본 `'throw'` 정책은 store 실패도 reject한다. [API 소유자의 `rememberCacheErrors: 'bypass'`](../../packages/cache-manager/README.ko.md#remember-저장소-오류-정책)를 선택하면 store 실패만 우회하면서 병합과 같은 인스턴스의 무효화를 유지하고, 원본 실패는 그대로 전파한다. 위 수동 예제의 `null` 비저장과 애플리케이션 소유 삭제 정책은 별도 선택이므로 이를 기계적으로 대체하지 않는다.
+앞의 fail-soft reader는 의도적으로 `get → DB → set`을 드러냈다. 단점은 cold key로 요청이 동시에 오면 같은 본문 조회를 중복 수행할 수 있다는 것이다. `CacheService.remember()`는 같은 서비스 인스턴스 안에서 동일 key의 동시 miss를 하나의 loader로 합친다. 기본 `'throw'` 정책은 store 실패도 reject한다. [API 소유자의 `rememberCacheErrors: 'bypass'`](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/README.ko.md#remember-저장소-오류-정책)를 선택하면 store 실패만 우회하면서 병합과 같은 인스턴스의 무효화를 유지하고, 원본 실패는 그대로 전파한다. 위 수동 예제의 `null` 비저장과 애플리케이션 소유 삭제 정책은 별도 선택이므로 이를 기계적으로 대체하지 않는다.
 
 다음 `src/posts/cache-contract.test.ts`는 실제 공개 `CacheService`와 `MemoryStore`를 사용하는 완전한 Vitest 테스트다. 애플리케이션 HTTP 테스트나 실제 Redis 검증이라고 부르지 않는다. `Promise.withResolvers()`는 Node24에서 사용할 수 있고, loader 시작 신호를 기다리므로 우연한 microtask 순서나 sleep에 기대지 않는다. 테스트 timeout은 누락된 신호를 실패로 끝내는 상한이다.
 
@@ -316,7 +316,7 @@ jitter는 서로 다른 키의 만료를 분산할 뿐 단일 인기 키의 동�
 
 ## key queue 없이 캐시 값 하나를 갱신하기
 
-같은 숫자를 두 요청이 읽고 각각 1을 더해 `set()`하면 한 번의 증가가 사라질 수 있다. 앱의 key별 promise queue로 이를 감싸기보다 [cache-manager README의 원자 갱신 계약](../../packages/cache-manager/README.ko.md#원자-갱신)을 사용한다. 이 실험은 캐시 산술만 보여 준다. 조회수 영속화, 인증 실패 횟수, 차단 시간, 재고 정책을 추가하지 않으며 앞의 불변 본문 reader도 바꾸지 않는다.
+같은 숫자를 두 요청이 읽고 각각 1을 더해 `set()`하면 한 번의 증가가 사라질 수 있다. 앱의 key별 promise queue로 이를 감싸기보다 [cache-manager README의 원자 갱신 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/README.ko.md#원자-갱신)을 사용한다. 이 실험은 캐시 산술만 보여 준다. 조회수 영속화, 인증 실패 횟수, 차단 시간, 재고 정책을 추가하지 않으며 앞의 불변 본문 reader도 바꾸지 않는다.
 
 다음은 `src/posts/cache-update.experiment.ts`로 옮길 수 있는 독립 실행 파일이다. 기존 앱 모듈을 교체하는 코드가 아니다. Module 등록과 공개 DI를 거치며, 앱에는 pending map이나 key queue가 없다.
 
@@ -415,12 +415,12 @@ FluoBlog는 불변 공개 본문을 재사용하고, 동적으로 늘어나는 �
 
 ## 구현 근거
 
-- [원자 갱신 API 원본](../../packages/cache-manager/README.ko.md#원자-갱신), [순수 reducer와 TTL](../../packages/cache-manager/src/atomic-update.ts)
-- [원자 갱신 회귀](../../packages/cache-manager/src/cache-update.test.ts), [queue 없는 앱 consumer](../../packages/cache-manager/src/cache-update.consumer.test.ts), [실제 Redis fixture](../../packages/cache-manager/test/redis-update.native.test.ts)
+- [원자 갱신 API 원본](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/README.ko.md#원자-갱신), [순수 reducer와 TTL](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/atomic-update.ts)
+- [원자 갱신 회귀](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/cache-update.test.ts), [queue 없는 앱 consumer](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/cache-update.consumer.test.ts), [실제 Redis fixture](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/test/redis-update.native.test.ts)
 - `update`는 기존 `CacheObservation` event를 내보내지 않는다. 아래 observer 근거를 update 계측으로 해석하지 않는다.
-- [Cache-manager README: TTL·키·실패·observer](../../packages/cache-manager/README.ko.md), [공개 export](../../packages/cache-manager/src/index.ts)
-- [CacheService의 remember·del·reset](../../packages/cache-manager/src/service.ts), [메모리 보관과 만료 구현](../../packages/cache-manager/src/stores/memory-store.ts)
-- [캐시 계약 테스트](../../packages/cache-manager/src/cache-service.test.ts), [독립 key 동시 실행 테스트](../../packages/cache-manager/src/cache-service.concurrency.test.ts)
-- [모듈 설정과 client 해석](../../packages/cache-manager/src/module.ts), [HTTP 인터셉터 회귀 테스트](../../packages/cache-manager/src/interceptor.contract-regression.test.ts)
-- [Redis README: TTL 코덱과 연결 수명주기](../../packages/redis/README.ko.md), [Redis 공개 export](../../packages/redis/src/index.ts)
-- [커밋 후 실행의 공통 계약](../../docs/architecture/transactions.ko.md), [Prisma after-commit API](../../packages/prisma/README.ko.md), [회귀 검증 대상](../../packages/prisma/src/after-commit.test.ts)
+- [Cache-manager README: TTL·키·실패·observer](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/index.ts)
+- [CacheService의 remember·del·reset](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/service.ts), [메모리 보관과 만료 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/stores/memory-store.ts)
+- [캐시 계약 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/cache-service.test.ts), [독립 key 동시 실행 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/cache-service.concurrency.test.ts)
+- [모듈 설정과 client 해석](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/module.ts), [HTTP 인터셉터 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cache-manager/src/interceptor.contract-regression.test.ts)
+- [Redis README: TTL 코덱과 연결 수명주기](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/README.ko.md), [Redis 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/redis/src/index.ts)
+- [커밋 후 실행의 공통 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md), [Prisma after-commit API](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md), [회귀 검증 대상](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/after-commit.test.ts)

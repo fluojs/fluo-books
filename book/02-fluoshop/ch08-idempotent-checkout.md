@@ -492,11 +492,11 @@ FluoShop can now reliably turn purchase intent into an order. A new attempt succ
 
 ## Evidence and Further Reading
 
-- [HTTP public API and preservation of header shapes](../../packages/http/README.md)
-- [HTTP public exports](../../packages/http/src/index.portable.ts), [Principal and RequestContext types](../../packages/http/src/types.ts)
-- [HTTP error constructors and serialization](../../packages/http/src/exceptions.ts), [header helper contract tests](../../packages/http/src/header-helpers.test.ts)
-- [Prisma facade, strict mode, and transaction options](../../packages/prisma/README.md)
-- [Transaction implementation](../../packages/prisma/src/service.ts), [module and transaction contract tests](../../packages/prisma/src/module.test.ts)
+- [HTTP public API and preservation of header shapes](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.md)
+- [HTTP public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/index.portable.ts), [Principal and RequestContext types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/types.ts)
+- [HTTP error constructors and serialization](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts), [header helper contract tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/header-helpers.test.ts)
+- [Prisma facade, strict mode, and transaction options](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md)
+- [Transaction implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts), [module and transaction contract tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.test.ts)
 - [Price quotes and fingerprints](./ch05-cart-and-pricing.md), [inventory reservations and rollback](./ch07-inventory-concurrency.md)
 
 [Previous: What If Two People Buy the Last T-Shirt?](./ch07-inventory-concurrency.md) | [Volume 2 Contents](./toc.md) | [Next: Keeping the Payment Provider Outside the Application](./ch09-payment-boundary.md)

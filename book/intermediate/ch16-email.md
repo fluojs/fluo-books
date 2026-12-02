@@ -3,10 +3,10 @@
 
 # Chapter 16. Email Systems
 
-Applications using the retired Deno adapter should migrate their application host with the [Deno migration guide](../../docs/getting-started/migrate-from-deno.md). Check the Email package's per-transport runtime requirements when choosing the replacement host.
+Applications using the retired Deno adapter should migrate their application host with the [Deno migration guide](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-from-deno.md). Check the Email package's per-transport runtime requirements when choosing the replacement host.
 
 <!-- fluo:docs-navigation:start -->
-> **Previous edition — optional capability deep dives.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](../../docs/reference/package-surface.md) and [toolchain contract](../../docs/reference/toolchain-contract-matrix.md).
+> **Previous edition — optional capability deep dives.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.md) and [toolchain contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.md).
 >
 > [This volume's topic index](./toc.md) · [Book hub](../README.md)
 
@@ -193,7 +193,7 @@ After integration, calls to `NotificationsService.dispatch({ channel: 'email', .
 
 Sending 1,000 emails directly inside a loop can occupy the event loop for too long or hit provider rate limits. Bulk delivery is safer when handed off to background jobs through the `@fluojs/email/queue` subpath.
 
-To use the example below, `QueueModule.forRoot()` must be able to access an unnamed default Redis client at bootstrap, and the Redis server must be reachable. If your app already has an unnamed default `RedisModule.forRoot(...)` registration, reuse it. If that registration is scoped and not visible to Queue, for example with `global: false`, make the same registration accessible through module `imports` and `exports`. Follow the [Queue Quick Start](../../packages/queue/README.md#quick-start) to add an unnamed default registration only if the app has none.
+To use the example below, `QueueModule.forRoot()` must be able to access an unnamed default Redis client at bootstrap, and the Redis server must be reachable. If your app already has an unnamed default `RedisModule.forRoot(...)` registration, reuse it. If that registration is scoped and not visible to Queue, for example with `global: false`, make the same registration accessible through module `imports` and `exports`. Follow the [Queue Quick Start](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/queue/README.md#quick-start) to add an unnamed default registration only if the app has none.
 
 ```typescript
 import { Module } from '@fluojs/core';

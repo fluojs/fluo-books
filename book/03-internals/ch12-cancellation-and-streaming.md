@@ -315,12 +315,12 @@ An order can remain after a connection drops, an external operation can continue
 
 ## Sources and Verification Evidence
 
-- [SSE and cancellation contracts in the HTTP README](../../packages/http/README.md), [common stream and request types](../../packages/http/src/types.ts)
-- [SseResponse and frame encoder](../../packages/http/src/context/sse.ts), [managed SSE dispatcher](../../packages/http/src/dispatch/dispatcher.ts)
-- [Backpressure cancellation regression tests](../../packages/http/src/dispatch/dispatcher-sse-backpressure-cancellation.test.ts), [ordinary request cancellation tests](../../packages/http/src/dispatch/dispatcher-cancellation.test.ts)
-- [Manual SSE lifecycle tests](../../packages/http/src/dispatch/dispatcher-manual-sse-lifecycle.test.ts)
-- [Runtime README](../../packages/runtime/README.md), [abort helper](../../packages/runtime/src/abort.ts), [abort tests](../../packages/runtime/src/abort.test.ts)
-- [Active request tracking](../../packages/runtime/src/request-transaction.ts), [Web response and completion boundary](../../packages/runtime/src/web.ts)
-- [Multipart implementation](../../packages/runtime/src/multipart.ts), [HTTP runtime contract](../../docs/architecture/http-runtime.md)
+- [SSE and cancellation contracts in the HTTP README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.md), [common stream and request types](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/types.ts)
+- [SseResponse and frame encoder](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/context/sse.ts), [managed SSE dispatcher](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher.ts)
+- [Backpressure cancellation regression tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher-sse-backpressure-cancellation.test.ts), [ordinary request cancellation tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher-cancellation.test.ts)
+- [Manual SSE lifecycle tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatcher-manual-sse-lifecycle.test.ts)
+- [Runtime README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.md), [abort helper](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/abort.ts), [abort tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/abort.test.ts)
+- [Active request tracking](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/request-transaction.ts), [Web response and completion boundary](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/web.ts)
+- [Multipart implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/multipart.ts), [HTTP runtime contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/http-runtime.md)
 
 The evidence is the current source and related tests. Running the chapter's fixtures, actual network disconnections, proxy behavior, host-specific drain, and upload storage cleanup are not within the scope claimed to have passed during work on this manuscript.

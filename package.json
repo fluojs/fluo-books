@@ -1,0 +1,19 @@
+{
+  "name": "fluo-books",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.4.1",
+  "engines": {
+    "node": "24.21.0"
+  },
+  "scripts": {
+    "book:check:ko": "node tooling/docs/verify-book-series.mjs --locale ko",
+    "book:check": "node tooling/docs/verify-book-series.mjs",
+    "test": "vitest run --config vitest.config.ts",
+    "verify": "pnpm book:check:ko && pnpm book:check && pnpm test"
+  },
+  "devDependencies": {
+    "typescript": "6.0.2",
+    "vitest": "4.1.11"
+  }
+}

@@ -287,14 +287,14 @@ Node24·pnpm10을 기준으로 네 테스트를 실행한다. 의존 모듈이 �
 
 ## 근거 소스
 
-- [core README: 모듈·전역·명시적 주입](../../packages/core/README.ko.md), [공개 export](../../packages/core/src/index.ts)
-- [모듈 메타데이터를 기록하는 데코레이터](../../packages/core/src/decorators.ts)
-- [runtime README: 컴파일·캐시·컨텍스트 계약](../../packages/runtime/README.ko.md), [공개 export](../../packages/runtime/src/index.ts)
-- [모듈 순회·가시성·export 검증·캐시 구현](../../packages/runtime/src/module-graph.ts)
-- [bootstrap과 실효 provider 선택](../../packages/runtime/src/bootstrap.ts), [모듈·컴파일 결과 타입](../../packages/runtime/src/types.ts)
-- [숨겨진 별칭 대상의 가시성 회귀 테스트](../../packages/runtime/src/module-graph-alias-visibility.test.ts)
-- [컴파일 전 provider 검증 테스트](../../packages/runtime/src/module-graph-provider-validation.test.ts)
-- [컴파일 캐시·격리·메타데이터 변경 테스트](../../packages/runtime/src/module-graph.test.ts)
-- [공통 provider 정규화 구현](../../packages/di/src/provider-normalization.ts)
+- [core README: 모듈·전역·명시적 주입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts)
+- [모듈 메타데이터를 기록하는 데코레이터](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/decorators.ts)
+- [runtime README: 컴파일·캐시·컨텍스트 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/index.ts)
+- [모듈 순회·가시성·export 검증·캐시 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/module-graph.ts)
+- [bootstrap과 실효 provider 선택](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/bootstrap.ts), [모듈·컴파일 결과 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/types.ts)
+- [숨겨진 별칭 대상의 가시성 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/module-graph-alias-visibility.test.ts)
+- [컴파일 전 provider 검증 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/module-graph-provider-validation.test.ts)
+- [컴파일 캐시·격리·메타데이터 변경 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/module-graph.test.ts)
+- [공통 provider 정규화 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/provider-normalization.ts)
 
 [이전 장](./ch07-scopes-and-disposal.ko.md) · [3권 목차](./toc.ko.md) · [다음 장](./ch09-bootstrap-and-rollback.ko.md)

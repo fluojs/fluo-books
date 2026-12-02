@@ -302,12 +302,12 @@ FluoShop은 이제 해외 독자를 같은 고객으로 취급하면서 표현�
 
 예제는 `fluo-blog`에 적용할 표현 계층 구현이다. 국가별 판매 규정, 실결제, 해외 운송장 발급을 수행하지 않는다. 예상 HTTP 결과와 작업 재시도 결과는 해당 애플리케이션 환경에서 검증할 항목이며, 원고만으로 실연동 성공을 주장하지 않는다.
 
-- [i18n README: 명시적 로케일·폴백·선택적 subpath](../../packages/i18n/README.ko.md)
-- [공개 export](../../packages/i18n/src/index.ts)
-- [I18nService: 번역과 Intl 포맷팅](../../packages/i18n/src/service.ts)
-- [HTTP 로케일 경계](../../packages/i18n/src/http.ts)
-- [헤더 정규화와 와일드카드 선택](../../packages/i18n/src/locale-resolution.ts)
-- [요청별 로케일·헤더 해석 테스트](../../packages/i18n/src/http.test.ts)
-- [코어 카탈로그·포맷팅 테스트](../../packages/i18n/src/index.test.ts)
+- [i18n README: 명시적 로케일·폴백·선택적 subpath](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/i18n/README.ko.md)
+- [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/i18n/src/index.ts)
+- [I18nService: 번역과 Intl 포맷팅](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/i18n/src/service.ts)
+- [HTTP 로케일 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/i18n/src/http.ts)
+- [헤더 정규화와 와일드카드 선택](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/i18n/src/locale-resolution.ts)
+- [요청별 로케일·헤더 해석 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/i18n/src/http.test.ts)
+- [코어 카탈로그·포맷팅 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/i18n/src/index.test.ts)
 
 [이전 장](./ch21-commerce-caching.ko.md) · [2권 목차](./toc.ko.md) · [다음 장](./ch23-extract-fulfillment.ko.md)

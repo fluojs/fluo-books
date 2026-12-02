@@ -645,13 +645,13 @@ The order service now creates fulfillment requests durably, and the fulfillment 
 
 This chapter defines application-owned Outbox and Inbox implementations, Prisma models, and connection composition. It does not claim that the repository contains a complete deployment of two services. Actual broker queue creation, DB migrations, and carrier requests have not been executed; the expected results of the failure injections above must be checked in an independent integration environment.
 
-- [microservices README: Completion Boundaries and Caller-Owned Resources](../../packages/microservices/README.md)
-- [Public Transport and Facade Contracts](../../packages/microservices/src/types.ts)
-- [RabbitMQ Transport: Consumer Completion, Responses, and Shutdown](../../packages/microservices/src/transports/rabbitmq-transport.ts)
-- [RabbitMQ Adapter Tests](../../packages/microservices/src/transports/rabbitmq-transport.test.ts)
-- [MICROSERVICE Registration and Alias Composition](../../packages/microservices/src/module.ts)
-- [Handler Discovery, Cloning, and Inbound Drain](../../packages/microservices/src/service.ts)
-- [Handler Discovery Regression Tests by Provider Token](../../packages/microservices/src/handler-discovery-provider-token.test.ts)
-- [Prisma README: Nested Transaction Context on the Same Facade](../../packages/prisma/README.md)
+- [microservices README: Completion Boundaries and Caller-Owned Resources](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/README.md)
+- [Public Transport and Facade Contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/types.ts)
+- [RabbitMQ Transport: Consumer Completion, Responses, and Shutdown](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/rabbitmq-transport.ts)
+- [RabbitMQ Adapter Tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/transports/rabbitmq-transport.test.ts)
+- [MICROSERVICE Registration and Alias Composition](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/module.ts)
+- [Handler Discovery, Cloning, and Inbound Drain](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/service.ts)
+- [Handler Discovery Regression Tests by Provider Token](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/src/handler-discovery-provider-token.test.ts)
+- [Prisma README: Nested Transaction Context on the Same Facade](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md)
 
 [Previous Chapter](./ch22-international-commerce.md) - [Volume 2 Contents](./toc.md) - [Next Chapter](./ch24-transport-lab.md)

@@ -24,7 +24,7 @@ We do not check only successful responses. We examine whether invalid input leav
 
 ## Broad package coverage without putting everything into one app
 
-The main chapters and comparison labs cover the current 43 public packages. We introduce foundations and HTTP, authentication, persistence, notifications, messaging, operations, React, and runtime adapters as the product requires them. The [fixed contents data](./series.json) records package assignments by chapter. Consult the [package surface](../docs/reference/package-surface.md) and owning README for actual support boundaries.
+The main chapters and comparison labs cover the current 43 public packages. We introduce foundations and HTTP, authentication, persistence, notifications, messaging, operations, React, and runtime adapters as the product requires them. The [fixed contents data](./series.json) records package assignments by chapter. Consult the [package surface](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.md) and owning README for actual support boundaries.
 
 The main path consistently uses Node.js 24, pnpm 10, Fastify, PostgreSQL, and Prisma. The Node.js listener packages support `>=24.0.0 <27`, and the book's default exercises use 24.x. The transport, Drizzle, and Mongoose chapters in volume 2 and the runtime chapters in volume 3 compare different implementations of the same requirements. Learning multiple ORMs or brokers does not require installing all of them into the operational application at once.
 
@@ -32,9 +32,9 @@ The main path consistently uses Node.js 24, pnpm 10, Fastify, PostgreSQL, and Pr
 
 The new manuscripts live in book/01-fluoblog, book/02-fluoshop, and book/03-internals. They distinguish application files the reader writes, explanatory fragments, and implementation evidence in the repository. They do not assume the repository already supplies a completed application for every chapter. Experiments involving external databases, email, brokers, or payment providers describe their required environment and reproduction steps.
 
-The [short FluoBlog HTTP exercise](../apps/docs/content/docs/tutorial/index.mdx) and [initial executable checkpoints](../examples/fluo-blog/README.md) are companions for the first routing, DI, and validation path. They neither replace the entire book nor implement its later database, authentication, and commerce features. The [official examples catalog](../examples/README.md) explains each example's verification scope.
+The [short FluoBlog HTTP exercise](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/apps/docs/content/docs/tutorial/index.mdx) and [initial executable checkpoints](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/fluo-blog/README.md) are companions for the first routing, DI, and validation path. They neither replace the entire book nor implement its later database, authentication, and commerce features. The [official examples catalog](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/README.md) explains each example's verification scope.
 
-Package APIs and lifecycle behavior are governed by the [behavioral contracts](../docs/contracts/behavioral-contract-policy.md) and owning READMEs. Application designs such as Outbox, durable Saga state, payment reconciliation, and file storage are not described as automatically supplied package features. Framework contracts and product policies are different responsibilities.
+Package APIs and lifecycle behavior are governed by the [behavioral contracts](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/behavioral-contract-policy.md) and owning READMEs. Application designs such as Outbox, durable Saga state, payment reconciliation, and file storage are not described as automatically supplied package features. Framework contracts and product policies are different responsibilities.
 
 ## The previous edition and stable links
 

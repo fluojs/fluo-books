@@ -529,9 +529,9 @@ it('returns the original refund after losing its response', async () => {
 
 ## 근거와 확인 범위
 
-- [Prisma README](../../packages/prisma/README.ko.md), [공개 export](../../packages/prisma/src/index.ts), [트랜잭션 타입](../../packages/prisma/src/types.ts): `transaction()`과 `current()`, 중첩 경계 재사용 및 strict 모드.
-- [Prisma 서비스 구현](../../packages/prisma/src/service.ts), [서비스 통합 테스트](../../packages/prisma/src/vertical-slice.test.ts), [종료 drain 테스트](../../packages/prisma/src/shutdown-drain-status.test.ts): 트랜잭션과 클라이언트 수명주기의 근거.
-- [HTTP 예외 구현](../../packages/http/src/exceptions.ts): 403·404·409 매핑.
+- [Prisma README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts), [트랜잭션 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts): `transaction()`과 `current()`, 중첩 경계 재사용 및 strict 모드.
+- [Prisma 서비스 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts), [서비스 통합 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/vertical-slice.test.ts), [종료 drain 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/shutdown-drain-status.test.ts): 트랜잭션과 클라이언트 수명주기의 근거.
+- [HTTP 예외 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts): 403·404·409 매핑.
 - [앞 장의 수신 기록](./ch10-payment-webhooks.ko.md), [편집 계약](../EDITORIAL.ko.md): 동일 주문·금액·예약 수명주기의 전제.
 
 이 장의 환불 저장소와 재고 보상은 애플리케이션 소유 코드다. Fluo 등록이 외부 환불 원자성이나 재시작 복구를 제공하지 않는다. 실제 결제·환불·인프라 변경은 실행하지 않았다.

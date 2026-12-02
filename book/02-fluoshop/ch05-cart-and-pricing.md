@@ -484,12 +484,12 @@ By the end of this chapter, the operator is prepared both to distrust customer-s
 
 ## Evidence and Further Reading
 
-- [Prisma public usage and strict transaction contract](../../packages/prisma/README.md)
-- [Prisma public exports](../../packages/prisma/src/index.ts), [facade and active transaction selection implementation](../../packages/prisma/src/service.ts)
-- [Module registration and client ownership implementation](../../packages/prisma/src/module.ts), [module and type contract tests](../../packages/prisma/src/module.test.ts)
-- [Existing accounts, JWT authentication, and AuthModule](../01-fluoblog/ch14-authentication.md), [UseAuth and strategy visibility](../../packages/passport/README.md)
-- [HTTP requests, responses, and error codes](../../packages/http/README.md)
-- [Class-level Inject and module boundaries](../../packages/core/README.md)
-- [Transaction context contract](../../docs/architecture/transactions.md)
+- [Prisma public usage and strict transaction contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.md)
+- [Prisma public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts), [facade and active transaction selection implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts)
+- [Module registration and client ownership implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.ts), [module and type contract tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.test.ts)
+- [Existing accounts, JWT authentication, and AuthModule](../01-fluoblog/ch14-authentication.md), [UseAuth and strategy visibility](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/passport/README.md)
+- [HTTP requests, responses, and error codes](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.md)
+- [Class-level Inject and module boundaries](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.md)
+- [Transaction context contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.md)
 
 [Previous: Connecting the Blog to the Buying Experience](./ch04-storefront.md) | [Volume 2 Contents](./toc.md) | [Next: Designing Orders as a State Machine](./ch06-order-state-machine.md)

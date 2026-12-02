@@ -4,7 +4,7 @@
 # Chapter 20. Drizzle ORM
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -93,7 +93,7 @@ FluoShop production 주문 서비스에는 `strictTransactions: true`를 권장�
 
 Fluo에서는 리포지토리에 `DrizzleDatabase` 서비스를 주입합니다. 루트와 트랜잭션 핸들 양쪽이 지원하는 `select().from(...)` 같은 query를 직접 호출한다면 주입 값을 `DrizzleDatabaseFacade<TDatabase>`로 타입 지정하세요. facade는 활성 트랜잭션 핸들이 있으면 그 핸들로, 없으면 루트 핸들로 이러한 호출을 전달합니다. `current()`, `transaction(...)`, `requestTransaction(...)`, 상태 스냅샷 같은 wrapper 메서드만 필요하면 `DrizzleDatabase<TDatabase>`를 사용합니다.
 
-libSQL의 `batch(...)`처럼 루트에만 있는 메서드는 facade 타입에 포함되지 않습니다. [Drizzle README의 이관 예제](../../packages/drizzle/README.ko.md#루트-전용-호출-이관)처럼 `DRIZZLE_DATABASE`로 주입받은 루트 핸들에서 ambient 경계 밖에 호출하세요. 이 raw 핸들은 활성 트랜잭션을 선택하지 않고 그 commit이나 rollback에도 참여하지 않습니다. 원자성이 필요하다면 양쪽 핸들이 지원하는 query로 다시 구성해 같은 경계 안에서 facade를 사용하세요.
+libSQL의 `batch(...)`처럼 루트에만 있는 메서드는 facade 타입에 포함되지 않습니다. [Drizzle README의 이관 예제](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/drizzle/README.ko.md#루트-전용-호출-이관)처럼 `DRIZZLE_DATABASE`로 주입받은 루트 핸들에서 ambient 경계 밖에 호출하세요. 이 raw 핸들은 활성 트랜잭션을 선택하지 않고 그 commit이나 rollback에도 참여하지 않습니다. 원자성이 필요하다면 양쪽 핸들이 지원하는 query로 다시 구성해 같은 경계 안에서 facade를 사용하세요.
 
 ```typescript
 import { DrizzleDatabase, type DrizzleDatabaseFacade } from '@fluojs/drizzle';
@@ -201,9 +201,9 @@ class CheckoutController {
 
 ## 20.6 FluoShop Context: Relational Schema
 
-반환값으로 예상된 실패를 나타내려면 [Drizzle의 타입 지정 예제](../../packages/drizzle/README.ko.md#반환값으로-롤백-선택)처럼 마지막 Fluo boundary의 `shouldRollback`으로 opt-in합니다. native 옵션 자리는 그대로이며 전역 Result 형태는 없습니다. 루트 실패는 native rollback·cleanup 성공 뒤 같은 값을 반환합니다. 중첩 실패는 원래 값을 반환하면서 owner를 sticky rollback-only로 만들고, 루트도 자기 결과를 거부하지 않으면 첫 중첩 실패값을 담은 `TransactionRollbackOnlyError`로 끝납니다.
+반환값으로 예상된 실패를 나타내려면 [Drizzle의 타입 지정 예제](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/drizzle/README.ko.md#반환값으로-롤백-선택)처럼 마지막 Fluo boundary의 `shouldRollback`으로 opt-in합니다. native 옵션 자리는 그대로이며 전역 Result 형태는 없습니다. 루트 실패는 native rollback·cleanup 성공 뒤 같은 값을 반환합니다. 중첩 실패는 원래 값을 반환하면서 owner를 sticky rollback-only로 만들고, 루트도 자기 결과를 거부하지 않으면 첫 중첩 실패값을 담은 `TransactionRollbackOnlyError`로 끝납니다.
 
-미지원 경계는 callback 전에 `TransactionRollbackCapabilityError`로 거부하며 native 오류는 그대로 전파합니다. 잡힌 일반 중첩 예외는 기존 commit/hook을 유지하지만 opt-in rollback은 모든 hook을 버리고 native callback retry는 새 owner를 사용합니다. post-commit 오류와의 구분 및 raw 외부 transaction·Redis `MULTI/EXEC`·savepoint·durability 한계는 [공유 owner 계약](../../docs/architecture/transactions.ko.md#반환값-기반-롤백)을 따릅니다.
+미지원 경계는 callback 전에 `TransactionRollbackCapabilityError`로 거부하며 native 오류는 그대로 전파합니다. 잡힌 일반 중첩 예외는 기존 commit/hook을 유지하지만 opt-in rollback은 모든 hook을 버리고 native callback retry는 새 owner를 사용합니다. post-commit 오류와의 구분 및 raw 외부 transaction·Redis `MULTI/EXEC`·savepoint·durability 한계는 [공유 owner 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md#반환값-기반-롤백)을 따릅니다.
 
 Result rollback에는 native 증거에 기반한 `rollbackObserver` 등록도 필요합니다. Sentinel이나 local session 상태는 rollback 성공 증거가 아닙니다. Capability가 없으면 callback 전에 거부하고, 확인이 누락되거나 실패하면 native 오류 또는 `TransactionRollbackUnconfirmedError`를 던지며 정상 Result로 바꾸지 않습니다. 구체적인 등록 helper와 지원 범위는 위 공유 계약을 따릅니다.
 
@@ -214,7 +214,7 @@ Result rollback에는 native 증거에 기반한 `rollbackObserver` 등록도 �
 
 훅 실패는 나머지 실행을 막지 않습니다. 모든 결과를 모은 뒤 `AggregateError`를 확장한 `AfterCommitError`가 `committed: true`, 모든 결과의 FIFO `results`, 모든 실패의 `errors`를 보고합니다. 이미 커밋한 DB 쓰기를 재시도하거나 롤백하지 말고 캐시 복구 정책을 따로 정하세요. `AfterCommitCallback`, `TransactionBoundaryOptions`와 두 오류는 `@fluojs/drizzle` 루트 export입니다. raw 외부 트랜잭션·다른 래퍼는 관찰하지 않으며 DB 훅의 Redis 호출도 DB+Redis 원자성·outbox·크래시·네트워크 exactly-once를 제공하지 않습니다.
 
-권위는 [공통 트랜잭션 계약](../../docs/architecture/transactions.ko.md)과 [Drizzle API](../../packages/drizzle/README.ko.md)에 있습니다. [after-commit 테스트](../../packages/drizzle/src/after-commit.test.ts)는 검증 대상이며, 현재 제품 비교는 [Prisma·Drizzle 실습](../02-fluoshop/ch25-drizzle-lab.ko.md)에서 이어집니다.
+권위는 [공통 트랜잭션 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md)과 [Drizzle API](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/drizzle/README.ko.md)에 있습니다. [after-commit 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/drizzle/src/after-commit.test.ts)는 검증 대상이며, 현재 제품 비교는 [Prisma·Drizzle 실습](../02-fluoshop/ch25-drizzle-lab.ko.md)에서 이어집니다.
 
 FluoShop에서는 트랜잭션 무결성과 관계 제약 조건이 중요한 **주문 관리(Order Management)** 서비스에 Drizzle을 사용합니다. 테이블 정의는 중앙의 `schema.ts` 파일에서 관리합니다. Drizzle은 이 정의를 마이그레이션과 타입 생성에 함께 사용하므로, 데이터베이스 구조와 TypeScript 타입이 같은 출처를 공유합니다.
 

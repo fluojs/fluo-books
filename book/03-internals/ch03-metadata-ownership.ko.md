@@ -191,8 +191,8 @@ pnpm --filter @fluojs/core exec vitest run -c vitest.config.ts src/module-defaul
 
 ## 소스와 계약 근거
 
-- [core README](../../packages/core/README.ko.md), [root 공개 export](../../packages/core/src/index.ts), [request-pipeline 통합 seam](../../packages/core/src/request-pipeline.ts)
-- [전역 WeakMap·counter와 표준 metadata 조회](../../packages/core/src/metadata/shared.ts), [모듈 스냅샷과 useValue 처리](../../packages/core/src/metadata/module.ts)
-- [클래스 DI 상속·cache·version](../../packages/core/src/metadata/class-di.ts), [controller·route reader의 복제](../../packages/core/src/metadata/controller-route.ts)
-- [참조 동일성·중복 로드·변이 방어 테스트](../../packages/core/src/metadata.test.ts), [빈 Module과 부분 기록 테스트](../../packages/core/src/module-defaults.test.ts), [native·fallback 우선순위 테스트](../../packages/core/src/metadata-precedence.test.ts)
-- [공개·내부 export 경계 테스트](../../packages/core/src/public-api.test.ts), [runtime의 컴파일 cache 계약](../../packages/runtime/README.ko.md)
+- [core README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md), [root 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts), [request-pipeline 통합 seam](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/request-pipeline.ts)
+- [전역 WeakMap·counter와 표준 metadata 조회](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/metadata/shared.ts), [모듈 스냅샷과 useValue 처리](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/metadata/module.ts)
+- [클래스 DI 상속·cache·version](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/metadata/class-di.ts), [controller·route reader의 복제](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/metadata/controller-route.ts)
+- [참조 동일성·중복 로드·변이 방어 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/metadata.test.ts), [빈 Module과 부분 기록 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/module-defaults.test.ts), [native·fallback 우선순위 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/metadata-precedence.test.ts)
+- [공개·내부 export 경계 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/public-api.test.ts), [runtime의 컴파일 cache 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.ko.md)

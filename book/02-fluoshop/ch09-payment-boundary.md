@@ -380,9 +380,9 @@ The order service can now save a payment attempt and observe facts without knowi
 
 ## Sources and Verification Scope
 
-- [DI README](../../packages/di/README.md), [public exports](../../packages/di/src/index.ts): contracts for tokens, `register`, `override`, asynchronous `resolve`, and `dispose`.
-- [Config README](../../packages/config/README.md), [public exports](../../packages/config/src/index.ts), [ConfigService implementation](../../packages/config/src/service.ts): synchronous registration, single-key access, and isolated configuration snapshots.
-- [Configuration loading tests](../../packages/config/src/load.test.ts): evidence for explicit environment input, precedence, and synchronous Standard Schema validation.
+- [DI README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/README.md), [public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/index.ts): contracts for tokens, `register`, `override`, asynchronous `resolve`, and `dispose`.
+- [Config README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/README.md), [public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/index.ts), [ConfigService implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/service.ts): synchronous registration, single-key access, and isolated configuration snapshots.
+- [Configuration loading tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/config/src/load.test.ts): evidence for explicit environment input, precedence, and synchronous Standard Schema validation.
 - [Editorial contract](../EDITORIAL.md), [finalized contents](../series.json): extending the same blog, order and currency names, and the runtime baseline.
 
 The package contracts were compared with the public source. Provider-specific key retention periods, lookup consistency, and real charging behavior were not verified. Do not use the local adapter's in-memory records as a production payment store.

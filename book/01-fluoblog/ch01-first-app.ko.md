@@ -241,17 +241,17 @@ Node `shutdownRegistration`은 signal 기반 종료를 연결하지만 실패를
 
 이 장의 실행·실패 설명은 다음 Docs를 FluoBlog에 적용한 것이다. 엄격한 포트와 loopback 주소는 앱의 선택이며, 아래 소스·테스트는 계약을 대조하는 추가 근거다.
 
-- [문서 권위와 Book의 역할](../../docs/contracts/documentation-authority.ko.md)
-- [기본 실행, 명시적 조립과 호스트별 시작 경로](../../docs/getting-started/bootstrap-paths.ko.md)
-- [초기화 완료와 signal·종료 소유권](../../docs/architecture/lifecycle-and-shutdown.ko.md)
-- [표준 데코레이터와 metadata 준비](../../docs/architecture/decorators-and-metadata.ko.md)
+- [문서 권위와 Book의 역할](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/documentation-authority.ko.md)
+- [기본 실행, 명시적 조립과 호스트별 시작 경로](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/bootstrap-paths.ko.md)
+- [초기화 완료와 signal·종료 소유권](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/lifecycle-and-shutdown.ko.md)
+- [표준 데코레이터와 metadata 준비](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/decorators-and-metadata.ko.md)
 
 ## 근거와 더 읽기
 
-- [CLI 생성·개발·빌드 계약](../../packages/cli/README.ko.md), [실제 starter 생성 소스](../../packages/cli/src/new/scaffold.ts), [생성 코드 회귀 테스트](../../packages/cli/src/new/scaffold.test.ts)
-- [core의 표준 데코레이터와 명시적 주입](../../packages/core/README.ko.md), [공개 export](../../packages/core/src/index.ts)
-- [runtime의 앱과 독립 컨텍스트](../../packages/runtime/README.ko.md), [부트스트랩 소스](../../packages/runtime/src/bootstrap.ts)
-- [Fastify 시작·종료와 옵션](../../packages/platform-fastify/README.ko.md), [어댑터 구현](../../packages/platform-fastify/src/adapter.ts), [어댑터 테스트](../../packages/platform-fastify/src/adapter.test.ts)
-- [Vite 변환 경계](../../packages/vite/README.ko.md), [공개 플러그인 export](../../packages/vite/src/index.ts)
+- [CLI 생성·개발·빌드 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cli/README.ko.md), [실제 starter 생성 소스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cli/src/new/scaffold.ts), [생성 코드 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/cli/src/new/scaffold.test.ts)
+- [core의 표준 데코레이터와 명시적 주입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts)
+- [runtime의 앱과 독립 컨텍스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.ko.md), [부트스트랩 소스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/bootstrap.ts)
+- [Fastify 시작·종료와 옵션](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/README.ko.md), [어댑터 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/src/adapter.ts), [어댑터 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/src/adapter.test.ts)
+- [Vite 변환 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/README.ko.md), [공개 플러그인 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/index.ts)
 
 [이전: 시리즈 안내](../README.ko.md) · [1권 목차](./toc.ko.md) · [다음: 첫 게시글을 HTTP로 보여주기](./ch02-first-http-route.ko.md)

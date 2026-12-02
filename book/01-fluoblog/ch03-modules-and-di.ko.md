@@ -275,9 +275,9 @@ Fluo의 scope는 기본 singleton, 요청별 request, 해석별 transient로 구
 
 ## 근거와 더 읽기
 
-- [core의 모듈·주입·scope 계약](../../packages/core/README.ko.md), [공개 토큰 타입](../../packages/core/src/types.ts), [공개 export](../../packages/core/src/index.ts)
-- [DI 등록·교체·수명주기 계약](../../packages/di/README.ko.md), [provider 타입](../../packages/di/src/types.ts), [오류 클래스](../../packages/di/src/errors.ts), [컨테이너 구현](../../packages/di/src/container.ts)
-- [runtime의 모듈 조립과 독립 컨텍스트](../../packages/runtime/README.ko.md), [모듈 그래프 구현](../../packages/runtime/src/module-graph.ts), [모듈 가시성 회귀 테스트](../../packages/runtime/src/module-graph-alias-visibility.test.ts)
-- [scope와 순환 의존성의 테스트 경계](../../packages/testing/src/module-lifecycle-resolution-regression.test.ts)
+- [core의 모듈·주입·scope 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md), [공개 토큰 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/types.ts), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts)
+- [DI 등록·교체·수명주기 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/README.ko.md), [provider 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/types.ts), [오류 클래스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/errors.ts), [컨테이너 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.ts)
+- [runtime의 모듈 조립과 독립 컨텍스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.ko.md), [모듈 그래프 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/module-graph.ts), [모듈 가시성 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/module-graph-alias-visibility.test.ts)
+- [scope와 순환 의존성의 테스트 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/testing/src/module-lifecycle-resolution-regression.test.ts)
 
 [이전: 첫 게시글을 HTTP로 보여주기](./ch02-first-http-route.ko.md) · [1권 목차](./toc.ko.md) · [다음: 동작을 증명하면서 개발하기](./ch04-testing-from-the-start.ko.md)

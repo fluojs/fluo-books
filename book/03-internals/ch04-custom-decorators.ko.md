@@ -346,7 +346,7 @@ private method는 decorator context의 `private` 검사로 거부한다. static 
 
 ## 소스와 계약 근거
 
-- [core README의 공개 데코레이터·심벌 경계](../../packages/core/README.ko.md), [root 공개 export](../../packages/core/src/index.ts), [class-level Inject 구현](../../packages/core/src/decorators.ts)
-- [표준 metadata own·inherited 조회 구현](../../packages/core/src/metadata/shared.ts), [표준 변환 실험](../../packages/core/src/decorator-transform.test.ts), [상속·era 우선순위 회귀](../../packages/core/src/metadata-precedence.test.ts)
-- [공개·내부 통합 경계 테스트](../../packages/core/src/public-api.test.ts), [확장 namespace·등록·금지 패턴 계약](../../docs/contracts/third-party-extension-contract.ko.md)
-- [runtime의 DI-only context와 종료 계약](../../packages/runtime/README.ko.md), [Vite 표준 데코레이터 변환 계약](../../packages/vite/README.ko.md)
+- [core README의 공개 데코레이터·심벌 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.ko.md), [root 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/index.ts), [class-level Inject 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/decorators.ts)
+- [표준 metadata own·inherited 조회 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/metadata/shared.ts), [표준 변환 실험](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/decorator-transform.test.ts), [상속·era 우선순위 회귀](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/metadata-precedence.test.ts)
+- [공개·내부 통합 경계 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/src/public-api.test.ts), [확장 namespace·등록·금지 패턴 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/third-party-extension-contract.ko.md)
+- [runtime의 DI-only context와 종료 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.ko.md), [Vite 표준 데코레이터 변환 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/README.ko.md)

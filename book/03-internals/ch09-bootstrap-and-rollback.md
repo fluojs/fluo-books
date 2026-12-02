@@ -214,11 +214,11 @@ What this chapter provides is not a special bootstrap manager class. It is a way
 
 ## Sources and Verification Evidence
 
-- [Runtime README and public API](../../packages/runtime/README.md), [root export](../../packages/runtime/src/index.ts)
-- [Bootstrap, lifecycle, and application implementation](../../packages/runtime/src/bootstrap.ts)
-- [Bootstrap regression tests](../../packages/runtime/src/bootstrap.test.ts), [application race and shutdown tests](../../packages/runtime/src/application.test.ts)
-- [Shutdown phase completion tracking](../../packages/runtime/src/retryable-shutdown.ts), [platform lifecycle tests](../../packages/runtime/src/platform-shell.lifecycle.test.ts)
-- [Startup and shutdown behavioral contract](../../docs/architecture/lifecycle-and-shutdown.md)
-- [Explicit DI and module registration](../../packages/core/README.md)
+- [Runtime README and public API](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.md), [root export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/index.ts)
+- [Bootstrap, lifecycle, and application implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/bootstrap.ts)
+- [Bootstrap regression tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/bootstrap.test.ts), [application race and shutdown tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/application.test.ts)
+- [Shutdown phase completion tracking](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/retryable-shutdown.ts), [platform lifecycle tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/src/platform-shell.lifecycle.test.ts)
+- [Startup and shutdown behavioral contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/lifecycle-and-shutdown.md)
+- [Explicit DI and module registration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/core/README.md)
 
 The code and expected event order in this chapter are based on the current source and contracts. Running the chapter's experiment on Node24, closing real database connections, and verifying OS signals and listener drain are not validation results obtained here.

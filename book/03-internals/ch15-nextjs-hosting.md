@@ -42,7 +42,7 @@ alone. An `@` in a comment or import can match the existing content condition,
 so an explicit boundary matters. `preserveModulePaths: true` avoids renaming
 Babel output to `.js`. The `store.ts.js` SSR import failure reproduced on
 Next 16.3.4 can be compared with the
-[real fixture](../../packages/platform-nextjs/e2e/README.md).
+[real fixture](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/e2e/README.md).
 Omitting the second argument preserves the broad selection and `.js` output
 rule. This opt-in does not add webpack or `.tsx` decorator support.
 
@@ -139,7 +139,7 @@ The former `createNextAdapter` import and adapter re-exports from router subpath
 are removed. Constructors and inheritance remain supported, but ordinary routes
 use the lazy facade below. Do not export instance aliases such as
 `nextAdapter.GET`. The facade still provides all seven route exports required by
-Next. See [API migration](../../packages/platform-nextjs/README.md#api-migration)
+Next. See [API migration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/README.md#api-migration)
 for each old surface's replacement.
 
 The following is the complete `src/backend.ts`. The adapter does not create the application. The runtime constructs the module graph and DI, then connects the dispatcher to the adapter through `app.listen()`.
@@ -248,7 +248,7 @@ existing class export. Consuming modules must still import `PostsModule`.
 A small RSC/auth application function returning
 `(await getApplication()).app.container.resolve(POSTS)` keeps
 `Promise<PostsReader>` inference while reducing repeated accessor code.
-The [Next README](../../packages/platform-nextjs/README.md#process-local-application-accessor)
+The [Next README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/README.md#process-local-application-accessor)
 contains exact examples by file.
 
 The first invocation of a key owns the loader, including its failure. Editing
@@ -300,8 +300,8 @@ curl -I http://127.0.0.1:3000/api/posts/1
 curl -I http://127.0.0.1:3000/api/posts/999
 ```
 
-The [HEAD contract](../../packages/platform-nextjs/README.md#head-routing) and
-[Next production E2E](../../packages/platform-nextjs/e2e/next.test.mjs) provide
+The [HEAD contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/README.md#head-routing) and
+[Next production E2E](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/e2e/next.test.mjs) provide
 evidence for auto-HEAD, direct HEAD, handler 404s, and stream cleanup.
 
 ## Do Not Disguise the Draft Save Content-Type
@@ -337,9 +337,9 @@ consumes that body once without cloning. `rawBody: true` preserves bytes; it is
 not a JSON interpretation bypass. Pages Router still needs Next
 `bodyParser: false` to preserve original stream ownership.
 
-Read the [parser contract and matrix](../../packages/http/README.md#bounded-body-parser-policy),
-[Next usage](../../packages/platform-nextjs/README.md#bounded-body-parsing), and
-[executable production fixture](../../packages/platform-nextjs/e2e/fixture/backend.ts).
+Read the [parser contract and matrix](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.md#bounded-body-parser-policy),
+[Next usage](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/README.md#bounded-body-parsing), and
+[executable production fixture](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/e2e/fixture/backend.ts).
 The fixture's `/api/app/bounded-auth` and `/api/pages/bounded-auth` compare
 unauthenticated 401 with authenticated 400 for small malformed JSON, and 413 for
 oversized input. This is a current-checkout reproduction, not verification of
@@ -464,10 +464,10 @@ We have now seen enough of what an adapter should and should not do. In the next
 
 ## Evidence and Reproduction Scope
 
-- [Next.js README](../../packages/platform-nextjs/README.md), [public exports](../../packages/platform-nextjs/src/index.ts), [package subpaths and peer ranges](../../packages/platform-nextjs/package.json).
-- [Next adapter implementation](../../packages/platform-nextjs/src/adapter.ts), [lazy loader cache](../../packages/platform-nextjs/src/lazy-adapter.ts), [config helper](../../packages/platform-nextjs/src/next-config.ts).
-- [Pages bridge](../../packages/platform-nextjs/src/pages-bridge.ts), [Pages transport tests](../../packages/platform-nextjs/src/pages-bridge.test.ts), [Web portability tests](../../packages/platform-nextjs/src/portability.test.ts), [actual Next E2E](../../packages/platform-nextjs/e2e/next.test.mjs).
-- [React README](../../packages/react/README.md), [public exports](../../packages/react/src/index.ts), [ReactModule registration](../../packages/react/src/module.ts), [dispatcher SSR tests](../../packages/react/src/dispatcher-ssr.test.ts).
+- [Next.js README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/README.md), [public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/src/index.ts), [package subpaths and peer ranges](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/package.json).
+- [Next adapter implementation](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/src/adapter.ts), [lazy loader cache](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/src/lazy-adapter.ts), [config helper](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/src/next-config.ts).
+- [Pages bridge](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/src/pages-bridge.ts), [Pages transport tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/src/pages-bridge.test.ts), [Web portability tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/src/portability.test.ts), [actual Next E2E](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-nextjs/e2e/next.test.mjs).
+- [React README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/README.md), [public exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/index.ts), [ReactModule registration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/module.ts), [dispatcher SSR tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/dispatcher-ssr.test.ts).
 
 The tests and browser procedures in this chapter are reproduction material with explicit expected results. They do not claim that a new Next app's build, browser, or deployment verification was run and passed while writing the manuscript.
 

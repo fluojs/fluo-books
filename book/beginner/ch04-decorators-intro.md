@@ -4,7 +4,7 @@
 # Chapter 4. Introduction to TC39 Stage 3 Decorators
 
 <!-- fluo:docs-navigation:start -->
-> **Previous edition — foundations and application reference.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](../../docs/reference/package-surface.md) and [toolchain contract](../../docs/reference/toolchain-contract-matrix.md).
+> **Previous edition — foundations and application reference.** Start the current learning path with the [product and pattern three-volume series](../README.md). This chapter is reference material from the previous edition. Older project narratives, version/`project-state` labels, and previous/next chapter directions are not verified cumulative runnable snapshots or a required learning sequence. Check current API and environment requirements in the [package reference](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.md) and [toolchain contract](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.md).
 >
 > [This volume's topic index](./toc.md) · [Book hub](../README.md)
 
@@ -28,7 +28,7 @@ Part 0 closes by moving one layer below Modules and Providers. If Chapter 3 show
 
 Empty parentheses call a factory; they are not bare decorator syntax. `Module()` defaults to
 `{}`, while `Inject()` still means an explicit empty token override and `Scope(scope)` still
-requires a lifetime. The [165-API defaults audit](../../docs/reference/decorator-defaults.md)
+requires a lifetime. The [165-API defaults audit](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/decorator-defaults.md)
 separates fifteen new conveniences from 150 unchanged contracts, including `UseAuth(strategyName)`.
 
 It is best to start with the simplest question. At first, you can understand a Decorator as a function-based mechanism that assigns behavior or metadata-related intent to a class or class member. The most important word here is **intent**, because Decorators reveal what role code plays in the application near the code itself.

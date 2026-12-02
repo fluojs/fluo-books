@@ -313,11 +313,11 @@ serialization 검증에는 DTO instance와 plain object를 각각 넣고 결과�
 
 ## 소스와 확인 근거
 
-- [validation README](../../packages/validation/README.ko.md), [공개 export](../../packages/validation/src/index.ts), [validator 테스트](../../packages/validation/src/validation.test.ts)
-- [serialization README](../../packages/serialization/README.ko.md), [공개 export](../../packages/serialization/src/index.ts), [serialize 테스트](../../packages/serialization/src/serialize.test.ts)
-- [HTTP binder](../../packages/http/src/adapters/binding.ts), [binding plan](../../packages/http/src/adapters/dto-binding-plan.ts), [binding 테스트](../../packages/http/src/adapters/binding.test.ts)
-- [HTTP validation adapter](../../packages/http/src/adapters/dto-validation-adapter.ts), [controller 호출 경계](../../packages/http/src/dispatch/dispatch-handler-policy.ts)
-- [SerializerInterceptor 구현](../../packages/serialization/src/serializer-interceptor.ts), [interceptor 테스트](../../packages/serialization/src/serializer-interceptor.test.ts)
-- [HTTP 예외와 오류 봉투](../../packages/http/src/exceptions.ts), [오류 응답 작성](../../packages/http/src/dispatch/dispatch-error-representation.ts)
+- [validation README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/validation/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/validation/src/index.ts), [validator 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/validation/src/validation.test.ts)
+- [serialization README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/serialization/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/serialization/src/index.ts), [serialize 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/serialization/src/serialize.test.ts)
+- [HTTP binder](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/adapters/binding.ts), [binding plan](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/adapters/dto-binding-plan.ts), [binding 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/adapters/binding.test.ts)
+- [HTTP validation adapter](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/adapters/dto-validation-adapter.ts), [controller 호출 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatch-handler-policy.ts)
+- [SerializerInterceptor 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/serialization/src/serializer-interceptor.ts), [interceptor 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/serialization/src/serializer-interceptor.test.ts)
+- [HTTP 예외와 오류 봉투](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts), [오류 응답 작성](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatch-error-representation.ts)
 
 확인 범위는 공개 API·구현·관련 테스트의 정적 대조다. 본문 명령의 실행, 인증 통합, 실제 JSON 전송과 DB 저장 범위 검증은 독자의 실행 환경에서 별도로 확인해야 한다.

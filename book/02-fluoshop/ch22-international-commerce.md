@@ -302,12 +302,12 @@ FluoShop now treats international readers as the same customers while separating
 
 These examples implement a presentation layer to apply to `fluo-blog`. They do not carry out country-specific sales rules, live payments, or international shipping-label issuance. The expected HTTP and job-retry results are items to verify in the application environment; the manuscript alone does not claim successful live integration.
 
-- [i18n README: Explicit Locales, Fallback, and Optional Subpaths](../../packages/i18n/README.md)
-- [Public Exports](../../packages/i18n/src/index.ts)
-- [I18nService: Translation and Intl Formatting](../../packages/i18n/src/service.ts)
-- [HTTP Locale Boundary](../../packages/i18n/src/http.ts)
-- [Header Normalization and Wildcard Selection](../../packages/i18n/src/locale-resolution.ts)
-- [Per-Request Locale and Header Parsing Tests](../../packages/i18n/src/http.test.ts)
-- [Core Catalog and Formatting Tests](../../packages/i18n/src/index.test.ts)
+- [i18n README: Explicit Locales, Fallback, and Optional Subpaths](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/i18n/README.md)
+- [Public Exports](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/i18n/src/index.ts)
+- [I18nService: Translation and Intl Formatting](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/i18n/src/service.ts)
+- [HTTP Locale Boundary](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/i18n/src/http.ts)
+- [Header Normalization and Wildcard Selection](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/i18n/src/locale-resolution.ts)
+- [Per-Request Locale and Header Parsing Tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/i18n/src/http.test.ts)
+- [Core Catalog and Formatting Tests](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/i18n/src/index.test.ts)
 
 [Previous Chapter](./ch21-commerce-caching.md) - [Volume 2 Contents](./toc.md) - [Next Chapter](./ch23-extract-fulfillment.md)

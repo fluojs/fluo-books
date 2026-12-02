@@ -244,12 +244,12 @@ HTTP 검증에는 실제 연결 주소를 제공하는 개발 Node 서버를 사
 
 ## 근거와 더 읽을 소스
 
-- [Throttler 등록·단위·프록시·이전 한계 계약](../../packages/throttler/README.ko.md)
-- [Throttler 공개 export](../../packages/throttler/src/index.ts), [저장소 입력·출력 타입](../../packages/throttler/src/types.ts)
-- [가드의 키 구성·소비·429 처리](../../packages/throttler/src/guard.ts)
-- [메모리 시간 창 구현](../../packages/throttler/src/store.ts), [Redis 원자적 소비 구현](../../packages/throttler/src/redis-store.ts)
-- [HTTP 통합·가시성·저장소 장애 테스트](../../packages/throttler/src/module.test.ts), [Redis 시간 계약 테스트](../../packages/throttler/src/redis-store.test.ts)
-- [HTTP 연결 신뢰와 가드 계약](../../packages/http/README.ko.md), [연결 신원 구현](../../packages/http/src/connection.ts)
-- [HTTP 미들웨어의 별도 저장소 계약](../../packages/http/src/middleware/rate-limit.ts)
+- [Throttler 등록·단위·프록시·이전 한계 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/README.ko.md)
+- [Throttler 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/src/index.ts), [저장소 입력·출력 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/src/types.ts)
+- [가드의 키 구성·소비·429 처리](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/src/guard.ts)
+- [메모리 시간 창 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/src/store.ts), [Redis 원자적 소비 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/src/redis-store.ts)
+- [HTTP 통합·가시성·저장소 장애 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/src/module.test.ts), [Redis 시간 계약 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/throttler/src/redis-store.test.ts)
+- [HTTP 연결 신뢰와 가드 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.ko.md), [연결 신원 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/connection.ts)
+- [HTTP 미들웨어의 별도 저장소 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/middleware/rate-limit.ts)
 
 [이전 장](./ch15-authorization.ko.md) · [1권 목차](./toc.ko.md) · [다음 장](./ch17-react-reading-and-writing.ko.md)

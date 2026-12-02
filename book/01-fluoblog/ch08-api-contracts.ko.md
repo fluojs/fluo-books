@@ -403,10 +403,10 @@ API 사용자는 타임아웃을 실패 확정으로 해석해서는 안 된다.
 
 ## 근거와 이어 읽기
 
-- [`@fluojs/openapi` README](../../packages/openapi/README.ko.md), [공개 export](../../packages/openapi/src/index.ts): 명시적 sources, 응답 문서 경계, 기본 오류 정책, 경로 예약의 계약이다.
-- [OpenAPI 데코레이터](../../packages/openapi/src/decorators.ts), [스키마 builder](../../packages/openapi/src/schema-builder.ts), [builder 테스트](../../packages/openapi/src/schema-builder.test.ts): 요청 추론과 명시적 schema, 기본 응답, `operationId` 생성의 근거다.
-- [OpenAPI 모듈](../../packages/openapi/src/openapi-module.ts), [문서 경로 테스트](../../packages/openapi/src/openapi-module-routes.test.ts): 옵션 스냅샷과 모듈 등록, 실제 문서 경로와 충돌의 근거다.
-- [`@fluojs/http` README](../../packages/http/README.ko.md), [예외와 오류 envelope](../../packages/http/src/exceptions.ts), [오류 응답 writer](../../packages/http/src/dispatch/dispatch-error-representation.ts): HTTP 상태와 공개 오류 형태의 기준이다.
+- [`@fluojs/openapi` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/openapi/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/openapi/src/index.ts): 명시적 sources, 응답 문서 경계, 기본 오류 정책, 경로 예약의 계약이다.
+- [OpenAPI 데코레이터](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/openapi/src/decorators.ts), [스키마 builder](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/openapi/src/schema-builder.ts), [builder 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/openapi/src/schema-builder.test.ts): 요청 추론과 명시적 schema, 기본 응답, `operationId` 생성의 근거다.
+- [OpenAPI 모듈](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/openapi/src/openapi-module.ts), [문서 경로 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/openapi/src/openapi-module-routes.test.ts): 옵션 스냅샷과 모듈 등록, 실제 문서 경로와 충돌의 근거다.
+- [`@fluojs/http` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.ko.md), [예외와 오류 envelope](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts), [오류 응답 writer](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/dispatch/dispatch-error-representation.ts): HTTP 상태와 공개 오류 형태의 기준이다.
 - [확정 목차 manifest](../series.json): 다음 환경 설정·영속성 장과 같은 제품을 계속 확장하는 순서다.
 
 [이전: 저장한 데이터와 공개할 데이터 구분하기](./ch07-response-models.ko.md) · [1권 목차](./toc.ko.md) · [다음: 환경이 달라도 같은 코드 실행하기](./ch09-configuration.ko.md)

@@ -20,7 +20,7 @@
 
 아래 native GET 선택 확인은 그대로 실행한다. 나중에 여러 상품의 행 작업이나 검색이
 필요해져도 별도 route matcher/query cache를 만들지 말고 기존 `useForm`에 background를
-선택한다. 실제 실행 companion인 [Vite 예제](../../examples/react-vite-ssr/README.ko.md)의
+선택한다. 실제 실행 companion인 [Vite 예제](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/examples/react-vite-ssr/README.ko.md)의
 `/catalog/background`에서 검색 두 개와 queue 행을 동시에 조작해 본다. 이것은 이 장에
 장바구니 저장이나 결제를 추가하는 실습이 아니며 queue/persistence 규칙은 앱 소유다.
 
@@ -36,7 +36,7 @@ const search = useForm<{ q: string }>({
 GET/POST acknowledgement는 URL/history를 바꾸지 않고 확인된 write의 current-page
 read만 HTTP로 새로 승인한다. 취소된 POST를 자동 재전송하거나 저장 실패로 추측하지
 않는다. `tests/background-interactions.spec.ts`는 실제 listener의 started/release/cleaned
-barrier로 검증하며 [form 계약](../../docs/contracts/react-progressive-forms.ko.md)이 소유권과 native fallback을 정의한다.
+barrier로 검증하며 [form 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-progressive-forms.ko.md)이 소유권과 native fallback을 정의한다.
 
 `@fluojs/react`의 `@Router`와 `@Path`는 기존 Fluo HTTP 메타데이터 위에 페이지 의도를 표현한다. 파일 이름을 보고 라우트를 자동 생성하는 방식이 아니다. `/products`를 소유할 클래스와 그 클래스가 있는 모듈을 명시적으로 등록해야 한다. 기존 middleware·guard·요청 범위와 충돌 검사도 HTTP 런타임 경로를 따른다.
 
@@ -536,11 +536,11 @@ curl -i http://127.0.0.1:3000/products/missing-product
 
 ## 구현 근거
 
-- [`@fluojs/react` README](../../packages/react/README.ko.md), [공개 export](../../packages/react/src/index.ts): HTTP-first 페이지, 명시적 서버 entry, renderer와 hydration의 경계.
-- [React 모듈 구현](../../packages/react/src/module.ts), [서버 entry 옵션과 구현](../../packages/react/src/server-entry.ts), [렌더링 문맥·상태 처리](../../packages/react/src/render.ts): imports/providers/exports, status와 HTML 응답 소유권.
-- [SSR dispatcher 테스트](../../packages/react/src/dispatcher-ssr.test.ts), [스트림 수명주기 테스트](../../packages/react/src/render-stream-lifecycle.test.ts): 실제 HTTP 경로와 스트림 정리의 패키지 근거.
-- [`@fluojs/react/vite` 공개 export](../../packages/react/src/vite.ts), [manifest 테스트](../../packages/react/src/vite.test.ts): 명시적으로 전달한 자산 manifest와 진단.
-- [`@fluojs/vite` README](../../packages/vite/README.ko.md), [공개 export](../../packages/vite/src/index.ts), [데코레이터 플러그인 구현](../../packages/vite/src/decorators-plugin.ts): `.ts` 변환, Babel peer, Vite·Vitest 경계.
+- [`@fluojs/react` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/index.ts): HTTP-first 페이지, 명시적 서버 entry, renderer와 hydration의 경계.
+- [React 모듈 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/module.ts), [서버 entry 옵션과 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/server-entry.ts), [렌더링 문맥·상태 처리](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/render.ts): imports/providers/exports, status와 HTML 응답 소유권.
+- [SSR dispatcher 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/dispatcher-ssr.test.ts), [스트림 수명주기 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/render-stream-lifecycle.test.ts): 실제 HTTP 경로와 스트림 정리의 패키지 근거.
+- [`@fluojs/react/vite` 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/vite.ts), [manifest 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/react/src/vite.test.ts): 명시적으로 전달한 자산 manifest와 진단.
+- [`@fluojs/vite` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/index.ts), [데코레이터 플러그인 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/vite/src/decorators-plugin.ts): `.ts` 변환, Babel peer, Vite·Vitest 경계.
 - [상품·금액 구현](./ch03-catalog-and-money.ko.md), [공통 집필 계약](../EDITORIAL.ko.md): 서버 가격의 권위와 현재 구현 단계.
 
 [이전: 티셔츠 한 장을 상품으로 표현하기](./ch03-catalog-and-money.ko.md) · [2권 목차](./toc.ko.md) · [다음: 장바구니 가격을 믿으면 안 되는 이유](./ch05-cart-and-pricing.ko.md)
@@ -560,13 +560,13 @@ Anonymous speculation은 credentialed 고객을 철회하거나 보호 콘텐츠
 없습니다. 명시적 철회 뒤에는 초기 SSR fallback도 억제합니다. 앱 소유 channel/player는
 기존 session-aware React subtree에서 정리하며 counter만이 아닌 실제 연결
 acknowledgement와 close 증거를 확인합니다.
-[Session migration](../../docs/getting-started/migrate-react-session-composition.ko.md)을
+[Session migration](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-react-session-composition.ko.md)을
 참고하세요. 이 scoped journey로 후속 #3879/#3886의 전체 제품·soak acceptance를
 주장하지 않습니다.
 
 ## Progressive native HTTP forms
 
-[Progressive form 계약](../../docs/contracts/react-progressive-forms.ko.md)은 기존 provider의 `useForm`과 root의
+[Progressive form 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-progressive-forms.ko.md)은 기존 provider의 `useForm`과 root의
 `ReactModule.formResult`를 하나의 native HTTP 경로로 연결합니다. DTO/guard/interceptor,
 request scope, status/error는 HTTP가 계속 소유하며 native POST/303/GET을 유지합니다.
 `saved`와 follow-up read 실패, validation/auth와 uncertain persistence를 구분하고
@@ -629,7 +629,7 @@ Array는 같은 key를 순서대로 반복하므로 `units: ['1', '2']`도 URL�
 추후 soft page로 옮길 때도 default-export component의 JSON props와 generated registry,
 initial/soft decoder를 연결하고 build importer allowlist를 유지한다. 일반 typecheck/build는
 기존 `--check`를 먼저 실행해야 하며 stale output을 자동 재생성해 숨기지 않는다.
-[타입 계약](../../docs/contracts/react-end-to-end-types.ko.md)이 지원 범위를 소유한다.
+[타입 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-end-to-end-types.ko.md)이 지원 범위를 소유한다.
 이 조각은 native GET 실습에 덧붙인 선택지이지 실행 완료나 장바구니 저장의 근거가 아니다.
 
 ## 편집 보호를 추가하는 경계
@@ -640,5 +640,5 @@ initial/soft decoder를 연결하고 build importer allowlist를 유지한다. �
 목적지 HTTP와 navigation form 취소가 없으며 현재 intent의 stay/proceed만 권한을
 갖습니다. Session 철회와 native document 이탈 경계는 보호 UI보다 우선합니다.
 [1권 편집기 적용](../01-fluoblog/ch17-react-reading-and-writing.ko.md#hydration-뒤-미저장-입력-보호)과
-[owning navigation 계약](../../docs/contracts/react-navigation-payload.ko.md#navigation-permission)을
+[owning navigation 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/contracts/react-navigation-payload.ko.md#navigation-permission)을
 참고하세요. 단순 둘러보기를 저장·승인 앱으로 바꾸는 요구가 아닙니다.

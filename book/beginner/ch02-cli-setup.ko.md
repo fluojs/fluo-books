@@ -4,7 +4,7 @@
 # Chapter 2. Creating Your First Project with the CLI
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -27,7 +27,7 @@ Chapter 1에서 fluo가 어떤 생각으로 만들어졌는지 봤다면, 이제
 - Chapter 1 완료.
 - 실습 중 계속 열어 둘 수 있는 터미널 세션.
 
-기존 프로젝트를 다음 coordinated release로 옮긴다면 [Node 24 마이그레이션](../../docs/getting-started/migrate-node24.ko.md)을 먼저 읽으세요. Node를 모든 환경에서 올리고 패키지와 import를 변경한 뒤 Vite 8.2.2/Vitest 4.1.11 및 Rolldown config를 적용합니다. CLI 업그레이드는 기존 프로젝트를 재작성하지 않으며, 실제 출시와 문서 공개는 maintainer가 수행합니다.
+기존 프로젝트를 다음 coordinated release로 옮긴다면 [Node 24 마이그레이션](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-node24.ko.md)을 먼저 읽으세요. Node를 모든 환경에서 올리고 패키지와 import를 변경한 뒤 Vite 8.2.2/Vitest 4.1.11 및 Rolldown config를 적용합니다. CLI 업그레이드는 기존 프로젝트를 재작성하지 않으며, 실제 출시와 문서 공개는 maintainer가 수행합니다.
 
 ## 2.1 Installing @fluojs/cli
 

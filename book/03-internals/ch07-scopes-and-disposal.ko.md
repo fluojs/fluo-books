@@ -253,13 +253,13 @@ Node24·pnpm10에서 두 TypeScript 블록을 하나의 파일로 구성한 뒤 
 
 ## 근거 소스
 
-- [DI README: 스코프·정리·재시도 소유권](../../packages/di/README.ko.md), [공개 Disposable 계약](../../packages/di/src/types.ts)
-- [캐시 소유자와 실체화·정리 구현](../../packages/di/src/container.ts)
-- [공개 컨테이너 생성 경계 테스트](../../packages/di/src/container-construction-boundary.test.ts)
-- [단일·multi 캐시를 합친 정리 순서 테스트](../../packages/di/src/container-disposal-order.test.ts)
-- [실패 훅 보존과 재시도 테스트](../../packages/di/src/container-disposal-retry.test.ts)
-- [직접 호출·부모 호출 소유권 테스트](../../packages/di/src/container-disposal-ownership.test.ts)
-- [스코프·중첩 자식·교체 정리 테스트](../../packages/di/src/container.test.ts)
-- [runtime lifecycle과 DI 정리의 구분](../../packages/runtime/README.ko.md)
+- [DI README: 스코프·정리·재시도 소유권](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/README.ko.md), [공개 Disposable 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/types.ts)
+- [캐시 소유자와 실체화·정리 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.ts)
+- [공개 컨테이너 생성 경계 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-construction-boundary.test.ts)
+- [단일·multi 캐시를 합친 정리 순서 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-disposal-order.test.ts)
+- [실패 훅 보존과 재시도 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-disposal-retry.test.ts)
+- [직접 호출·부모 호출 소유권 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container-disposal-ownership.test.ts)
+- [스코프·중첩 자식·교체 정리 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/di/src/container.test.ts)
+- [runtime lifecycle과 DI 정리의 구분](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/runtime/README.ko.md)
 
 [이전 장](./ch06-resolution-algorithms.ko.md) · [3권 목차](./toc.ko.md) · [다음 장](./ch08-module-compilation.ko.md)

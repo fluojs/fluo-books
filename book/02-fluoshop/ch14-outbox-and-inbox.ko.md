@@ -355,13 +355,13 @@ WHERE "orderId" = 'order-14';
 
 ## 구현 근거
 
-- [Prisma 등록·트랜잭션·수명주기 계약](../../packages/prisma/README.ko.md)
-- [Prisma 공개 export](../../packages/prisma/src/index.ts), [트랜잭션 핸들 타입](../../packages/prisma/src/types.ts)
-- [ALS 컨텍스트와 current 구현](../../packages/prisma/src/service.ts)
-- [Prisma 모듈 및 트랜잭션 테스트](../../packages/prisma/src/module.test.ts)
-- [after-commit과 영속 전달의 경계](../../docs/architecture/transactions.ko.md), [after-commit 회귀 검증 대상](../../packages/prisma/src/after-commit.test.ts)
-- [event-bus의 성공 의미와 한계](../../packages/event-bus/README.ko.md)
-- [리스너 실패 격리 구현](../../packages/event-bus/src/service.ts), [관련 테스트](../../packages/event-bus/src/module.test.ts)
+- [Prisma 등록·트랜잭션·수명주기 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)
+- [Prisma 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts), [트랜잭션 핸들 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts)
+- [ALS 컨텍스트와 current 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/service.ts)
+- [Prisma 모듈 및 트랜잭션 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.test.ts)
+- [after-commit과 영속 전달의 경계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md), [after-commit 회귀 검증 대상](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/after-commit.test.ts)
+- [event-bus의 성공 의미와 한계](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/README.ko.md)
+- [리스너 실패 격리 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/service.ts), [관련 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/event-bus/src/module.test.ts)
 - [결제 원장과 멱등한 수신](./ch10-payment-webhooks.ko.md), [재고 소비 경계](./ch07-inventory-concurrency.ko.md), [감사 전이 스키마](./ch06-order-state-machine.ko.md)
 
 [이전: 주문 완료를 다른 기능에 알리기](./ch13-domain-events.ko.md) · [2권 목차](./toc.ko.md) · [다음: 실패한 작업을 다시 실행하기](./ch15-reliable-jobs.ko.md)

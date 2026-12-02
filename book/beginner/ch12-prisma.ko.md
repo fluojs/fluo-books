@@ -4,7 +4,7 @@
 # Chapter 12. Database Integration with Prisma
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 기초 개념·애플리케이션 레퍼런스.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
@@ -188,7 +188,7 @@ export class AppModule {}
 ### Global vs. Scoped Registration
 `AppModule`에 이름 없는 기본 등록을 하나만 두고, 여러 feature가 같은 클라이언트를 쓰면 새로 등록하지 말고 같은 등록 모듈을 공유하세요. 기본 등록을 전역으로 노출해야 한다면 `global: true`를 지정할 수 있지만 이름 있는 등록은 scoped로 유지됩니다. 별도의 분석 데이터베이스에는 `PrismaModule.forRoot({ name: 'analytics', client })`처럼 trim 후 고유한 이름을 주고 `@Inject(getPrismaServiceToken('analytics'))`로 대응되는 서비스를 주입하세요.
 
-한 앱에서 별도 등록 두 개가 같은 식별자를 쓰면 Prisma 팩터리와 연결·해제 호출 전에 부팅이 실패합니다. 독립 앱에서 같은 이름을 쓰는 것은 충돌이 아닙니다. 기존 앱의 업그레이드는 [Prisma 등록 마이그레이션](../../docs/getting-started/migrate-prisma-registration.ko.md#중복-등록-정리)을 참고하세요.
+한 앱에서 별도 등록 두 개가 같은 식별자를 쓰면 Prisma 팩터리와 연결·해제 호출 전에 부팅이 실패합니다. 독립 앱에서 같은 이름을 쓰는 것은 충돌이 아닙니다. 기존 앱의 업그레이드는 [Prisma 등록 마이그레이션](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/getting-started/migrate-prisma-registration.ko.md#중복-등록-정리)을 참고하세요.
 
 ## 12.6 Using PrismaService
 
@@ -196,7 +196,7 @@ export class AppModule {}
 
 `afterCommit(callback: () => void | Promise<void>): void`는 연결 시작·해제 훅이 아니라 같은 서비스가 소유한 활성 트랜잭션의 성공한 바깥 네이티브 커밋 뒤 작업을 등록하는 API입니다. 경계 밖·닫힌 경계·네이티브 지원 없는 직접 실행 경로에서는 등록할 수 없습니다. `transaction(fn, nativeOptions?, boundary?)`나 `requestTransaction(fn, signal?, nativeOptions?, boundary?)`의 마지막 인수에 `{ requireAfterCommit: true }`를 주면 콜백 실행 전에 커밋 관찰 능력을 요구합니다. 기존 옵션과 기본 fail-open 동작은 유지됩니다.
 
-상세 의미는 [트랜잭션 장](./ch13-transactions.ko.md), 권위 있는 계약은 [Transaction Context](../../docs/architecture/transactions.ko.md)와 [Prisma README](../../packages/prisma/README.ko.md)를 따릅니다. 훅 실패의 `AfterCommitError.committed`는 `true`이므로 일반 DB 실패처럼 전체 쓰기를 재시도하지 않습니다. 이 기능은 캐시 삭제 순서를 정할 수 있지만 outbox나 크래시·네트워크 exactly-once를 제공하지 않습니다. [after-commit 테스트](../../packages/prisma/src/after-commit.test.ts)는 검증 대상이며, 이 장의 CRUD 예제로 그 통과를 주장하지 않습니다.
+상세 의미는 [트랜잭션 장](./ch13-transactions.ko.md), 권위 있는 계약은 [Transaction Context](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/architecture/transactions.ko.md)와 [Prisma README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md)를 따릅니다. 훅 실패의 `AfterCommitError.committed`는 `true`이므로 일반 DB 실패처럼 전체 쓰기를 재시도하지 않습니다. 이 기능은 캐시 삭제 순서를 정할 수 있지만 outbox나 크래시·네트워크 exactly-once를 제공하지 않습니다. [after-commit 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/after-commit.test.ts)는 검증 대상이며, 이 장의 CRUD 예제로 그 통과를 주장하지 않습니다.
 
 ### Data Access Object (DAO) Pattern
 데이터베이스 로직을 비즈니스 로직과 분리하는 것이 좋습니다. `PostsRepository`를 만들어 보겠습니다.

@@ -507,10 +507,10 @@ DB 실험에는 별도의 개발용 PostgreSQL과 적용된 마이그레이션�
 
 ## 구현 근거
 
-- [`@fluojs/prisma` README](../../packages/prisma/README.ko.md), [Prisma 공개 export](../../packages/prisma/src/index.ts), [등록 옵션·핸들 타입](../../packages/prisma/src/types.ts): 명시적 등록과 `current()`의 계약.
-- [Prisma 모듈 구현](../../packages/prisma/src/module.ts), [서비스 경계 테스트](../../packages/prisma/src/vertical-slice.test.ts): DB 통합이 소유하는 범위와 애플리케이션 작업 경계.
-- [`@fluojs/validation` README](../../packages/validation/README.ko.md), [공개 export](../../packages/validation/src/index.ts): `materialize`, 추가 속성 정책, nullish 필수 값, scalar 변환의 제한.
-- [검증 데코레이터 구현](../../packages/validation/src/decorators.ts), [검증 오류 타입](../../packages/validation/src/errors.ts), [검증 계약 테스트](../../packages/validation/src/validation-migration-contract.test.ts): `IsDefined`, `Equals`, `UNDECLARED_PROPERTY`, `DtoValidationError`의 근거.
+- [`@fluojs/prisma` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md), [Prisma 공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts), [등록 옵션·핸들 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts): 명시적 등록과 `current()`의 계약.
+- [Prisma 모듈 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.ts), [서비스 경계 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/vertical-slice.test.ts): DB 통합이 소유하는 범위와 애플리케이션 작업 경계.
+- [`@fluojs/validation` README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/validation/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/validation/src/index.ts): `materialize`, 추가 속성 정책, nullish 필수 값, scalar 변환의 제한.
+- [검증 데코레이터 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/validation/src/decorators.ts), [검증 오류 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/validation/src/errors.ts), [검증 계약 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/validation/src/validation-migration-contract.test.ts): `IsDefined`, `Equals`, `UNDECLARED_PROPERTY`, `DtoValidationError`의 근거.
 - [공통 금액·주문 계약](../EDITORIAL.ko.md): KRW, 정수 금액, JSON 십진 문자열과 주문 시점 스냅샷.
 
 [이전: 콘텐츠·상품·주문의 경계 나누기](./ch02-domain-boundaries.ko.md) · [2권 목차](./toc.ko.md) · [다음: 블로그에서 구매로 이어지는 경험 만들기](./ch04-storefront.ko.md)

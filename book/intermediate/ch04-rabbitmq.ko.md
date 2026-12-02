@@ -4,14 +4,14 @@
 # Chapter 4. RabbitMQ
 
 <!-- fluo:docs-navigation:start -->
-> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](../../docs/reference/package-surface.ko.md)와 [toolchain 계약](../../docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
+> **이전 판 안내 — 선택 기능별 심화 자료.** 현재 학습은 [제품·패턴 중심 3권 시리즈](../README.ko.md)에서 시작하세요. 이 장은 이전 판의 참고자료입니다. 기존 프로젝트 이야기, 버전·`project-state` 표시, 이전·다음 장 안내는 검증된 누적 실행 스냅샷이나 필수 학습 순서를 뜻하지 않습니다. 현재 API·환경 조건은 [패키지 레퍼런스](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/package-surface.ko.md)와 [toolchain 계약](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/docs/reference/toolchain-contract-matrix.ko.md)에서 확인하세요.
 >
 > [이 권의 주제별 목차](./toc.ko.md) · [Book 허브](../README.ko.md)
 
 <!-- fluo:docs-navigation:end -->
 이 장은 FluoShop의 결제 이후 handoff를 작업 큐 중심 모델로 옮기기 위해 RabbitMQ를 도입합니다. Chapter 3에서 durable stream으로 복원력을 확보했다면, 이제는 큐 소유권과 competing consumer 모델이 중요한 fulfillment 흐름에 맞는 트랜스포트를 살펴봅니다.
 
-Caller-owned collaborator shutdown과 request cancellation cleanup을 포함한 패키지 수준 RabbitMQ transport 계약은 [`packages/microservices/README.ko.md`](../../packages/microservices/README.ko.md)에 정식으로 기록되어 있습니다.
+Caller-owned collaborator shutdown과 request cancellation cleanup을 포함한 패키지 수준 RabbitMQ transport 계약은 [`packages/microservices/README.ko.md`](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/microservices/README.ko.md)에 정식으로 기록되어 있습니다.
 
 ## Learning Objectives
 - RabbitMQ가 작업 큐 중심 워크플로에 적합한 이유를 이해합니다.

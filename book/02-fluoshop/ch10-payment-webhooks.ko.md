@@ -627,9 +627,9 @@ DB 롤백을 흉내 내지 않는 메모리 mock으로 이 표를 검증해서�
 
 ## 근거와 확인 범위
 
-- [HTTP README](../../packages/http/README.ko.md), [공개 export](../../packages/http/src/index.portable.ts), [요청·핸들러 타입](../../packages/http/src/types.ts), [HTTP 예외](../../packages/http/src/exceptions.ts).
-- [Fastify README](../../packages/platform-fastify/README.ko.md), [어댑터 회귀 테스트](../../packages/platform-fastify/src/adapter.test.ts): 원문 바이트 보존, multipart 제외, 본문 제한 계약.
-- [Prisma README](../../packages/prisma/README.ko.md), [공개 export](../../packages/prisma/src/index.ts), [모듈 구현](../../packages/prisma/src/module.ts), [트랜잭션 타입](../../packages/prisma/src/types.ts), [서비스 통합 테스트](../../packages/prisma/src/vertical-slice.test.ts).
+- [HTTP README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/index.portable.ts), [요청·핸들러 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/types.ts), [HTTP 예외](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/http/src/exceptions.ts).
+- [Fastify README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/README.ko.md), [어댑터 회귀 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/platform-fastify/src/adapter.test.ts): 원문 바이트 보존, multipart 제외, 본문 제한 계약.
+- [Prisma README](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/README.ko.md), [공개 export](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/index.ts), [모듈 구현](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/module.ts), [트랜잭션 타입](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/types.ts), [서비스 통합 테스트](https://github.com/fluojs/fluo/blob/984140aec8e1cab4d6c84da27bc2c8fa75a33d51/packages/prisma/src/vertical-slice.test.ts).
 
 공개 API와 소스 계약을 확인했다. 본문의 서명 규약·스키마·Inbox는 애플리케이션 설계이며, 실제 결제사 서명 적합성이나 PostgreSQL 동시성 실험의 통과를 주장하지 않는다.
 
