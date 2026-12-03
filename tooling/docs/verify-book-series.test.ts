@@ -7,6 +7,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { verifyBookSeries } from './verify-book-series.mjs';
 
 const roots: string[] = [];
+const pinnedFramework = JSON.parse(readFileSync(new URL('./framework-source.json', import.meta.url), 'utf8'));
+const packageNames: string[] = Object.values(pinnedFramework.packages)
+  .map((pkg) => (pkg as { name: string }).name);
 
 function put(root: string, path: string, text: string): void {
   mkdirSync(dirname(join(root, path)), { recursive: true });
@@ -21,11 +24,11 @@ function fixture(): string {
     chapters: Array.from({ length: count }, (_, number) => ({
       number: number + 1,
       slug: `ch${String(number + 1).padStart(2, '0')}-subject`,
-      packages: ['@fluojs/core'],
+      packages: packageNames,
     })),
   }));
   put(root, 'book/series.json', JSON.stringify({ schemaVersion: 1, originalLanguage: 'ko', volumes }));
-  put(root, 'tooling/docs/framework-source.json', JSON.stringify({ sourceCommit: '984140aec8e1cab4d6c84da27bc2c8fa75a33d51', paths: {}, packages: { 'packages/core/package.json': { name: '@fluojs/core' } } }));
+  put(root, 'tooling/docs/framework-source.json', JSON.stringify(pinnedFramework));
   for (const suffix of ['.ko', '']) {
     put(root, `README${suffix}.md`, '# Books\n');
     for (const directory of ['beginner', 'intermediate', 'advanced']) put(root, `book/${directory}/toc${suffix}.md`, '# Previous edition\n');
@@ -284,7 +287,6 @@ describe('book series verification', () => {
   it('resolves legacy locale website references to the English website owner', () => {
     // Given: legacy website URLs redirect, unlike relative repository file paths.
     const root = fixture();
-    put(root, 'tooling/docs/framework-source.json', JSON.stringify({ sourceCommit: '984140aec8e1cab4d6c84da27bc2c8fa75a33d51', paths: { 'apps/docs/content/docs/tutorial/index.mdx': { kind: 'blob', anchors: [] } }, packages: { 'packages/core/package.json': { name: '@fluojs/core' } } }));
     put(root, 'book/01-volume/README.ko.md', [
       '[Legacy Korean URL](/ko/docs/tutorial/index)',
       '[Legacy English URL](/en/docs/tutorial/index)',
@@ -296,9 +298,27 @@ describe('book series verification', () => {
     expect(verifyBookSeries(root, { locale: 'ko' }).issues).toEqual([]);
   });
 
+  it('checks canonical and legacy website fragments against the pinned MDX headings', () => {
+    const root = fixture();
+    const path = 'book/01-volume/README.ko.md';
+    const good = [
+      '/ko/docs/tutorial/index#your-destination',
+      '/en/docs/tutorial#one-environment-one-application',
+      '/docs/tutorial/index#how-to-follow-the-code',
+      '/docs/tutorial/create-app#1-prepare-one-workspace',
+      '/ko/docs/guides/messaging-workflows#redis-fan-out',
+      '/docs/tutorial/index#%79our-destination',
+    ];
+    const bad = ['/ko/docs/tutorial/index#missing-heading', '/en/docs/tutorial#%ZZ', '/docs/tutorial/create-app#your-destination'];
+    put(root, path, [...good, ...bad].map((target) => `[Link](${target})`).join('\n'));
+
+    const result = verifyBookSeries(root, { locale: 'ko' });
+
+    expect(result.issues).toEqual(bad.map((target) => ({ code: 'broken-link', path, target })));
+  });
+
   it('rejects a deleted relative Korean source even when an English source exists', () => {
     const root = fixture();
-    put(root, 'tooling/docs/framework-source.json', JSON.stringify({ sourceCommit: '984140aec8e1cab4d6c84da27bc2c8fa75a33d51', paths: { 'apps/docs/content/docs/tutorial/index.mdx': { kind: 'blob', anchors: [] } }, packages: { 'packages/core/package.json': { name: '@fluojs/core' } } }));
     put(root, 'book/01-volume/README.ko.md', '[Legacy page path](../../apps/docs/content/docs/tutorial/index.ko.mdx)\n');
     const result = verifyBookSeries(root, { locale: 'ko' });
 
@@ -331,6 +351,38 @@ describe('book series verification', () => {
     const result = verifyBookSeries(root);
     expect(result.issues).toContainEqual({ code: 'unknown-package', path: 'book/series.json', target: '@fluojs/core' });
     expect(result.issues).toContainEqual({ code: 'unmapped-package', path: 'book/series.json', target: '@fluojs/new' });
+  });
+
+  it('rejects package inventory and coverage reduced together at the same source pin', () => {
+    const root = fixture();
+    const path = 'tooling/docs/framework-source.json';
+    const framework = JSON.parse(readFileSync(join(root, path), 'utf8'));
+    const manifestPath = 'book/series.json';
+    const manifest = JSON.parse(readFileSync(join(root, manifestPath), 'utf8'));
+    delete framework.packages['packages/core/package.json'];
+    for (const volume of manifest.volumes) {
+      for (const chapter of volume.chapters) {
+        chapter.packages = chapter.packages.filter((name: string) => name !== '@fluojs/core');
+      }
+    }
+    put(root, path, JSON.stringify(framework));
+    put(root, manifestPath, JSON.stringify(manifest));
+
+    const result = verifyBookSeries(root);
+
+    expect(result.issues).toContainEqual({ code: 'framework-evidence', path });
+  });
+
+  it('rejects a changed package manifest object ID at the same source pin', () => {
+    const root = fixture();
+    const path = 'tooling/docs/framework-source.json';
+    const framework = JSON.parse(readFileSync(join(root, path), 'utf8'));
+    framework.packages['packages/core/package.json'].oid = framework.packages['packages/cli/package.json'].oid;
+    put(root, path, JSON.stringify(framework));
+
+    const result = verifyBookSeries(root);
+
+    expect(result.issues).toContainEqual({ code: 'framework-evidence', path });
   });
 
   it('rejects changed framework revisions, deleted paths and unknown anchors independently', () => {

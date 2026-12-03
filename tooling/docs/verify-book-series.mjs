@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -110,10 +111,20 @@ export function verifyBookSeries(repoRoot, { locale = 'both' } = {}) {
   }
   const framework = JSON.parse(readFileSync(join(root, evidencePath), 'utf8'));
   const sourceCommit = '984140aec8e1cab4d6c84da27bc2c8fa75a33d51';
-  if (framework.sourceCommit !== sourceCommit || !framework.paths || !framework.packages) {
+  const sourceTree = '892851c4718b15292086771c5969e1c5f1615e97';
+  if (framework.sourceCommit !== sourceCommit || framework.sourceTree !== sourceTree || !framework.paths || !framework.packages) {
     return { chapters: 0, locales, issues: [{ code: 'framework-evidence', path: evidencePath }] };
   }
   const issues = [];
+  // Derived independently from every packages/*/package.json blob in sourceCommit.
+  const packageInventory = Object.keys(framework.packages).sort().map((path) => {
+    const pkg = framework.packages[path];
+    return [path, pkg?.name, pkg?.private, pkg?.oid];
+  });
+  const packageDigest = createHash('sha256').update(JSON.stringify(packageInventory)).digest('hex');
+  if (packageDigest !== '9107e4019f7b890816e70fbf8c9a4090ef5492b6bb7a27c9da7751df27350cf2') {
+    issues.push({ code: 'framework-evidence', path: evidencePath });
+  }
   const manifest = JSON.parse(readFileSync(join(root, manifestPath), 'utf8'));
   const counts = [24, 28, 20];
   const valid = manifest?.schemaVersion === 1
@@ -231,7 +242,12 @@ export function verifyBookSeries(repoRoot, { locale = 'both' } = {}) {
         continue;
       }
       if (destination.startsWith('framework:')) {
-        if (!framework.paths[destination.slice('framework:'.length)]) issues.push({ code: 'broken-link', path, target });
+        const entry = framework.paths[destination.slice('framework:'.length)];
+        const fragmentIndex = target.indexOf('#');
+        const anchor = fragmentIndex === -1 ? '' : target.slice(fragmentIndex + 1);
+        if (entry?.kind !== 'blob' || (anchor && !entry.anchors?.includes(decodeLinkPart(anchor)))) {
+          issues.push({ code: 'broken-link', path, target });
+        }
         continue;
       }
       if (!(destination === root || destination.startsWith(root + sep)) || !existsSync(destination)) {
@@ -274,7 +290,7 @@ export function verifyBookSeries(repoRoot, { locale = 'both' } = {}) {
     if (framework.packages[path]?.name !== name) issues.push({ code: 'unknown-package', path: manifestPath, target: name });
   }
   for (const pkg of Object.values(framework.packages)) {
-    if (pkg.private !== true && pkg.name?.startsWith('@fluojs/') && !coveredPackages.has(pkg.name)) {
+    if (pkg?.private !== true && pkg?.name?.startsWith('@fluojs/') && !coveredPackages.has(pkg.name)) {
       issues.push({ code: 'unmapped-package', path: manifestPath, target: pkg.name });
     }
   }
