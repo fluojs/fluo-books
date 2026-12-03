@@ -10,42 +10,119 @@
     "apps/docs/content/docs/guides/messaging-workflows.mdx": {
       "kind": "blob",
       "oid": "dc2797ee53a181f44bc9412cf87ec53a34aee42e",
-      "anchors": []
+      "anchors": [
+        "package-map",
+        "choose-the-right-boundary",
+        "local-events",
+        "best-effort-versus-required-results",
+        "redis-fan-out",
+        "cqrs-and-sagas",
+        "event-pipeline-order",
+        "background-jobs",
+        "retry-and-dead-letters",
+        "scheduled-work",
+        "distributed-locks-and-shutdown",
+        "dynamic-scheduling",
+        "transport-driven-services",
+        "notifications-and-delivery-channels",
+        "email-with-queue-backed-notifications",
+        "lifecycle-events",
+        "end-to-end-order-flow",
+        "testing-workflows",
+        "operational-rules",
+        "public-api-summary",
+        "source-material"
+      ]
     },
     "apps/docs/content/docs/tutorial/create-app.mdx": {
       "kind": "blob",
       "oid": "f6141db22dc3bf230c6464d79b8167c52e29057b",
-      "anchors": []
+      "anchors": [
+        "goal-and-starting-point",
+        "1-prepare-one-workspace",
+        "2-know-what-starts-the-application",
+        "3-start-fastify",
+        "why-these-are-not-external-cli-app-commands",
+        "recovery"
+      ]
     },
     "apps/docs/content/docs/tutorial/dependency-injection.mdx": {
       "kind": "blob",
       "oid": "fb3ce802ff54f4b1305c66325bb7709eee514837",
-      "anchors": []
+      "anchors": [
+        "goal-and-prior-checkpoint",
+        "1-give-the-service-ownership-of-posts",
+        "2-bind-the-route-parameter-explicitly",
+        "3-inject-the-service-into-the-controller",
+        "4-register-the-feature-then-import-it-into-the-app",
+        "5-verify-module-wiring-through-requests",
+        "6-exercise-the-same-api",
+        "recovery"
+      ]
     },
     "apps/docs/content/docs/tutorial/first-route.mdx": {
       "kind": "blob",
       "oid": "029710dfe73a8c0b946cb89ba0a54369667e54df",
-      "anchors": []
+      "anchors": [
+        "goal-and-starting-point",
+        "1-define-the-outcome-in-a-test-first",
+        "2-define-the-response-shape",
+        "3-write-the-controller",
+        "4-register-the-controller-in-the-root-module",
+        "5-keep-bootstrap-separate",
+        "6-build-and-make-the-request",
+        "recovery"
+      ]
     },
     "apps/docs/content/docs/tutorial/index.mdx": {
       "kind": "blob",
       "oid": "0d0faa7842ad6b5e5b706ad16ce747df7fca5a59",
-      "anchors": []
+      "anchors": [
+        "your-destination",
+        "one-environment-one-application",
+        "how-to-follow-the-code",
+        "checkpoints-and-recovery"
+      ]
     },
     "apps/docs/content/docs/tutorial/next-steps.mdx": {
       "kind": "blob",
       "oid": "2e0d839f53b1a5aada342bbc526d17804da83ecb",
-      "anchors": []
+      "anchors": [
+        "goal-and-prior-checkpoint",
+        "verify-your-own-app-not-the-reference-snapshot",
+        "what-you-have-learned",
+        "make-posts-survive-a-restart",
+        "decide-who-may-create-a-post",
+        "replace-the-starters-operational-assumptions",
+        "keep-extending-the-same-testing-habits",
+        "recovery-and-course-completion"
+      ]
     },
     "apps/docs/content/docs/tutorial/testing.mdx": {
       "kind": "blob",
       "oid": "20633236652961302cb969bfb81e1a5d9de7e414",
-      "anchors": []
+      "anchors": [
+        "goal-and-prior-checkpoint",
+        "1-keep-the-application-boundary-real",
+        "2-write-the-complete-request-suite",
+        "3-run-the-checks",
+        "4-keep-one-real-http-check",
+        "recovery"
+      ]
     },
     "apps/docs/content/docs/tutorial/validation-errors.mdx": {
       "kind": "blob",
       "oid": "04877a6eb691dbd3544ad0755bc0c15ee3dc2f33",
-      "anchors": []
+      "anchors": [
+        "goal-and-prior-checkpoint",
+        "1-define-and-bind-the-input",
+        "2-add-creation-to-the-existing-service",
+        "3-connect-the-dto-to-the-post-route",
+        "4-reject-an-invalid-request-first",
+        "5-create-then-read-the-same-post",
+        "6-distinguish-bad-input-from-a-missing-resource",
+        "recovery"
+      ]
     },
     "docs/README.ko.md": {
       "kind": "blob",
